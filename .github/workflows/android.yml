@@ -4,12 +4,6 @@ on:
   push:
   pull_request:
   workflow_dispatch:
-    inputs:
-      transfer_only:
-        description: "Transfer the APK from a previous successful run without rebuilding"
-        required: false
-        default: false
-        type: boolean
 
 jobs:
   BuildRelease:
@@ -17,7 +11,7 @@ jobs:
     runs-on: ubuntu-22.04
     strategy:
       matrix:
-        arch: [ "arm64" ]
+        arch: [ "all", "arm", "arm64", "x86", "x86_64" ]
       fail-fast: false
 
     env:
@@ -68,11 +62,11 @@ jobs:
           path: ZalithLauncher/build/outputs/apk/release/*
 
   BuildDebug:
-    if: (startsWith(github.ref, 'refs/pull/') || github.ref_name != 'main') && !inputs.transfer_only
+    if: startsWith(github.ref, 'refs/pull/') || github.ref_name != 'main'
     runs-on: ubuntu-22.04
     strategy:
       matrix:
-        arch: [ "arm64" ]
+        arch: [ "all", "arm", "arm64", "x86", "x86_64" ]
       fail-fast: false
 
     steps:
@@ -92,78 +86,12 @@ jobs:
           ./gradlew jre_lwjgl3glfw:build --no-daemon
 
       - name: Build Debug ${{matrix.arch}}
-        shell: bash
         run: |
           chmod +x gradlew
-          set -o pipefail
-          ./gradlew ZalithLauncher:assembleDebug -Darch=${{ matrix.arch }} 2>&1 | tee "$RUNNER_TEMP/build-debug.log"
-
-      - name: Report build diagnostics
-        if: failure()
-        shell: bash
-        run: |
-          mapfile -t errors < <(grep -iE 'error|failed|failure|exception|cannot find|unresolved|e: ' "$RUNNER_TEMP/build-debug.log" | grep -vE 'C/C\+\+|/src/main/jni/|note:|warning:' | tail -40)
-          if [[ ${#errors[@]} -gt 0 ]]; then
-            message=$(printf '%s\n' "${errors[@]}")
-            message=${message//'%'/'%25'}
-            message=${message//$'\r'/'%0D'}
-            message=${message//$'\n'/'%0A'}
-            echo "::error::$message"
-          fi
-
-      - name: Upload build log
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: build-log-${{ matrix.arch }}
-          path: ${{ runner.temp }}/build-debug.log
+          ./gradlew ZalithLauncher:assembleDebug -Darch=${{ matrix.arch }}
 
       - name: Upload Debug ${{matrix.arch}}
         uses: actions/upload-artifact@v4
         with:
           name: ZalithLauncher(Debug) ${{ matrix.arch }}
           path: ZalithLauncher/build/outputs/apk/debug/*
-
-  PublishPreview:
-    needs: BuildDebug
-    if: always() && (needs.BuildDebug.result == 'success' || inputs.transfer_only)
-    runs-on: ubuntu-22.04
-    permissions:
-      actions: read
-      contents: write
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Download arm64 APK
-        uses: actions/download-artifact@v4
-        with:
-          name: ZalithLauncher(Debug) arm64
-          path: apk
-          run-id: ${{ inputs.transfer_only && '48364639178' || github.run_id }}
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Publish preview release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          TAG=vortex-redesign-preview
-          if ! gh release view "$TAG" >/dev/null 2>&1; then
-            gh release create "$TAG" apk/* --target "$GITHUB_SHA" \
-              --title "Vortex Redesign Preview" \
-              --notes "New Vortex identity, opening animation, settings and control presentation, and local player-skin import. In-game skin display requires a compatible skin mod."
-          fi
-          gh release upload "$TAG" apk/* --clobber
-          APK=$(find apk -name '*.apk' -print -quit)
-          split -b 45000000 -d -a 3 "$APK" "${APK}.part"
-          gh release upload "$TAG" "${APK}".part* --clobber
-          if [ "${{ inputs.transfer_only }}" = "true" ]; then
-            mkdir -p .apk-transfer
-            mv "${APK}".part* .apk-transfer/
-            git config user.name "Vortex CI"
-            git config user.email "ci@vortex.local"
-            git add .apk-transfer
-            git commit -m "Temporary APK transfer"
-            git tag -f vortex-apk-git-transfer
-            git push origin vortex-apk-git-transfer --force
-          fi
