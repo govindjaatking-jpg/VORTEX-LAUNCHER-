@@ -127,16 +127,11 @@ jobs:
           gh run download "$TRANSFER_RUN_ID" --name 'ZalithLauncher(Debug) arm64' --dir apk-transfer/download
           APK=$(find apk-transfer/download -name '*.apk' -print -quit)
           test -n "$APK"
-          sha256sum "$APK" > apk-transfer/APK_SHA256
-          split -b 45000000 -d -a 3 "$APK" apk-transfer/vortex-launcher.apk.part-
-          rm "$APK"
-          (cd apk-transfer && sha256sum vortex-launcher.apk.part-* > SHA256SUMS)
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add apk-transfer
-          git commit -m "Transfer Vortex APK from run $TRANSFER_RUN_ID"
-          TAG="vortex-apk-transfer-${TRANSFER_RUN_ID}"
-          git tag "$TAG"
-          git push origin "$TAG"
-          echo "Transferred APK as $TAG"
-          cat apk-transfer/APK_SHA256 apk-transfer/SHA256SUMS
+          RELEASE_TAG="vortex-1.0.0-arm64-debug"
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" "$APK" --clobber
+          else
+            gh release create "$RELEASE_TAG" "$APK" --target "$GITHUB_SHA" --title "Vortex Launcher 1.0.0 (arm64 debug)" --notes "Vortex-themed Zalith Launcher fork. Debug-signed arm64-v8a APK built from the Vortex branch."
+          fi
+          sha256sum "$APK"
+          gh release view "$RELEASE_TAG" --json url,assets --jq '{url,assets:[.assets[] | {name,url,size}]}'
