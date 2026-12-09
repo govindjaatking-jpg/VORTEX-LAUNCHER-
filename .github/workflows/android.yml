@@ -2,12 +2,18 @@ name: Android CI
 
 on:
   push:
+    branches: [ "**" ]
   pull_request:
   workflow_dispatch:
+    inputs:
+      transfer_run_id:
+        description: Existing successful run whose arm64 APK should be transferred
+        required: false
+        type: string
 
 jobs:
   BuildRelease:
-    if: github.repository_owner == 'ZalithLauncher' && !startsWith(github.ref, 'refs/pull/') && github.ref_name == 'main'
+    if: inputs.transfer_run_id == '' && github.repository_owner == 'ZalithLauncher' && !startsWith(github.ref, 'refs/pull/') && github.ref_name == 'main'
     runs-on: ubuntu-22.04
     strategy:
       matrix:
@@ -62,7 +68,7 @@ jobs:
           path: ZalithLauncher/build/outputs/apk/release/*
 
   BuildDebug:
-    if: startsWith(github.ref, 'refs/pull/') || github.ref_name != 'main'
+    if: inputs.transfer_run_id == '' && (startsWith(github.ref, 'refs/pull/') || github.ref_name != 'main')
     runs-on: ubuntu-22.04
     strategy:
       matrix:
@@ -102,3 +108,35 @@ jobs:
         with:
           name: ZalithLauncher(Debug) ${{ matrix.arch }}
           path: ZalithLauncher/build/outputs/apk/debug/*
+
+  TransferApk:
+    if: inputs.transfer_run_id != ''
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download and tag arm64 APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TRANSFER_RUN_ID: ${{ inputs.transfer_run_id }}
+        run: |
+          mkdir -p apk-transfer/download
+          gh run download "$TRANSFER_RUN_ID" --name 'ZalithLauncher(Debug) arm64' --dir apk-transfer/download
+          APK=$(find apk-transfer/download -name '*.apk' -print -quit)
+          test -n "$APK"
+          sha256sum "$APK" > apk-transfer/APK_SHA256
+          split -b 45000000 -d -a 3 "$APK" apk-transfer/vortex-launcher.apk.part-
+          rm "$APK"
+          (cd apk-transfer && sha256sum vortex-launcher.apk.part-* > SHA256SUMS)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apk-transfer
+          git commit -m "Transfer Vortex APK from run $TRANSFER_RUN_ID"
+          TAG="vortex-apk-transfer-${TRANSFER_RUN_ID}"
+          git tag "$TAG"
+          git push origin "$TAG"
+          echo "Transferred APK as $TAG"
+          cat apk-transfer/APK_SHA256 apk-transfer/SHA256SUMS
