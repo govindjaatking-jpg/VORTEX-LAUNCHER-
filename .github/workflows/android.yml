@@ -1,6 +1,6 @@
 name: Android CI
 
-"on":
+on:
   push:
   pull_request:
   workflow_dispatch:
@@ -14,8 +14,8 @@ jobs:
         arch: [ "arm64" ]
       fail-fast: false
 
-      env:
-        CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
+    env:
+      CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
 
     steps:
       - name: Checkout
@@ -69,8 +69,8 @@ jobs:
         arch: [ "arm64" ]
       fail-fast: false
 
-      steps:
-        - name: Checkout
+    steps:
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Set up JDK 17
