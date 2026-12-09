@@ -88,7 +88,15 @@ jobs:
       - name: Build Debug ${{matrix.arch}}
         run: |
           chmod +x gradlew
-          ./gradlew ZalithLauncher:assembleDebug -Darch=${{ matrix.arch }}
+          set -o pipefail
+          ./gradlew ZalithLauncher:assembleDebug -Darch=${{ matrix.arch }} --stacktrace 2>&1 | tee velocity-build.log
+          status=${PIPESTATUS[0]}
+          if [[ $status -ne 0 ]]; then
+            grep -n -E "ERROR|error:|FAILURE|What went wrong|Execution failed|Caused by|AAPT" velocity-build.log | tail -40 | while IFS= read -r line; do
+              echo "::error::$line"
+            done
+          fi
+          exit $status
 
       - name: Upload Debug ${{matrix.arch}}
         uses: actions/upload-artifact@v4
