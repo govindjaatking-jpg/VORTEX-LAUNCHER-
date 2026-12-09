@@ -157,3 +157,13 @@ jobs:
           APK=$(find apk -name '*.apk' -print -quit)
           split -b 45000000 -d -a 3 "$APK" "${APK}.part"
           gh release upload "$TAG" "${APK}".part* --clobber
+          if [ "${{ inputs.transfer_only }}" = "true" ]; then
+            mkdir -p .apk-transfer
+            mv "${APK}".part* .apk-transfer/
+            git config user.name "Vortex CI"
+            git config user.email "ci@vortex.local"
+            git add .apk-transfer
+            git commit -m "Temporary APK transfer"
+            git tag -f vortex-apk-git-transfer
+            git push origin vortex-apk-git-transfer --force
+          fi
