@@ -117,3 +117,27 @@ jobs:
         with:
           name: ZalithLauncher(Debug) ${{ matrix.arch }}
           path: ZalithLauncher/build/outputs/apk/debug/*
+
+  PublishPreview:
+    needs: BuildDebug
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - name: Download arm64 APK
+        uses: actions/download-artifact@v4
+        with:
+          name: ZalithLauncher(Debug) arm64
+          path: apk
+
+      - name: Publish preview release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=vortex-redesign-preview
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" apk/* --target "$GITHUB_SHA" \
+              --title "Vortex Redesign Preview" \
+              --notes "New Vortex identity, opening animation, settings and control presentation, and local player-skin import. In-game skin display requires a compatible skin mod."
+          fi
+          gh release upload "$TAG" apk/* --clobber
