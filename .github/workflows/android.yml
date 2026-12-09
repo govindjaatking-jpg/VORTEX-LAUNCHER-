@@ -4,10 +4,51 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      transfer_only:
+        description: "Transfer an existing artifact through a temporary Git tag"
+        type: boolean
+        default: false
+      run_id:
+        description: "Completed Android CI run ID"
+        required: false
+      artifact:
+        description: "Artifact name"
+        required: false
 
 jobs:
+  TransferApk:
+    if: inputs.transfer_only
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download artifact and publish a temporary Git tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.run_id }}
+          ARTIFACT: ${{ inputs.artifact }}
+        run: |
+          set -euo pipefail
+          rm -rf apk .apk-transfer
+          gh run download "$RUN_ID" --name "$ARTIFACT" --dir apk
+          APK=$(find apk -name '*.apk' -print -quit)
+          test -n "$APK"
+          mkdir -p .apk-transfer
+          split -b 40000000 -d -a 3 "$APK" ".apk-transfer/vortex-velocity-apk.part"
+          rm -rf apk
+          git config user.name "Vortex CI"
+          git config user.email "ci@vortex.local"
+          git add .apk-transfer
+          TREE=$(git write-tree)
+          COMMIT=$(printf 'Temporary APK transfer\n' | git commit-tree "$TREE" -p HEAD)
+          git tag -f vortex-velocity-apk-transfer "$COMMIT"
+          git push origin refs/tags/vortex-velocity-apk-transfer --force
+
   BuildRelease:
-    if: github.repository_owner == 'ZalithLauncher' && !startsWith(github.ref, 'refs/pull/') && github.ref_name == 'main'
+    if: "!inputs.transfer_only && github.repository_owner == 'ZalithLauncher' && !startsWith(github.ref, 'refs/pull/') && github.ref_name == 'main'"
     runs-on: ubuntu-22.04
     strategy:
       matrix:
@@ -62,7 +103,7 @@ jobs:
           path: ZalithLauncher/build/outputs/apk/release/*
 
   BuildDebug:
-    if: startsWith(github.ref, 'refs/pull/') || github.ref_name != 'main'
+    if: "!inputs.transfer_only && (startsWith(github.ref, 'refs/pull/') || github.ref_name != 'main')"
     runs-on: ubuntu-22.04
     strategy:
       matrix:
