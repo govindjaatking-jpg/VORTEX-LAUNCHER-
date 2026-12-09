@@ -5,6 +5,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   BuildRelease:
     if: github.repository_owner == 'ZalithLauncher' && !startsWith(github.ref, 'refs/pull/') && github.ref_name == 'main'
@@ -97,6 +100,15 @@ jobs:
             done
           fi
           exit $status
+
+      - name: Preserve failed build log
+        if: failure() && github.event_name == 'push' && matrix.arch == 'arm64'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add velocity-build.log
+          git commit -m "ci: preserve build diagnostics [skip ci]"
+          git push origin HEAD:${{ github.ref_name }}
 
       - name: Upload Debug ${{matrix.arch}}
         uses: actions/upload-artifact@v4
