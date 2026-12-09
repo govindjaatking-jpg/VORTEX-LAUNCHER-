@@ -483,7 +483,7 @@ public class LauncherActivity extends BaseActivity {
                     .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
                     .build());
             player.setDataSource(getAssets().openFd("vortex_intro.wav"));
-            player.setVolume(0.55f, 0.55f);
+            player.setVolume(0.42f, 0.42f);
             player.setOnPreparedListener(prepared -> {
                 if (!isFinishing() && !isDestroyed()) prepared.start();
             });

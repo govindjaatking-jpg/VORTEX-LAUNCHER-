@@ -14,35 +14,35 @@ import androidx.core.content.ContextCompat
 import com.movtery.zalithlauncher.R
 
 /**
- * VORTEX's flat geometric wallpaper: matte black, deep-forest facets and a
- * restrained emerald/cyan scan. No bitmap downloads, gradients or glow.
+ * VORTEX Velocity wallpaper: charcoal facets, electric violet and an acid-lime
+ * scan. No bitmap downloads, gradients or glow.
  */
 class VortexBackgroundDrawable(context: Context) : Drawable() {
     private val density = context.resources.displayMetrics.density
-    private val emerald = ContextCompat.getColor(context, R.color.vortex_accent)
-    private val cyan = ContextCompat.getColor(context, R.color.vortex_accent_secondary)
+    private val violet = ContextCompat.getColor(context, R.color.vortex_accent)
+    private val lime = ContextCompat.getColor(context, R.color.vortex_accent_secondary)
     private val forest = ContextCompat.getColor(context, R.color.vortex_icon_surface)
     private val black = ContextCompat.getColor(context, R.color.vortex_bg_start)
 
     private val basePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = black }
     private val facetPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = forest }
-    private val darkFacetPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(7, 17, 11) }
+    private val darkFacetPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(13, 10, 24) }
     private val linePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeWidth = density
-        color = emerald
+        color = violet
         alpha = 48
     }
-    private val cyanPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+    private val limePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeWidth = density
-        color = cyan
+        color = lime
         alpha = 34
     }
     private val scanPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeWidth = 1.2f * density
-        color = emerald
+        color = violet
         alpha = 22
     }
     private val facetPath = Path()
@@ -102,8 +102,8 @@ class VortexBackgroundDrawable(context: Context) : Drawable() {
 
         canvas.save()
         canvas.translate(width * 0.12f, height * 0.18f)
-        canvas.drawLine(0f, 0f, width * 0.12f, 0f, cyanPaint)
-        canvas.drawLine(0f, 0f, 0f, height * 0.16f, cyanPaint)
+        canvas.drawLine(0f, 0f, width * 0.12f, 0f, limePaint)
+        canvas.drawLine(0f, 0f, 0f, height * 0.16f, limePaint)
         canvas.restore()
 
         startAnimation()
@@ -114,7 +114,7 @@ class VortexBackgroundDrawable(context: Context) : Drawable() {
         facetPaint.alpha = alpha
         darkFacetPaint.alpha = alpha
         linePaint.alpha = (48 * alpha / 255)
-        cyanPaint.alpha = (34 * alpha / 255)
+        limePaint.alpha = (34 * alpha / 255)
         scanPaint.alpha = (22 * alpha / 255)
     }
 

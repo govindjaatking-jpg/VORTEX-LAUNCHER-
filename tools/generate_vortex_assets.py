@@ -6,6 +6,7 @@ machine. The Minecraft skins use the modern 64x64 Java Edition UV layout.
 """
 from __future__ import annotations
 
+import json
 import math
 import random
 import struct
@@ -143,8 +144,8 @@ def make_skin(name: str, palette: dict[str, str], variant: int) -> None:
 
 def generate_skins() -> None:
     palettes = [
-        ("verdant", {"skin": "#C68B63", "shade": "#8A5A3D", "hair": "#17251C", "eye": "#7CF7C8", "shirt": "#0F5C3A", "dark": "#0A3D28", "accent": "#3DDC84", "pants": "#101713", "boots": "#050806"}),
-        ("obsidian", {"skin": "#B97C57", "shade": "#7D4E37", "hair": "#0A0F12", "eye": "#67E8F9", "shirt": "#12181A", "dark": "#050807", "accent": "#67E8F9", "pants": "#0B1114", "boots": "#020304"}),
+        ("verdant", {"skin": "#C68B63", "shade": "#8A5A3D", "hair": "#17251C", "eye": "#7CF7C8", "shirt": "#0F5C3A", "dark": "#0A3D28", "accent": "#8B5CF6", "pants": "#101713", "boots": "#050806"}),
+        ("obsidian", {"skin": "#B97C57", "shade": "#7D4E37", "hair": "#0A0F12", "eye": "#C6FF4A", "shirt": "#12181A", "dark": "#050807", "accent": "#C6FF4A", "pants": "#0B1114", "boots": "#020304"}),
         ("ember", {"skin": "#D29A73", "shade": "#956344", "hair": "#2A1512", "eye": "#FFB199", "shirt": "#3A1512", "dark": "#1F0B0A", "accent": "#FF6B4A", "pants": "#171314", "boots": "#080606"}),
         ("frost", {"skin": "#E0B89A", "shade": "#AA8068", "hair": "#E8F5F2", "eye": "#8FF3FF", "shirt": "#DCEFEA", "dark": "#9FBDB6", "accent": "#8FF3FF", "pants": "#23413F", "boots": "#0B1C1B"}),
         ("amethyst", {"skin": "#A97054", "shade": "#71452F", "hair": "#1C1029", "eye": "#E9D5FF", "shirt": "#2A163D", "dark": "#170C26", "accent": "#C084FC", "pants": "#120D19", "boots": "#060408"}),
@@ -153,57 +154,117 @@ def generate_skins() -> None:
         make_skin(name, palette, variant)
 
 
+def generate_control_layout() -> None:
+    """Original compact touch layout: one joystick and a small glass action cluster."""
+    def button(name: str, key: int, x: str, y: str, *, toggle: bool = False) -> dict:
+        return {
+            "bgColor": 0x66101823,
+            "cornerRadius": 100,
+            "dynamicX": x,
+            "dynamicY": y,
+            "height": 48,
+            "isDynamicBtn": False,
+            "isHideable": False,
+            "isSwipeable": False,
+            "isToggle": toggle,
+            "keycodes": [key, 0, 0, 0],
+            "name": name,
+            "opacity": 0.92,
+            "passThruEnabled": False,
+            "strokeColor": 0x668B5CF6,
+            "strokeWidth": 1.2,
+            "width": 48,
+            "displayInGame": True,
+            "displayInMenu": True,
+        }
+
+    layout = {
+        "mControlDataList": [
+            button("Keyboard", -1, "${margin}", "${margin}"),
+            button("Chat", 84, "${margin} * 2 + ${width}", "${margin}"),
+            button("GUI", -2, "${right}", "${margin}"),
+            button("Sneak", 341, "${right} - ${margin} * 2 - ${width} * 2", "${bottom} - ${margin} * 3 - ${height} * 3"),
+            button("Sprint", 340, "${right} - ${margin} - ${width}", "${bottom} - ${margin} * 3 - ${height} * 3", toggle=True),
+            button("Jump", 32, "${right} - ${margin} - ${width}", "${bottom} - ${margin} * 2 - ${height} * 2"),
+            button("Use", 69, "${right} - ${margin} * 2 - ${width} * 2", "${bottom} - ${margin} * 2 - ${height} * 2"),
+            button("Inv", 69, "${right} - ${margin} * 2 - ${width} * 2", "${bottom} - ${margin} - ${height}"),
+            button("Attack", -3, "${right} - ${margin} - ${width}", "${bottom} - ${margin} - ${height}"),
+        ],
+        "mControlInfoDataList": {
+            "author": "Vortex",
+            "desc": "Original VORTEX Velocity touch controls with a compact joystick and action cluster",
+            "name": "VORTEX Velocity",
+            "version": "2.0",
+        },
+        "mDrawerDataList": [],
+        "mJoystickDataList": [{
+            "absolute": False,
+            "bgColor": 0x55101823,
+            "cornerRadius": 100,
+            "dynamicX": "${margin}",
+            "dynamicY": "${bottom} - ${margin} - ${height}",
+            "displayInGame": True,
+            "displayInMenu": True,
+            "forwardLock": True,
+            "height": 116,
+            "isDynamicBtn": False,
+            "isHideable": True,
+            "isSwipeable": False,
+            "isToggle": False,
+            "keycodes": [0, 0, 0, 0],
+            "name": "Move",
+            "opacity": 0.9,
+            "passThruEnabled": False,
+            "strokeColor": 0x558B5CF6,
+            "strokeWidth": 1.2,
+            "width": 116,
+        }],
+        "scaledAt": 100.0,
+        "version": 8,
+    }
+    content = json.dumps(layout, separators=(",", ":"))
+    (ASSET_DIR / "default.json").write_text(content, encoding="utf-8")
+    (ASSET_DIR / "vortex_controls.json").write_text(content, encoding="utf-8")
+
+
 def generate_intro_sound() -> None:
+    """A soft, warm three-note startup chime with no noise or hard impacts."""
     sample_rate = 44100
-    duration = 3.6
+    duration = 2.8
     count = int(sample_rate * duration)
-    rng = random.Random(141403)
     samples = [0.0] * count
 
-    # Low cinematic bed.
+    # Quiet warm pad under the chime.
     for i in range(count):
         t = i / sample_rate
-        bed = math.sin(2 * math.pi * 55 * t) * 0.10 + math.sin(2 * math.pi * 82.5 * t) * 0.035
-        samples[i] += bed * min(1.0, t / 0.35) * min(1.0, (duration - t) / 0.65)
+        fade = min(1.0, t / 0.45) * min(1.0, (duration - t) / 0.85)
+        pad = math.sin(2 * math.pi * 130.81 * t) * 0.035
+        pad += math.sin(2 * math.pi * 196.00 * t) * 0.018
+        samples[i] += pad * fade
 
-    # Filtered-noise riser into the logo reveal.
-    previous = 0.0
-    for i in range(count):
-        t = i / sample_rate
-        if 0.25 <= t <= 1.85:
-            noise = rng.uniform(-1.0, 1.0)
-            previous = previous * 0.86 + noise * 0.14
-            env = ((t - 0.25) / 1.6) ** 2
-            samples[i] += previous * env * 0.55
-
-    # Soft impact at the wordmark arrival.
-    impact_start = int(1.9 * sample_rate)
-    for i in range(impact_start, min(count, impact_start + int(1.1 * sample_rate))):
-        t = (i - impact_start) / sample_rate
-        env = math.exp(-t * 5.2)
-        samples[i] += math.sin(2 * math.pi * (68 - 18 * t) * t) * env * 0.42
-        samples[i] += rng.uniform(-1.0, 1.0) * env * 0.08
-
-    # Three clean confirmation tones.
-    for start, frequency in ((2.02, 523.25), (2.24, 659.25), (2.46, 783.99)):
+    # A major arpeggio: rounded sine tones, slow attack and smooth exponential decay.
+    for start, frequency in ((0.35, 440.00), (0.62, 554.37), (0.89, 659.25)):
         start_i = int(start * sample_rate)
-        length = int(0.85 * sample_rate)
+        length = int(1.65 * sample_rate)
         for i in range(start_i, min(count, start_i + length)):
             t = (i - start_i) / sample_rate
-            env = (1 - math.exp(-t * 90)) * math.exp(-t * 5.8)
-            samples[i] += math.sin(2 * math.pi * frequency * t) * env * 0.12
+            attack = 1.0 - math.exp(-t * 55.0)
+            env = attack * math.exp(-t * 3.1)
+            tone = math.sin(2 * math.pi * frequency * t)
+            tone += math.sin(2 * math.pi * frequency * 2.0 * t) * 0.12
+            samples[i] += tone * env * 0.16
 
-    # Final airy tail.
-    tail_start = int(2.85 * sample_rate)
-    previous = 0.0
-    for i in range(tail_start, count):
-        t = (i - tail_start) / sample_rate
-        noise = rng.uniform(-1.0, 1.0)
-        previous = previous * 0.93 + noise * 0.07
-        samples[i] += previous * math.sin(math.pi * min(1.0, t / 0.75)) * 0.10
+    # Gentle high shimmer, kept well below the main notes.
+    for start, frequency in ((1.05, 880.00), (1.32, 1108.73)):
+        start_i = int(start * sample_rate)
+        length = int(1.2 * sample_rate)
+        for i in range(start_i, min(count, start_i + length)):
+            t = (i - start_i) / sample_rate
+            env = (1.0 - math.exp(-t * 70.0)) * math.exp(-t * 4.2)
+            samples[i] += math.sin(2 * math.pi * frequency * t) * env * 0.035
 
     peak = max(abs(value) for value in samples) or 1.0
-    gain = 0.82 / peak
+    gain = 0.58 / peak
     pcm = bytearray()
     for value in samples:
         sample = int(max(-1.0, min(1.0, value * gain)) * 32767)
@@ -219,14 +280,14 @@ def generate_intro_sound() -> None:
 def generate_svg_masters() -> None:
     BRAND_DIR.mkdir(parents=True, exist_ok=True)
     mark = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" fill="none">
-  <path fill="#3DDC84" d="M18 22h20l22 44 22-44h12L65 88H49L18 22Z"/>
-  <path fill="#67E8F9" d="M47 22h8l11 27-8 16-11-43Z"/>
-  <path fill="#3DDC84" d="M82 14h8v8h-8z"/>
+  <path fill="#8B5CF6" d="M18 22h20l22 44 22-44h12L65 88H49L18 22Z"/>
+  <path fill="#C6FF4A" d="M47 22h8l11 27-8 16-11-43Z"/>
+  <path fill="#8B5CF6" d="M82 14h8v8h-8z"/>
 </svg>
 """
     wordmark = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 260" fill="none">
   <text x="700" y="166" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="180" font-weight="700" letter-spacing="28" fill="#F4F8F5">VORTEX</text>
-  <text x="700" y="232" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="42" font-weight="700" letter-spacing="18" fill="#3DDC84">LAUNCHER</text>
+  <text x="700" y="232" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="42" font-weight="700" letter-spacing="18" fill="#8B5CF6">LAUNCHER</text>
 </svg>
 """
     (BRAND_DIR / "vortex_master_logo.svg").write_text(mark, encoding="utf-8")
@@ -235,6 +296,7 @@ def generate_svg_masters() -> None:
 
 if __name__ == "__main__":
     generate_skins()
+    generate_control_layout()
     generate_intro_sound()
     generate_svg_masters()
-    print("Generated five 64x64 skins, intro WAV, and SVG brand masters.")
+    print("Generated five 64x64 skins, compact controls, intro WAV, and SVG brand masters.")

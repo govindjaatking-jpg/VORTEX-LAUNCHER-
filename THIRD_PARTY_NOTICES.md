@@ -13,4 +13,4 @@ VORTEX does not use the SDK's authentication, voice, Bluetooth, microphone, or m
 
 ## Original VORTEX assets
 
-The VORTEX mark, wordmark, wallpaper, five bundled skins, and intro sound under `assets/branding/`, `ZalithLauncher/src/main/assets/skins/`, and `ZalithLauncher/src/main/assets/vortex_intro.wav` were generated for this project. No Minecraft game textures or third-party launcher artwork are included in those assets.
+The VORTEX mark, wordmark, wallpaper, compact touch-control layout, five bundled skins, and intro sound under `assets/branding/`, `ZalithLauncher/src/main/assets/skins/`, and `ZalithLauncher/src/main/assets/vortex_intro.wav` were generated for this project. No Minecraft game textures or third-party launcher artwork are included in those assets.

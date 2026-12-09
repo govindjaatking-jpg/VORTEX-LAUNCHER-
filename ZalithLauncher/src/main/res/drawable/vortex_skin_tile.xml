@@ -2,7 +2,7 @@
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_selected="true">
         <shape android:shape="rectangle">
-            <solid android:color="#173B26" />
+            <solid android:color="#292243" />
             <stroke android:width="2dp" android:color="@color/vortex_accent" />
         </shape>
     </item>

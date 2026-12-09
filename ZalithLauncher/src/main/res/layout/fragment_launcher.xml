@@ -24,7 +24,7 @@
 
             <!-- Original VORTEX navigation rail: every existing tool remains one tap away. -->
             <LinearLayout
-                android:layout_width="@dimen/_92sdp"
+                android:layout_width="@dimen/_72sdp"
                 android:layout_height="match_parent"
                 android:background="@drawable/vortex_rail_background"
                 android:orientation="vertical"
@@ -33,18 +33,18 @@
 
                 <ImageView
                     android:id="@+id/vortex_logo"
-                    android:layout_width="@dimen/_38sdp"
-                    android:layout_height="@dimen/_38sdp"
+                    android:layout_width="@dimen/_34sdp"
+                    android:layout_height="@dimen/_34sdp"
                     android:layout_gravity="center_horizontal"
                     android:layout_marginBottom="@dimen/_8sdp"
                     android:src="@drawable/ic_vortex_mark" />
 
                 <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
                     android:id="@+id/versions_button"
+                    android:contentDescription="@string/vortex_quick_versions"
                     android:layout_width="match_parent"
-                    android:layout_height="0dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/vortex_tool_button"
+                    android:layout_height="@dimen/_46sdp"
+                    android:background="@drawable/vortex_action_tile"
                     android:gravity="center"
                     android:orientation="vertical"
                     android:paddingVertical="@dimen/_2sdp"
@@ -52,30 +52,19 @@
 
                     <ImageView
                         android:id="@+id/version_quick_icon"
-                        android:layout_width="@dimen/_24sdp"
-                        android:layout_height="@dimen/_24sdp"
-                        android:src="@drawable/ic_minecraft"
+                        android:layout_width="@dimen/_27sdp"
+                        android:layout_height="@dimen/_27sdp"
+                        android:src="@drawable/ic_vortex_versions"
                         app:tint="@color/vortex_accent" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_2sdp"
-                        android:ellipsize="end"
-                        android:maxLines="1"
-                        android:text="@string/vortex_quick_versions"
-                        android:textColor="@color/vortex_text_muted"
-                        android:textSize="@dimen/_7ssp"
-                        android:textStyle="bold" />
                 </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
 
                 <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
                     android:id="@+id/custom_control_button"
+                    android:contentDescription="@string/custom_control_title"
                     android:layout_width="match_parent"
-                    android:layout_height="0dp"
-                    android:layout_weight="1"
+                    android:layout_height="@dimen/_46sdp"
                     android:layout_marginTop="@dimen/_3sdp"
-                    android:background="@drawable/vortex_tool_button"
+                    android:background="@drawable/vortex_action_tile"
                     android:gravity="center"
                     android:orientation="vertical"
                     android:paddingVertical="@dimen/_2sdp"
@@ -83,30 +72,19 @@
 
                     <ImageView
                         android:id="@+id/custom_control_icon"
-                        android:layout_width="@dimen/_24sdp"
-                        android:layout_height="@dimen/_24sdp"
-                        android:src="@drawable/ic_menu_custom_controls"
+                        android:layout_width="@dimen/_27sdp"
+                        android:layout_height="@dimen/_27sdp"
+                        android:src="@drawable/ic_vortex_controls"
                         app:tint="@color/vortex_accent_secondary" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_2sdp"
-                        android:ellipsize="end"
-                        android:maxLines="1"
-                        android:text="@string/custom_control_title"
-                        android:textColor="@color/vortex_text_muted"
-                        android:textSize="@dimen/_7ssp"
-                        android:textStyle="bold" />
                 </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
 
                 <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
                     android:id="@+id/open_main_dir_button"
+                    android:contentDescription="@string/main_open_main_dir"
                     android:layout_width="match_parent"
-                    android:layout_height="0dp"
-                    android:layout_weight="1"
+                    android:layout_height="@dimen/_46sdp"
                     android:layout_marginTop="@dimen/_3sdp"
-                    android:background="@drawable/vortex_tool_button"
+                    android:background="@drawable/vortex_action_tile"
                     android:gravity="center"
                     android:orientation="vertical"
                     android:paddingVertical="@dimen/_2sdp"
@@ -114,30 +92,19 @@
 
                     <ImageView
                         android:id="@+id/open_main_dir_icon"
-                        android:layout_width="@dimen/_24sdp"
-                        android:layout_height="@dimen/_24sdp"
-                        android:src="@drawable/ic_folder"
+                        android:layout_width="@dimen/_27sdp"
+                        android:layout_height="@dimen/_27sdp"
+                        android:src="@drawable/ic_vortex_files"
                         app:tint="@color/vortex_accent" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_2sdp"
-                        android:ellipsize="end"
-                        android:maxLines="1"
-                        android:text="@string/main_open_main_dir"
-                        android:textColor="@color/vortex_text_muted"
-                        android:textSize="@dimen/_7ssp"
-                        android:textStyle="bold" />
                 </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
 
                 <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
                     android:id="@+id/install_jar_button"
+                    android:contentDescription="@string/main_install_jar_file"
                     android:layout_width="match_parent"
-                    android:layout_height="0dp"
-                    android:layout_weight="1"
+                    android:layout_height="@dimen/_46sdp"
                     android:layout_marginTop="@dimen/_3sdp"
-                    android:background="@drawable/vortex_tool_button"
+                    android:background="@drawable/vortex_action_tile"
                     android:gravity="center"
                     android:orientation="vertical"
                     android:paddingVertical="@dimen/_2sdp"
@@ -145,30 +112,19 @@
 
                     <ImageView
                         android:id="@+id/install_jar_icon"
-                        android:layout_width="@dimen/_24sdp"
-                        android:layout_height="@dimen/_24sdp"
-                        android:src="@drawable/ic_java"
+                        android:layout_width="@dimen/_27sdp"
+                        android:layout_height="@dimen/_27sdp"
+                        android:src="@drawable/ic_vortex_jar"
                         app:tint="@color/vortex_accent_secondary" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_2sdp"
-                        android:ellipsize="end"
-                        android:maxLines="1"
-                        android:text="@string/main_install_jar_file"
-                        android:textColor="@color/vortex_text_muted"
-                        android:textSize="@dimen/_7ssp"
-                        android:textStyle="bold" />
                 </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
 
                 <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
                     android:id="@+id/share_logs_button"
+                    android:contentDescription="@string/main_share_logs"
                     android:layout_width="match_parent"
-                    android:layout_height="0dp"
-                    android:layout_weight="1"
+                    android:layout_height="@dimen/_46sdp"
                     android:layout_marginTop="@dimen/_3sdp"
-                    android:background="@drawable/vortex_tool_button"
+                    android:background="@drawable/vortex_action_tile"
                     android:gravity="center"
                     android:orientation="vertical"
                     android:paddingVertical="@dimen/_2sdp"
@@ -176,30 +132,19 @@
 
                     <ImageView
                         android:id="@+id/share_logs_icon"
-                        android:layout_width="@dimen/_24sdp"
-                        android:layout_height="@dimen/_24sdp"
-                        android:src="@drawable/ic_share"
+                        android:layout_width="@dimen/_27sdp"
+                        android:layout_height="@dimen/_27sdp"
+                        android:src="@drawable/ic_vortex_logs"
                         app:tint="@color/vortex_accent_secondary" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_2sdp"
-                        android:ellipsize="end"
-                        android:maxLines="1"
-                        android:text="@string/main_share_logs"
-                        android:textColor="@color/vortex_text_muted"
-                        android:textSize="@dimen/_7ssp"
-                        android:textStyle="bold" />
                 </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
 
                 <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
                     android:id="@+id/about_button"
+                    android:contentDescription="@string/about_tab"
                     android:layout_width="match_parent"
-                    android:layout_height="0dp"
-                    android:layout_weight="1"
+                    android:layout_height="@dimen/_46sdp"
                     android:layout_marginTop="@dimen/_3sdp"
-                    android:background="@drawable/vortex_tool_button"
+                    android:background="@drawable/vortex_action_tile"
                     android:gravity="center"
                     android:orientation="vertical"
                     android:paddingVertical="@dimen/_2sdp"
@@ -207,13 +152,14 @@
 
                     <ImageView
                         android:id="@+id/about_icon"
-                        android:layout_width="@dimen/_24sdp"
-                        android:layout_height="@dimen/_24sdp"
-                        android:src="@drawable/ic_about"
+                        android:layout_width="@dimen/_27sdp"
+                        android:layout_height="@dimen/_27sdp"
+                        android:src="@drawable/ic_vortex_info"
                         app:tint="@color/vortex_accent" />
 
                     <TextView
                         android:id="@+id/about_text"
+                        android:visibility="invisible"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_2sdp"
@@ -368,19 +314,19 @@
 
                 <com.movtery.zalithlauncher.ui.view.AnimButton
                     android:id="@+id/skin_button"
-                    android:layout_width="0dp"
-                    android:layout_height="@dimen/_42sdp"
+                    android:layout_width="@dimen/_46sdp"
+                    android:layout_height="@dimen/_46sdp"
                     android:layout_marginHorizontal="@dimen/_4sdp"
                     android:layout_marginBottom="@dimen/_4sdp"
-                    android:text="@string/vortex_open_skin_pack"
-                    android:textAllCaps="true"
-                    android:textColor="@color/vortex_accent"
-                    android:textSize="@dimen/_10ssp"
-                    android:textStyle="bold"
-                    app:buttonDrawable="@drawable/vortex_version_card"
+                    android:contentDescription="@string/vortex_open_skin_pack"
+                    android:padding="@dimen/_11sdp"
+                    android:text=""
+                    app:buttonDrawable="@drawable/vortex_action_tile"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent" />
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:srcCompat="@drawable/ic_vortex_skin"
+                    app:tint="@color/vortex_accent" />
             </androidx.constraintlayout.widget.ConstraintLayout>
         </LinearLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
@@ -472,27 +418,30 @@
 
             <ImageButton
                 android:id="@+id/manager_profile_button"
-                android:layout_width="@dimen/_50sdp"
-                android:layout_height="@dimen/_50sdp"
+                android:layout_width="@dimen/_58sdp"
+                android:layout_height="@dimen/_58sdp"
                 android:layout_marginEnd="@dimen/_8sdp"
-                android:background="@drawable/vortex_version_card"
-                android:padding="@dimen/_12sdp"
+                android:background="@drawable/vortex_action_tile"
+                android:contentDescription="@string/version_manager_title"
+                android:padding="@dimen/_15sdp"
                 android:scaleType="fitCenter"
-                android:src="@drawable/ic_setting"
+                android:src="@drawable/ic_vortex_settings"
                 app:tint="@color/primary_text" />
 
             <com.movtery.zalithlauncher.ui.view.AnimButton
                 android:id="@+id/play_button"
-                android:layout_width="210dp"
+                android:layout_width="@dimen/_64sdp"
                 android:layout_height="@dimen/_58sdp"
                 android:fontFamily="sans"
-                android:letterSpacing="0.14"
-                android:text="@string/main_launch"
-                android:textAllCaps="true"
+                android:contentDescription="@string/main_launch"
+                android:padding="@dimen/_18sdp"
+                android:text=""
                 android:textColor="@color/vortex_launch_text"
                 android:textSize="@dimen/_15ssp"
                 android:textStyle="bold"
-                app:buttonDrawable="@drawable/vortex_launch_button_selector" />
+                app:buttonDrawable="@drawable/vortex_launch_button_selector"
+                app:srcCompat="@drawable/ic_vortex_play"
+                app:tint="@color/vortex_launch_text" />
         </LinearLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
