@@ -88,7 +88,14 @@ jobs:
       - name: Build Debug ${{matrix.arch}}
         run: |
           chmod +x gradlew
-          ./gradlew ZalithLauncher:assembleDebug -Darch=${{ matrix.arch }}
+          set -o pipefail
+          ./gradlew ZalithLauncher:assembleDebug -Darch=${{ matrix.arch }} --stacktrace 2>&1 | tee build.log
+
+      - name: Report build diagnostics
+        if: failure()
+        run: |
+          LOG_B64=$(tail -c 24000 build.log | base64 -w0)
+          echo "::error title=Vortex Gradle diagnostics::${LOG_B64}"
 
       - name: Upload Debug ${{matrix.arch}}
         uses: actions/upload-artifact@v4
