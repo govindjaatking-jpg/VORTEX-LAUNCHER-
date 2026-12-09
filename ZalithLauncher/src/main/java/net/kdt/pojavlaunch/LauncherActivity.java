@@ -13,6 +13,8 @@ import android.os.Bundle;
 import android.text.method.LinkMovementMethod;
 import android.text.util.Linkify;
 import android.view.View;
+import android.view.animation.AccelerateDecelerateInterpolator;
+import android.view.animation.OvershootInterpolator;
 import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
@@ -355,6 +357,9 @@ public class LauncherActivity extends BaseActivity {
 
         processFragment();
         processViews();
+        if (savedInstanceState == null && AllSettings.getAnimation().getValue()) {
+            playLaunchIntro();
+        }
 
         mRequestNotificationPermissionLauncher = registerForActivityResult(
                 new ActivityResultContracts.RequestPermission(),
@@ -386,6 +391,68 @@ public class LauncherActivity extends BaseActivity {
             UpdateUtils.checkDownloadedPackage(this, false, true);
             return null;
         }).execute();
+    }
+
+    private void playLaunchIntro() {
+        binding.introOverlay.setVisibility(View.VISIBLE);
+        binding.introOverlay.setAlpha(1f);
+        binding.introLogo.setAlpha(0f);
+        binding.introLogo.setScaleX(0.55f);
+        binding.introLogo.setScaleY(0.55f);
+        binding.introLogo.setRotation(-24f);
+        binding.introWordmark.setAlpha(0f);
+        binding.introWordmark.setTranslationY(36f);
+        binding.introLine.setAlpha(0f);
+        binding.introLine.setScaleX(0f);
+        binding.containerFragment.setAlpha(0f);
+        binding.containerFragment.setTranslationY(18f);
+
+        binding.introLogo.animate()
+                .alpha(1f)
+                .scaleX(1f)
+                .scaleY(1f)
+                .rotation(0f)
+                .setDuration(720)
+                .setInterpolator(new OvershootInterpolator(1.25f))
+                .start();
+        binding.introWordmark.animate()
+                .alpha(1f)
+                .translationY(0f)
+                .setStartDelay(170)
+                .setDuration(520)
+                .setInterpolator(new AccelerateDecelerateInterpolator())
+                .start();
+        binding.introLine.animate()
+                .alpha(1f)
+                .scaleX(1f)
+                .setStartDelay(360)
+                .setDuration(620)
+                .setInterpolator(new AccelerateDecelerateInterpolator())
+                .start();
+
+        binding.introOverlay.postDelayed(() -> {
+            binding.containerFragment.animate()
+                    .alpha(1f)
+                    .translationY(0f)
+                    .setDuration(420)
+                    .setInterpolator(new AccelerateDecelerateInterpolator())
+                    .start();
+            binding.introOverlay.animate()
+                    .alpha(0f)
+                    .setDuration(460)
+                    .setInterpolator(new AccelerateDecelerateInterpolator())
+                    .withEndAction(() -> binding.introOverlay.setVisibility(View.GONE))
+                    .start();
+        }, 1080);
+        binding.introOverlay.postDelayed(() -> {
+            if (isFinishing() || isDestroyed()) return;
+            binding.introOverlay.animate().cancel();
+            binding.containerFragment.animate().cancel();
+            binding.containerFragment.setAlpha(1f);
+            binding.containerFragment.setTranslationY(0f);
+            binding.introOverlay.setAlpha(0f);
+            binding.introOverlay.setVisibility(View.GONE);
+        }, 1800);
     }
 
     private void processFragment() {

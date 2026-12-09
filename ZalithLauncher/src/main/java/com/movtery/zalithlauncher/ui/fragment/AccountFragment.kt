@@ -1,8 +1,10 @@
 package com.movtery.zalithlauncher.ui.fragment
 
 import android.annotation.SuppressLint
+import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.graphics.Typeface
+import android.net.Uri
 import android.os.Bundle
 import android.text.SpannableString
 import android.text.Spanned
@@ -16,6 +18,7 @@ import android.view.animation.LayoutAnimationController
 import android.widget.EditText
 import android.widget.PopupWindow
 import android.widget.Toast
+import androidx.activity.result.ActivityResultLauncher
 import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -58,6 +61,7 @@ import com.movtery.zalithlauncher.utils.http.NetworkUtils
 import com.movtery.zalithlauncher.utils.path.PathManager
 import com.movtery.zalithlauncher.utils.stringutils.StringUtils
 import net.kdt.pojavlaunch.Tools
+import net.kdt.pojavlaunch.contracts.OpenDocumentWithExtension
 import net.kdt.pojavlaunch.fragments.MicrosoftLoginFragment
 import net.kdt.pojavlaunch.value.MinecraftAccount
 import org.apache.commons.io.FileUtils
@@ -66,6 +70,8 @@ import org.greenrobot.eventbus.Subscribe
 import org.greenrobot.eventbus.ThreadMode
 import org.json.JSONObject
 import java.io.File
+import java.io.FileOutputStream
+import java.io.IOException
 import java.util.regex.Pattern
 
 
@@ -107,6 +113,14 @@ class AccountFragment : FragmentWithAnim(R.layout.fragment_account), View.OnClic
     private val mOtherServerViewList: MutableList<View> = ArrayList()
 
     private lateinit var mProgressDialog: AlertDialog
+    private lateinit var skinPickerLauncher: ActivityResultLauncher<Any>
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        skinPickerLauncher = registerForActivityResult(OpenDocumentWithExtension("png", false)) { uris: List<Uri>? ->
+            uris?.firstOrNull()?.let { importPlayerSkin(it) }
+        }
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -223,10 +237,95 @@ class AccountFragment : FragmentWithAnim(R.layout.fragment_account), View.OnClic
 
             addServer.setOnClickListener(this@AccountFragment)
             returnButton.setOnClickListener(this@AccountFragment)
+            changeSkinButton.setOnClickListener {
+                if (AccountsManager.currentAccount == null) {
+                    Toast.makeText(context, R.string.account_skin_no_account, Toast.LENGTH_SHORT).show()
+                } else {
+                    skinPickerLauncher.launch("png")
+                }
+            }
+            resetSkinButton.setOnClickListener { resetPlayerSkin() }
         }
 
         reloadAccounts()
         refreshOtherServer()
+    }
+
+    private fun importPlayerSkin(uri: Uri) {
+        val account = AccountsManager.currentAccount ?: return
+        val context = requireContext()
+        val dialog = ZHTools.createTaskRunningDialog(context)
+        Task.runTask {
+            val tempSkin = File(context.cacheDir, "vortex_skin_import.png")
+            context.contentResolver.openInputStream(uri)?.use { input ->
+                FileOutputStream(tempSkin).use { output -> input.copyTo(output) }
+            } ?: throw IOException("Unable to open the selected skin")
+
+            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            BitmapFactory.decodeFile(tempSkin.absolutePath, bounds)
+            if (!isValidMinecraftSkin(bounds.outWidth, bounds.outHeight)) {
+                throw IllegalArgumentException(context.getString(R.string.account_skin_invalid))
+            }
+
+            val skinDir = PathManager.DIR_USER_SKIN.apply { if (!exists()) mkdirs() }
+            tempSkin.copyTo(File(skinDir, account.uniqueUUID + ".png"), overwrite = true)
+            account.customSkin = true
+            account.save()
+            tempSkin.delete()
+            syncCustomSkinLoader(account)
+        }.ended(TaskExecutors.getAndroidUI()) {
+            refreshSkinUi()
+            Toast.makeText(context, R.string.account_skin_imported, Toast.LENGTH_SHORT).show()
+        }.onThrowable { e ->
+            Logging.e("AccountFragment", "Failed to import player skin", e)
+            Tools.showErrorRemote(e)
+        }.finallyTask(TaskExecutors.getAndroidUI()) {
+            dialog.dismiss()
+        }.execute()
+    }
+
+    private fun resetPlayerSkin() {
+        val account = AccountsManager.currentAccount
+        if (account == null) {
+            Toast.makeText(requireContext(), R.string.account_skin_no_account, Toast.LENGTH_SHORT).show()
+            return
+        }
+        val skinFile = File(PathManager.DIR_USER_SKIN, account.uniqueUUID + ".png")
+        if (skinFile.exists()) FileUtils.deleteQuietly(skinFile)
+        account.customSkin = false
+        runCatching { account.save() }.onFailure {
+            Logging.e("AccountFragment", "Failed to reset the skin preference", it)
+        }
+        syncCustomSkinLoader(account)
+        refreshSkinUi()
+        Toast.makeText(requireContext(), R.string.account_skin_reset, Toast.LENGTH_SHORT).show()
+    }
+
+    /** Keep CustomSkinLoader's local-skin path in sync when that mod is installed. */
+    private fun syncCustomSkinLoader(account: MinecraftAccount) {
+        val safeName = account.username.replace(Regex("[^A-Za-z0-9_]"), "_")
+        val localSkins = File(PathManager.DIR_GAME_HOME, "CustomSkinLoader/LocalSkin/skins")
+        val loaderSkin = File(localSkins, "$safeName.png")
+        val launcherSkin = File(PathManager.DIR_USER_SKIN, account.uniqueUUID + ".png")
+        if (account.customSkin && launcherSkin.exists()) {
+            localSkins.mkdirs()
+            launcherSkin.copyTo(loaderSkin, overwrite = true)
+        } else {
+            FileUtils.deleteQuietly(loaderSkin)
+        }
+    }
+
+    private fun refreshSkinUi() {
+        mAccountViewWrapper.refreshAccountInfo()
+        mAccountAdapter.notifyDataSetChanged()
+        EventBus.getDefault().post(AccountUpdateEvent())
+    }
+
+    private fun isValidMinecraftSkin(width: Int, height: Int): Boolean {
+        return (width == 64 && height == 64) ||
+                (width == 128 && height == 128) ||
+                (width == 64 && height == 32) ||
+                (width == 128 && height == 64)
     }
 
     @SuppressLint("NotifyDataSetChanged")

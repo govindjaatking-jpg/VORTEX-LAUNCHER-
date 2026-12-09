@@ -65,6 +65,15 @@ public class MainMenuFragment extends FragmentWithAnim {
         binding.aboutText.setText(InfoCenter.replaceName(requireActivity(), R.string.about_tab));
         binding.aboutButton.setOnClickListener(v -> ZHTools.swapFragmentWithAnim(this, AboutFragment.class, AboutFragment.TAG, null));
         binding.customControlButton.setOnClickListener(v -> ZHTools.swapFragmentWithAnim(this, ControlButtonFragment.class, ControlButtonFragment.TAG, null));
+        binding.versionsButton.setOnClickListener(v -> {
+            if (!isTaskRunning()) {
+                ZHTools.swapFragmentWithAnim(this, VersionsListFragment.class, VersionsListFragment.TAG, null);
+            } else {
+                ViewAnimUtils.setViewAnim(binding.versionsButton, Animations.Shake);
+                TaskExecutors.runInUIThread(() -> Toast.makeText(requireContext(), R.string.version_manager_task_in_progress, Toast.LENGTH_SHORT).show());
+            }
+        });
+        binding.skinButton.setOnClickListener(v -> ZHTools.swapFragmentWithAnim(this, AccountFragment.class, AccountFragment.TAG, null));
         binding.openMainDirButton.setOnClickListener(v -> {
             Bundle bundle = new Bundle();
             bundle.putString(FilesFragment.BUNDLE_LIST_PATH, PathManager.DIR_GAME_HOME);
@@ -160,14 +169,14 @@ public class MainMenuFragment extends FragmentWithAnim {
     @Override
     public void slideIn(AnimPlayer animPlayer) {
         animPlayer.apply(new AnimPlayer.Entry(binding.launcherMenu, Animations.BounceInDown))
-                .apply(new AnimPlayer.Entry(binding.playLayout, Animations.BounceInLeft))
+                .apply(new AnimPlayer.Entry(binding.playLayout, Animations.BounceInUp))
                 .apply(new AnimPlayer.Entry(binding.playButtonsLayout, Animations.BounceEnlarge));
     }
 
     @Override
     public void slideOut(AnimPlayer animPlayer) {
         animPlayer.apply(new AnimPlayer.Entry(binding.launcherMenu, Animations.FadeOutUp))
-                .apply(new AnimPlayer.Entry(binding.playLayout, Animations.FadeOutRight))
+                .apply(new AnimPlayer.Entry(binding.playLayout, Animations.FadeOutDown))
                 .apply(new AnimPlayer.Entry(binding.playButtonsLayout, Animations.BounceShrink));
     }
 }

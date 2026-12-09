@@ -26,7 +26,10 @@
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/_12sdp"
                 android:text="@string/setting_category_download"
-                android:textColor="@color/settings_category" />
+                android:letterSpacing="0.12"
+                android:textColor="@color/settings_category"
+                android:textSize="@dimen/_10ssp"
+                android:textStyle="bold" />
 
             <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
                 android:id="@+id/checkLibraries_layout"
@@ -272,7 +275,10 @@
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/_12sdp"
                 android:text="@string/setting_category_personalization"
-                android:textColor="@color/settings_category" />
+                android:letterSpacing="0.12"
+                android:textColor="@color/settings_category"
+                android:textSize="@dimen/_10ssp"
+                android:textStyle="bold" />
 
             <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
                 android:id="@+id/launcherTheme_layout"
@@ -477,7 +483,10 @@
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/_12sdp"
                 android:text="@string/setting_category_launcher"
-                android:textColor="@color/settings_category" />
+                android:letterSpacing="0.12"
+                android:textColor="@color/settings_category"
+                android:textSize="@dimen/_10ssp"
+                android:textStyle="bold" />
 
             <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
                 android:id="@+id/enableLogOutput_layout"

@@ -4,18 +4,18 @@
         <shape android:shape="rectangle">
             <gradient
                 android:angle="0"
-                android:startColor="#101227"
-                android:centerColor="#17142E"
-                android:endColor="#102334" />
+                android:startColor="#0B1218"
+                android:centerColor="#101D25"
+                android:endColor="#0A1A2A" />
         </shape>
     </item>
     <item android:gravity="bottom" android:height="2dp">
         <shape android:shape="rectangle">
             <gradient
                 android:angle="0"
-                android:startColor="#22D3EE"
-                android:centerColor="#8B5CF6"
-                android:endColor="#22D3EE" />
+                android:startColor="#2DD4BF"
+                android:centerColor="#38BDF8"
+                android:endColor="#2DD4BF" />
         </shape>
     </item>
 </layer-list>

@@ -15,6 +15,7 @@ class CopyDefaultFromAssets {
             if (checkDirectoryEmpty(PathManager.DIR_CTRLMAP_PATH)) {
                 Tools.copyAssetFile(context, "default.json", PathManager.DIR_CTRLMAP_PATH, false)
             }
+            Tools.copyAssetFile(context, "mojo_controls.json", PathManager.DIR_CTRLMAP_PATH, false)
         }
 
         private fun checkDirectoryEmpty(dir: String?): Boolean {

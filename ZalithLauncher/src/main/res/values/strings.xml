@@ -4,6 +4,15 @@
     <string name="vortex_tagline" translatable="false">MINECRAFT, REIMAGINED</string>
     <string name="vortex_command_center" translatable="false">COMMAND CENTER</string>
     <string name="vortex_quick_tools" translatable="false">QUICK TOOLS</string>
+    <string name="vortex_quick_versions" translatable="false">VERSIONS</string>
+    <string name="vortex_player_profile" translatable="false">PLAYER PROFILE</string>
+    <string name="account_change_skin">Change Skin</string>
+    <string name="account_reset_skin">Reset Skin</string>
+    <string name="account_skin_imported">Player skin updated</string>
+    <string name="account_skin_reset">Player skin reset to default</string>
+    <string name="account_skin_invalid">Choose a valid Minecraft skin PNG (64x64, 128x128, 64x32 or 128x64).</string>
+    <string name="account_skin_no_account">Add or select an account first.</string>
+    <string name="account_skin_note">Updates the launcher profile and CustomSkinLoader local-skin cache. In-game display requires a compatible skin mod.</string>
     <string name="generic_open">Open</string>
     <string name="generic_close">Close</string>
     <string name="generic_return">Return</string>

@@ -32,6 +32,7 @@ public class MinecraftAccount {
     public String otherAccount;
     public String otherPassword;
     public String accountType;
+    public boolean customSkin;
     private final String uniqueUUID = UUID.randomUUID().toString().toLowerCase(Locale.ROOT);
 
     public void updateMicrosoftSkin() {
@@ -44,6 +45,8 @@ public class MinecraftAccount {
 
     private void updateSkin(String url) {
         File skinFile = new File(PathManager.DIR_USER_SKIN, uniqueUUID + ".png");
+        // Never discard a skin that the player selected in the launcher.
+        if (customSkin && skinFile.exists()) return;
         if (skinFile.exists()) FileUtils.deleteQuietly(skinFile); //清除一次皮肤文件
         try {
             new SkinFileDownloader().yggdrasil(url, skinFile, profileId);
