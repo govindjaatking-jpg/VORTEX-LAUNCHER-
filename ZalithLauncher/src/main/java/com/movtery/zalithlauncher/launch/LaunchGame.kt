@@ -11,6 +11,7 @@ import com.movtery.zalithlauncher.event.single.AccountUpdateEvent
 import com.movtery.zalithlauncher.feature.accounts.AccountType
 import com.movtery.zalithlauncher.feature.accounts.AccountUtils
 import com.movtery.zalithlauncher.feature.accounts.AccountsManager
+import com.movtery.zalithlauncher.feature.discord.DiscordRichPresence
 import com.movtery.zalithlauncher.feature.log.Logging
 import com.movtery.zalithlauncher.feature.version.Version
 import com.movtery.zalithlauncher.renderer.Renderers
@@ -157,10 +158,16 @@ class LaunchGame {
 
             JREUtils.redirectAndPrintJRELog()
 
-            launch(activity, account, minecraftVersion, javaRuntime, customArgs)
-
-            //Note that we actually stall in the above function, even if the game crashes. But let's be safe.
-            GameService.setActive(false)
+            val presenceState = minecraftVersion.getVersionInfo()?.getInfoString()
+                ?: "Playing Minecraft: Java Edition"
+            DiscordRichPresence.start(activity, minecraftVersion.getVersionName(), presenceState)
+            try {
+                launch(activity, account, minecraftVersion, javaRuntime, customArgs)
+            } finally {
+                // launchWithUtils blocks for the game session; stop RPC on normal exit or a Java crash.
+                DiscordRichPresence.stop()
+                GameService.setActive(false)
+            }
         }
 
         private fun getRuntime(activity: Activity, version: Version, targetJavaVersion: Int): String {

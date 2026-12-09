@@ -8,6 +8,8 @@ import android.app.NotificationManager;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
+import android.media.AudioAttributes;
+import android.media.MediaPlayer;
 import android.os.Build;
 import android.os.Bundle;
 import android.text.method.LinkMovementMethod;
@@ -126,6 +128,7 @@ public class LauncherActivity extends BaseActivity {
     private ProgressServiceKeeper mProgressServiceKeeper;
     private NotificationManager mNotificationManager;
     private Future<?> checkNotice;
+    private MediaPlayer introSound;
 
     /* Allows to switch from one button "type" to another */
     private final FragmentManager.FragmentLifecycleCallbacks mFragmentCallbackListener = new FragmentManager.FragmentLifecycleCallbacks() {
@@ -404,46 +407,61 @@ public class LauncherActivity extends BaseActivity {
         binding.introWordmark.setTranslationY(36f);
         binding.introLine.setAlpha(0f);
         binding.introLine.setScaleX(0f);
+        binding.introTagline.setAlpha(0f);
+        binding.introTagline.setTranslationY(12f);
         binding.containerFragment.setAlpha(0f);
         binding.containerFragment.setTranslationY(18f);
+
+        playIntroSound();
 
         binding.introLogo.animate()
                 .alpha(1f)
                 .scaleX(1f)
                 .scaleY(1f)
                 .rotation(0f)
-                .setDuration(720)
-                .setInterpolator(new OvershootInterpolator(1.25f))
+                .setDuration(900)
+                .setInterpolator(new OvershootInterpolator(1.15f))
                 .start();
         binding.introWordmark.animate()
                 .alpha(1f)
                 .translationY(0f)
-                .setStartDelay(170)
-                .setDuration(520)
+                .setStartDelay(450)
+                .setDuration(700)
                 .setInterpolator(new AccelerateDecelerateInterpolator())
                 .start();
         binding.introLine.animate()
                 .alpha(1f)
                 .scaleX(1f)
-                .setStartDelay(360)
-                .setDuration(620)
+                .setStartDelay(900)
+                .setDuration(700)
+                .setInterpolator(new AccelerateDecelerateInterpolator())
+                .start();
+        binding.introTagline.animate()
+                .alpha(1f)
+                .translationY(0f)
+                .setStartDelay(1250)
+                .setDuration(650)
                 .setInterpolator(new AccelerateDecelerateInterpolator())
                 .start();
 
+        // Hold the complete identity long enough for the original 3.6-second sound to resolve.
         binding.introOverlay.postDelayed(() -> {
+            if (isFinishing() || isDestroyed()) return;
             binding.containerFragment.animate()
                     .alpha(1f)
                     .translationY(0f)
-                    .setDuration(420)
+                    .setDuration(500)
                     .setInterpolator(new AccelerateDecelerateInterpolator())
                     .start();
             binding.introOverlay.animate()
                     .alpha(0f)
-                    .setDuration(460)
+                    .setDuration(650)
                     .setInterpolator(new AccelerateDecelerateInterpolator())
-                    .withEndAction(() -> binding.introOverlay.setVisibility(View.GONE))
+                    .withEndAction(() -> {
+                        if (!isFinishing() && !isDestroyed()) binding.introOverlay.setVisibility(View.GONE);
+                    })
                     .start();
-        }, 1080);
+        }, 3100);
         binding.introOverlay.postDelayed(() -> {
             if (isFinishing() || isDestroyed()) return;
             binding.introOverlay.animate().cancel();
@@ -452,7 +470,49 @@ public class LauncherActivity extends BaseActivity {
             binding.containerFragment.setTranslationY(0f);
             binding.introOverlay.setAlpha(0f);
             binding.introOverlay.setVisibility(View.GONE);
-        }, 1800);
+        }, 3900);
+    }
+
+    private void playIntroSound() {
+        if (introSound != null) return;
+        try {
+            MediaPlayer player = new MediaPlayer();
+            introSound = player;
+            player.setAudioAttributes(new AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                    .build());
+            player.setDataSource(getAssets().openFd("vortex_intro.wav"));
+            player.setVolume(0.55f, 0.55f);
+            player.setOnPreparedListener(prepared -> {
+                if (!isFinishing() && !isDestroyed()) prepared.start();
+            });
+            player.setOnCompletionListener(completed -> {
+                if (introSound == completed) introSound = null;
+                completed.release();
+            });
+            player.setOnErrorListener((failed, what, extra) -> {
+                if (introSound == failed) introSound = null;
+                failed.release();
+                return true;
+            });
+            player.prepareAsync();
+        } catch (Exception e) {
+            releaseIntroSound();
+            Logging.w("LauncherIntro", "Unable to play the optional intro sound", e);
+        }
+    }
+
+    private void releaseIntroSound() {
+        MediaPlayer player = introSound;
+        introSound = null;
+        if (player != null) {
+            try {
+                player.release();
+            } catch (IllegalStateException ignored) {
+                // The player may already have been released by its completion callback.
+            }
+        }
     }
 
     private void processFragment() {
@@ -569,6 +629,7 @@ public class LauncherActivity extends BaseActivity {
 
     @Override
     protected void onDestroy() {
+        releaseIntroSound();
         super.onDestroy();
         binding.progressLayout.cleanUpObservers();
         ProgressKeeper.removeTaskCountListener(binding.progressLayout);

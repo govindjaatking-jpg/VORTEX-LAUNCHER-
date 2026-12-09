@@ -181,6 +181,10 @@ class AllSettings {
         @JvmStatic
         val acceptPreReleaseUpdates = BooleanSettingUnit("acceptPreReleaseUpdates", false)
 
+        /** User-configurable Discord Social SDK Application ID. Empty disables Rich Presence. */
+        @JvmStatic
+        val discordApplicationId = StringSettingUnit("discordApplicationId", "1580291862424453122")
+
         // Experimental
         @JvmStatic
         val dumpShaders = BooleanSettingUnit("dump_shaders", false)

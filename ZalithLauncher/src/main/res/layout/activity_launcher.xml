@@ -109,15 +109,15 @@
     <View
         android:id="@+id/shadowView"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/_4sdp"
-        android:background="@drawable/shadow_gradient_down"
+        android:layout_height="1dp"
+        android:background="@drawable/vortex_accent_line"
         app:layout_constraintTop_toBottomOf="@id/top_layout" />
 
     <View
         android:id="@+id/progress_shadowView"
         android:layout_width="0dp"
-        android:layout_height="@dimen/_4sdp"
-        android:background="@drawable/shadow_gradient_up"
+        android:layout_height="1dp"
+        android:background="@drawable/vortex_accent_line"
         app:layout_constraintBottom_toTopOf="@id/progress_layout"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
@@ -255,6 +255,7 @@
                 android:background="@drawable/vortex_accent_line" />
 
             <TextView
+                android:id="@+id/intro_tagline"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_12sdp"

@@ -489,6 +489,49 @@
                 android:textStyle="bold" />
 
             <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+                android:id="@+id/discordApplicationId_layout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?android:attr/selectableItemBackground"
+                android:padding="@dimen/_12sdp">
+
+                <TextView
+                    android:id="@+id/discordApplicationId_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_alignParentEnd="true"
+                    android:text="@string/vortex_discord_title"
+                    android:textColor="@color/black_or_white"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/discordApplicationId_summary"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/discordApplicationId_title"
+                    android:layout_alignParentStart="true"
+                    android:layout_alignParentEnd="true"
+                    android:text="@string/vortex_discord_summary"
+                    android:textColor="@color/vortex_text_muted"
+                    android:textSize="@dimen/_9ssp" />
+
+                <TextView
+                    android:id="@+id/discordApplicationId_value"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/discordApplicationId_summary"
+                    android:layout_alignParentStart="true"
+                    android:layout_alignParentEnd="true"
+                    android:layout_marginTop="@dimen/_4sdp"
+                    android:ellipsize="middle"
+                    android:maxLines="1"
+                    android:textColor="@color/vortex_accent_secondary"
+                    android:textSize="@dimen/_10ssp"
+                    android:textStyle="bold" />
+            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+
+            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
                 android:id="@+id/enableLogOutput_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

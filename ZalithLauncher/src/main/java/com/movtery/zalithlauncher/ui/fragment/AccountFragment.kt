@@ -245,6 +245,11 @@ class AccountFragment : FragmentWithAnim(R.layout.fragment_account), View.OnClic
                 }
             }
             resetSkinButton.setOnClickListener { resetPlayerSkin() }
+            skinVerdant.setOnClickListener { selectBuiltInSkin("verdant", getString(R.string.vortex_skin_verdant)) }
+            skinObsidian.setOnClickListener { selectBuiltInSkin("obsidian", getString(R.string.vortex_skin_obsidian)) }
+            skinEmber.setOnClickListener { selectBuiltInSkin("ember", getString(R.string.vortex_skin_ember)) }
+            skinFrost.setOnClickListener { selectBuiltInSkin("frost", getString(R.string.vortex_skin_frost)) }
+            skinAmethyst.setOnClickListener { selectBuiltInSkin("amethyst", getString(R.string.vortex_skin_amethyst)) }
         }
 
         reloadAccounts()
@@ -274,6 +279,7 @@ class AccountFragment : FragmentWithAnim(R.layout.fragment_account), View.OnClic
             tempSkin.delete()
             syncCustomSkinLoader(account)
         }.ended(TaskExecutors.getAndroidUI()) {
+            markSelectedSkin(null)
             refreshSkinUi()
             Toast.makeText(context, R.string.account_skin_imported, Toast.LENGTH_SHORT).show()
         }.onThrowable { e ->
@@ -282,6 +288,43 @@ class AccountFragment : FragmentWithAnim(R.layout.fragment_account), View.OnClic
         }.finallyTask(TaskExecutors.getAndroidUI()) {
             dialog.dismiss()
         }.execute()
+    }
+
+    private fun selectBuiltInSkin(skinName: String, displayName: String) {
+        val account = AccountsManager.currentAccount
+        if (account == null) {
+            Toast.makeText(requireContext(), R.string.account_skin_no_account, Toast.LENGTH_SHORT).show()
+            return
+        }
+        val context = requireContext()
+        val dialog = ZHTools.createTaskRunningDialog(context)
+        Task.runTask {
+            val skinDir = PathManager.DIR_USER_SKIN.apply { if (!exists()) mkdirs() }
+            val destination = File(skinDir, account.uniqueUUID + ".png")
+            context.assets.open("skins/$skinName.png").use { input ->
+                FileOutputStream(destination).use { output -> input.copyTo(output) }
+            }
+            account.customSkin = true
+            account.save()
+            syncCustomSkinLoader(account)
+        }.ended(TaskExecutors.getAndroidUI()) {
+            markSelectedSkin(skinName)
+            refreshSkinUi()
+            Toast.makeText(context, getString(R.string.vortex_skin_applied, displayName), Toast.LENGTH_SHORT).show()
+        }.onThrowable { e ->
+            Logging.e("AccountFragment", "Failed to apply built-in skin", e)
+            Tools.showErrorRemote(e)
+        }.finallyTask(TaskExecutors.getAndroidUI()) {
+            dialog.dismiss()
+        }.execute()
+    }
+
+    private fun markSelectedSkin(skinName: String?) {
+        binding.skinVerdant.isSelected = skinName == "verdant"
+        binding.skinObsidian.isSelected = skinName == "obsidian"
+        binding.skinEmber.isSelected = skinName == "ember"
+        binding.skinFrost.isSelected = skinName == "frost"
+        binding.skinAmethyst.isSelected = skinName == "amethyst"
     }
 
     private fun resetPlayerSkin() {
@@ -297,6 +340,7 @@ class AccountFragment : FragmentWithAnim(R.layout.fragment_account), View.OnClic
             Logging.e("AccountFragment", "Failed to reset the skin preference", it)
         }
         syncCustomSkinLoader(account)
+        markSelectedSkin(null)
         refreshSkinUi()
         Toast.makeText(requireContext(), R.string.account_skin_reset, Toast.LENGTH_SHORT).show()
     }

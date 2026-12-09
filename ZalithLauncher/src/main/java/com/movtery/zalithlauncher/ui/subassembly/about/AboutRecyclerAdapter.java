@@ -52,6 +52,7 @@ public class AboutRecyclerAdapter extends RecyclerView.Adapter<AboutRecyclerAdap
             binding.descView.setText(data.getDesc());
 
             if (data.getButtonBean() != null) {
+                binding.buttonView.setVisibility(View.VISIBLE);
                 AboutItemBean.AboutItemButtonBean buttonBean = data.getButtonBean();
                 String buttonName = buttonBean.getName();
 

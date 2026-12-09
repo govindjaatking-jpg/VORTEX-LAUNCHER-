@@ -2,20 +2,12 @@
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape android:shape="rectangle">
-            <gradient
-                android:angle="0"
-                android:startColor="#0B1218"
-                android:centerColor="#101D25"
-                android:endColor="#0A1A2A" />
+            <solid android:color="@color/background_menu_top" />
         </shape>
     </item>
     <item android:gravity="bottom" android:height="2dp">
         <shape android:shape="rectangle">
-            <gradient
-                android:angle="0"
-                android:startColor="#2DD4BF"
-                android:centerColor="#38BDF8"
-                android:endColor="#2DD4BF" />
+            <solid android:color="@color/vortex_accent" />
         </shape>
     </item>
 </layer-list>

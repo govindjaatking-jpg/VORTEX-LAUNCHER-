@@ -1,58 +1,56 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black_or_white">#E6F1F5</color>
+    <color name="black_or_white">#F4F8F5</color>
 
-    <!-- Vortex dark theme: charcoal-teal surfaces with ice-blue highlights. -->
-    <color name="background_app">#070C11</color>
-    <color name="background_app_error">#351521</color>
-    <color name="background_overlay">#17212B</color>
-    <color name="background_status_bar">#05090D</color>
-    <color name="background_menu_top">#0B1218</color>
-    <color name="background_menu_top_error">#61152D</color>
-    <color name="background_menu_element">#2DD4BF</color>
-    <color name="background_ripple_effect">#38BDF8</color>
+    <!-- VORTEX uses the same matte forest identity in both system themes. -->
+    <color name="background_app">#050806</color>
+    <color name="background_app_error">#351B18</color>
+    <color name="background_overlay">#0A120D</color>
+    <color name="background_status_bar">#040705</color>
+    <color name="background_menu_top">#070C09</color>
+    <color name="background_menu_top_error">#5A211B</color>
+    <color name="background_menu_element">#3DDC84</color>
+    <color name="background_ripple_effect">#3DDC84</color>
 
-    <color name="button_background">#17212B</color>
-    <color name="button_background_selected">#1D3A3A</color>
-    <color name="dialog_background">#0E161E</color>
+    <color name="button_background">#101A13</color>
+    <color name="button_background_selected">#173323</color>
+    <color name="dialog_background">#0B120D</color>
 
-    <color name="menu_bar">#111A23</color>
-    <color name="menu_bar_text">#FFFFFF</color>
-    <color name="menu_overlay">#CC111A23</color>
-    <color name="menu_progress">#2DD4BF</color>
+    <color name="menu_bar">#0A120D</color>
+    <color name="menu_bar_text">#F4F8F5</color>
+    <color name="menu_overlay">#F20A120D</color>
+    <color name="menu_progress">#3DDC84</color>
 
-    <color name="background_item">#CC111A23</color>
-    <color name="background_item_selected">#CC164E63</color>
-    <color name="background_item_disabled">#D93A2634</color>
-    <color name="background_sponsor_intermediate">#80BD8E32</color>
-    <color name="background_sponsor_advanced">#80B85E24</color>
+    <color name="background_item">#0E1711</color>
+    <color name="background_item_selected">#17382A</color>
+    <color name="background_item_disabled">#151B17</color>
+    <color name="background_sponsor_intermediate">#CC173323</color>
+    <color name="background_sponsor_advanced">#CC0F2A1D</color>
 
-    <color name="edit_box_fill">#13212B</color>
-    <color name="edit_box_fill_selected">#163B3A</color>
+    <color name="edit_box_fill">#0D1710</color>
+    <color name="edit_box_fill_selected">#133321</color>
 
-    <color name="mod_category_fill">#80333655</color>
-    <color name="text_background_fill">#B32B314F</color>
+    <color name="mod_category_fill">#CC0E2A1C</color>
+    <color name="text_background_fill">#B30D1A12</color>
 
-    <color name="settings_category">#38BDF8</color>
-    <color name="favorite_color">#FB7185</color>
-    <color name="icon_color">#E6F1F5</color>
-    <color name="primary_text">#E6F1F5</color>
+    <color name="settings_category">#3DDC84</color>
+    <color name="favorite_color">#67E8F9</color>
+    <color name="icon_color">#F4F8F5</color>
+    <color name="primary_text">#F4F8F5</color>
 
-    <!-- Shared Vortex signature palette. -->
-    <color name="vortex_accent">#2DD4BF</color>
-    <color name="vortex_accent_secondary">#38BDF8</color>
-    <color name="vortex_text_muted">#8CA3B5</color>
-    <color name="vortex_icon_surface">#14242E</color>
-    <color name="vortex_panel_start">#F20F1A24</color>
-    <color name="vortex_panel_end">#F20A121A</color>
-    <color name="vortex_stroke">#3389B7C9</color>
-    <color name="vortex_stroke_accent">#662DD4BF</color>
-    <color name="vortex_launch_text">#FFFFFF</color>
+    <color name="vortex_accent">#3DDC84</color>
+    <color name="vortex_accent_secondary">#67E8F9</color>
+    <color name="vortex_text_muted">#8AA694</color>
+    <color name="vortex_icon_surface">#0E1F14</color>
+    <color name="vortex_panel_start">#0B130E</color>
+    <color name="vortex_panel_end">#0B130E</color>
+    <color name="vortex_stroke">#FF233B2A</color>
+    <color name="vortex_stroke_accent">#663DDC84</color>
+    <color name="vortex_launch_text">#041009</color>
 
-    <!-- The animated wallpaper stays midnight in both themes. -->
-    <color name="vortex_bg_start">#061017</color>
-    <color name="vortex_bg_center">#0B1D24</color>
-    <color name="vortex_bg_end">#071722</color>
-    <color name="vortex_glow_violet">#14B8A6</color>
-    <color name="vortex_glow_cyan">#38BDF8</color>
+    <color name="vortex_bg_start">#050806</color>
+    <color name="vortex_bg_center">#050806</color>
+    <color name="vortex_bg_end">#050806</color>
+    <color name="vortex_glow_violet">#3DDC84</color>
+    <color name="vortex_glow_cyan">#67E8F9</color>
 </resources>
