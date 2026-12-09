@@ -2,18 +2,12 @@ name: Android CI
 
 on:
   push:
-    branches: [ "**" ]
   pull_request:
   workflow_dispatch:
-    inputs:
-      transfer_run_id:
-        description: Existing successful run whose arm64 APK should be transferred
-        required: false
-        type: string
 
 jobs:
   BuildRelease:
-    if: inputs.transfer_run_id == '' && github.repository_owner == 'ZalithLauncher' && !startsWith(github.ref, 'refs/pull/') && github.ref_name == 'main'
+    if: github.repository_owner == 'ZalithLauncher' && !startsWith(github.ref, 'refs/pull/') && github.ref_name == 'main'
     runs-on: ubuntu-22.04
     strategy:
       matrix:
@@ -68,7 +62,7 @@ jobs:
           path: ZalithLauncher/build/outputs/apk/release/*
 
   BuildDebug:
-    if: inputs.transfer_run_id == '' && (startsWith(github.ref, 'refs/pull/') || github.ref_name != 'main')
+    if: startsWith(github.ref, 'refs/pull/') || github.ref_name != 'main'
     runs-on: ubuntu-22.04
     strategy:
       matrix:
@@ -94,44 +88,10 @@ jobs:
       - name: Build Debug ${{matrix.arch}}
         run: |
           chmod +x gradlew
-          set -o pipefail
-          ./gradlew ZalithLauncher:assembleDebug -Darch=${{ matrix.arch }} --stacktrace 2>&1 | tee build.log
-
-      - name: Report build diagnostics
-        if: failure()
-        run: |
-          LOG_B64=$(tail -c 24000 build.log | base64 -w0)
-          echo "::error title=Vortex Gradle diagnostics::${LOG_B64}"
+          ./gradlew ZalithLauncher:assembleDebug -Darch=${{ matrix.arch }}
 
       - name: Upload Debug ${{matrix.arch}}
         uses: actions/upload-artifact@v4
         with:
           name: ZalithLauncher(Debug) ${{ matrix.arch }}
           path: ZalithLauncher/build/outputs/apk/debug/*
-
-  TransferApk:
-    if: inputs.transfer_run_id != ''
-    runs-on: ubuntu-22.04
-    permissions:
-      contents: write
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Download and tag arm64 APK
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TRANSFER_RUN_ID: ${{ inputs.transfer_run_id }}
-        run: |
-          mkdir -p apk-transfer/download
-          gh run download "$TRANSFER_RUN_ID" --name 'ZalithLauncher(Debug) arm64' --dir apk-transfer/download
-          APK=$(find apk-transfer/download -name '*.apk' -print -quit)
-          test -n "$APK"
-          RELEASE_TAG="vortex-1.0.0-arm64-debug"
-          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
-            gh release upload "$RELEASE_TAG" "$APK" --clobber
-          else
-            gh release create "$RELEASE_TAG" "$APK" --target "$GITHUB_SHA" --title "Vortex Launcher 1.0.0 (arm64 debug)" --notes "Vortex-themed Zalith Launcher fork. Debug-signed arm64-v8a APK built from the Vortex branch."
-          fi
-          sha256sum "$APK"
-          gh release view "$RELEASE_TAG" --json url,assets --jq '{url,assets:[.assets[] | {name,url,size}]}'
