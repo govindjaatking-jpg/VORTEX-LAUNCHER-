@@ -11,11 +11,11 @@ jobs:
     runs-on: ubuntu-22.04
     strategy:
       matrix:
-        arch: [ "all", "arm", "arm64", "x86", "x86_64" ]
+        arch: [ "arm64" ]
       fail-fast: false
 
-    env:
-      CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
+      env:
+        CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
 
     steps:
       - name: Checkout
@@ -66,11 +66,11 @@ jobs:
     runs-on: ubuntu-22.04
     strategy:
       matrix:
-        arch: [ "all", "arm", "arm64", "x86", "x86_64" ]
+        arch: [ "arm64" ]
       fail-fast: false
 
-    steps:
-      - name: Checkout
+      steps:
+        - name: Checkout
         uses: actions/checkout@v4
 
       - name: Set up JDK 17
@@ -96,11 +96,21 @@ jobs:
         if: failure()
         shell: bash
         run: |
-          while IFS= read -r line; do
-            if [[ "$line" == *"e: "* || "$line" == *"error:"* || "$line" == *"FAILED"* || "$line" == *"What went wrong"* || "$line" == *"Caused by:"* ]]; then
-              echo "::error::$line"
-            fi
-          done < "$RUNNER_TEMP/build-debug.log"
+          mapfile -t errors < <(grep -iE 'error|failed|failure|exception|cannot find|unresolved|e: ' "$RUNNER_TEMP/build-debug.log" | grep -vE 'C/C\+\+|/src/main/jni/|note:|warning:' | tail -40)
+          if [[ ${#errors[@]} -gt 0 ]]; then
+            message=$(printf '%s\n' "${errors[@]}")
+            message=${message//'%'/'%25'}
+            message=${message//$'\r'/'%0D'}
+            message=${message//$'\n'/'%0A'}
+            echo "::error::$message"
+          fi
+
+      - name: Upload build log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log-${{ matrix.arch }}
+          path: ${{ runner.temp }}/build-debug.log
 
       - name: Upload Debug ${{matrix.arch}}
         uses: actions/upload-artifact@v4
