@@ -86,9 +86,21 @@ jobs:
           ./gradlew jre_lwjgl3glfw:build --no-daemon
 
       - name: Build Debug ${{matrix.arch}}
+        shell: bash
         run: |
           chmod +x gradlew
-          ./gradlew ZalithLauncher:assembleDebug -Darch=${{ matrix.arch }}
+          set -o pipefail
+          ./gradlew ZalithLauncher:assembleDebug -Darch=${{ matrix.arch }} 2>&1 | tee "$RUNNER_TEMP/build-debug.log"
+
+      - name: Report build diagnostics
+        if: failure()
+        shell: bash
+        run: |
+          while IFS= read -r line; do
+            if [[ "$line" == *"e: "* || "$line" == *"error:"* || "$line" == *"FAILED"* || "$line" == *"What went wrong"* || "$line" == *"Caused by:"* ]]; then
+              echo "::error::$line"
+            fi
+          done < "$RUNNER_TEMP/build-debug.log"
 
       - name: Upload Debug ${{matrix.arch}}
         uses: actions/upload-artifact@v4
