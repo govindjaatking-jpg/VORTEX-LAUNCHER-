@@ -16,9 +16,11 @@ open class AnimButton @JvmOverloads constructor(
     attrs: AttributeSet? = null,
     defStyleAttr: Int = android.R.attr.buttonStyle
 ) : AppCompatButton(context, attrs, defStyleAttr) {
+    private val styleAttr = defStyleAttr
+
     init {
         isAllCaps = false
-        setRipple()
+        setRipple(attrs)
         stateListAnimator = AnimatorInflater.loadStateListAnimator(context, R.xml.anim_scale)
         translationZ = Tools.dpToPx(4f)
     }
@@ -31,10 +33,17 @@ open class AnimButton @JvmOverloads constructor(
         }
     }
 
-    private fun setRipple() {
+    private fun setRipple(attrs: AttributeSet?) {
+        val typedArray = context.obtainStyledAttributes(attrs, R.styleable.AnimButton, styleAttr, 0)
+        val buttonDrawable = typedArray.getResourceId(
+            R.styleable.AnimButton_buttonDrawable,
+            R.drawable.button_background
+        )
+        typedArray.recycle()
+
         val rippleDrawable = RippleDrawable(
             ColorStateList.valueOf(ContextCompat.getColor(context, R.color.background_ripple_effect)),
-            ResourcesCompat.getDrawable(resources, R.drawable.button_background, context.theme),
+            ResourcesCompat.getDrawable(resources, buttonDrawable, context.theme),
             null
         )
 

@@ -2,11 +2,11 @@ package com.movtery.zalithlauncher.feature.background
 
 import android.content.Context
 import android.widget.ImageView
-import androidx.core.content.ContextCompat
 import com.bumptech.glide.Glide
 import com.movtery.zalithlauncher.InfoDistributor
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.feature.log.Logging
+import com.movtery.zalithlauncher.ui.drawable.VortexBackgroundDrawable
 import com.movtery.zalithlauncher.utils.path.PathManager
 import com.movtery.zalithlauncher.utils.file.FileTools.Companion.mkdirs
 import com.movtery.zalithlauncher.utils.image.ImageUtils.Companion.isImage
@@ -59,9 +59,8 @@ object BackgroundManager {
         backgroundView: ImageView,
         callback: CallbackDrawableImageViewTarget.Callback? = null
     ) {
-        backgroundView.setImageDrawable(
-            ContextCompat.getDrawable(context, R.color.background_app)
-        )
+        backgroundView.scaleType = ImageView.ScaleType.CENTER_CROP
+        backgroundView.setImageDrawable(VortexBackgroundDrawable(context))
 
         val backgroundImage = getBackgroundImage(backgroundType) ?: run {
             callback?.callback(false)

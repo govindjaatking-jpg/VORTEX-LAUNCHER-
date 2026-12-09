@@ -95,6 +95,7 @@ public class MainMenuFragment extends FragmentWithAnim {
             }
         });
 
+        binding.playButton.setAllCaps(true);
         binding.playButton.setOnClickListener(v -> EventBus.getDefault().post(new LaunchGameEvent()));
 
         binding.versionName.setSelected(true);
