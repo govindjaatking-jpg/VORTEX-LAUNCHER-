@@ -4,6 +4,12 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      transfer_only:
+        description: "Transfer the APK from a previous successful run without rebuilding"
+        required: false
+        default: false
+        type: boolean
 
 jobs:
   BuildRelease:
@@ -62,7 +68,7 @@ jobs:
           path: ZalithLauncher/build/outputs/apk/release/*
 
   BuildDebug:
-    if: startsWith(github.ref, 'refs/pull/') || github.ref_name != 'main'
+    if: (startsWith(github.ref, 'refs/pull/') || github.ref_name != 'main') && !inputs.transfer_only
     runs-on: ubuntu-22.04
     strategy:
       matrix:
@@ -120,8 +126,10 @@ jobs:
 
   PublishPreview:
     needs: BuildDebug
+    if: always() && (needs.BuildDebug.result == 'success' || inputs.transfer_only)
     runs-on: ubuntu-22.04
     permissions:
+      actions: read
       contents: write
     steps:
       - name: Checkout
@@ -132,6 +140,8 @@ jobs:
         with:
           name: ZalithLauncher(Debug) arm64
           path: apk
+          run-id: ${{ inputs.transfer_only && '48364639178' || github.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Publish preview release
         env:
@@ -144,3 +154,6 @@ jobs:
               --notes "New Vortex identity, opening animation, settings and control presentation, and local player-skin import. In-game skin display requires a compatible skin mod."
           fi
           gh release upload "$TAG" apk/* --clobber
+          APK=$(find apk -name '*.apk' -print -quit)
+          split -b 45000000 -d -a 3 "$APK" "${APK}.part"
+          gh release upload "$TAG" "${APK}".part* --clobber
