@@ -615,11 +615,10 @@ public class LauncherActivity extends BaseActivity {
                 return;
             }
         }
-        binding.topLayout.setBackgroundColor(backgroundMenuTop);
+        binding.topLayout.setBackgroundResource(R.drawable.vortex_top_bar);
         binding.appTitleText.setTextColor(ContextCompat.getColor(this, R.color.menu_bar_text));
-        ColorStateList colorStateList = ColorStateList.valueOf(0xFFFFFFFF);
-        binding.downloadButton.setImageTintList(colorStateList);
-        binding.settingButton.setImageTintList(colorStateList);
+        binding.downloadButton.setImageTintList(ContextCompat.getColorStateList(this, R.color.vortex_accent_secondary));
+        binding.settingButton.setImageTintList(ColorStateList.valueOf(0xFFFFFFFF));
     }
 
     @SuppressWarnings("SameParameterValue")

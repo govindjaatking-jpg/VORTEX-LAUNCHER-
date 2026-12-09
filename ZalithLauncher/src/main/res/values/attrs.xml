@@ -9,4 +9,7 @@
     <declare-styleable name="AnimTextView">
         <attr name="ripple_for_text" format="boolean"/>
     </declare-styleable>
+    <declare-styleable name="AnimButton">
+        <attr name="buttonDrawable" format="reference"/>
+    </declare-styleable>
 </resources>
