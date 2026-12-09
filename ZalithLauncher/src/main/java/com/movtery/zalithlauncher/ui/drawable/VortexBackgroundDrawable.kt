@@ -223,9 +223,4 @@ class VortexBackgroundDrawable(context: Context) : Drawable() {
         if (visible) startAnimation() else stopAnimation()
         return changed
     }
-
-    override fun setCallback(callback: Drawable.Callback?) {
-        super.setCallback(callback)
-        if (callback == null) stopAnimation()
-    }
 }
