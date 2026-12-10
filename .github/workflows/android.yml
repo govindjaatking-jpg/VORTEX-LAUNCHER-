@@ -1,97 +1,76 @@
-name: Android CI
-
+name: Publish VORTEX Neon 1.1 APK
 on:
-  push:
-  pull_request:
   workflow_dispatch:
-
+    inputs:
+      run_id:
+        required: true
+      artifact:
+        required: true
+permissions:
+  contents: write
+  actions: read
 jobs:
-  BuildRelease:
-    if: github.repository_owner == 'ZalithLauncher' && !startsWith(github.ref, 'refs/pull/') && github.ref_name == 'main'
+  publish:
     runs-on: ubuntu-22.04
-    strategy:
-      matrix:
-        arch: [ "all", "arm", "arm64", "x86", "x86_64" ]
-      fail-fast: false
-
-    env:
-      CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
-
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set build type
-        id: set-env
-        run: |
-          COMMIT_MSG="${{ github.event.head_commit.message }}"
-          BUILD_TYPE="DEBUG"
-
-          if [[ "$COMMIT_MSG" == *"pre-release"* ]]; then
-            BUILD_TYPE="PRE_RELEASE"
-          elif [[ "$COMMIT_MSG" == *"release"* ]]; then
-            BUILD_TYPE="RELEASE"
-          fi
-
-          echo "ZL_BUILD_TYPE=${BUILD_TYPE}" >> $GITHUB_ENV
-
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
+      - uses: actions/checkout@v4
+      - name: Download built APK
+        uses: actions/download-artifact@v4
         with:
-          distribution: 'temurin'
-          java-version: '17'
-
-      - name: Build JRE JAR files
-        run: |
-          chmod +x gradlew
-          mkdir out
-          ./gradlew jre_lwjgl3glfw:build --no-daemon
-
-      - name: Build Release ${{ matrix.arch }}
+          name: ${{ inputs.artifact }}
+          path: apk
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.run_id }}
+      - name: Verify and publish
         env:
-          MOVTERY_KEYSTORE_PASSWORD: ${{ secrets.MOVTERY_KEYSTORE_PASSWORD }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          chmod +x gradlew
-          ./gradlew ZalithLauncher:assemblerelease -Darch=${{ matrix.arch }}
-
-      - name: Upload Release ${{matrix.arch}}
-        continue-on-error: true
-        uses: actions/upload-artifact@v4
-        with:
-          name: ZalithLauncher(Release) ${{ matrix.arch }}
-          path: ZalithLauncher/build/outputs/apk/release/*
-
-  BuildDebug:
-    if: startsWith(github.ref, 'refs/pull/') || github.ref_name != 'main'
-    runs-on: ubuntu-22.04
-    strategy:
-      matrix:
-        arch: [ "all", "arm", "arm64", "x86", "x86_64" ]
-      fail-fast: false
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
-        with:
-          distribution: 'temurin'
-          java-version: '17'
-
-      - name: Build JRE JAR files
-        run: |
-          chmod +x gradlew
-          mkdir out
-          ./gradlew jre_lwjgl3glfw:build --no-daemon
-
-      - name: Build Debug ${{matrix.arch}}
-        run: |
-          chmod +x gradlew
-          ./gradlew ZalithLauncher:assembleDebug -Darch=${{ matrix.arch }}
-
-      - name: Upload Debug ${{matrix.arch}}
-        uses: actions/upload-artifact@v4
-        with:
-          name: ZalithLauncher(Debug) ${{ matrix.arch }}
-          path: ZalithLauncher/build/outputs/apk/debug/*
+          set -euo pipefail
+          APK=$(find apk -name '*.apk' -print -quit)
+          test -n "$APK"
+          unzip -t "$APK" >/dev/null
+          AAPT2=$(find "$ANDROID_HOME/build-tools" -name aapt2 | sort -V | tail -1)
+          test -n "$AAPT2"
+          SHA=$(sha256sum "$APK" | cut -d' ' -f1)
+          SIZE=$(stat -c%s "$APK")
+          BADGING=$("$AAPT2" dump badging "$APK")
+          echo "$BADGING" | grep -q "versionName='1.1.0-vortex-neon'"
+          echo "$BADGING" | grep -q "versionCode='141408'"
+          echo "$BADGING" | grep -q "native-code: 'arm64-v8a'"
+          if unzip -l "$APK" | grep -q 'assets/vortex_intro.wav'; then
+            echo 'FAILED: removed intro sound is still bundled'
+            exit 1
+          fi
+          unzip -l "$APK" | grep -q 'assets/mojo_controls.json'
+          unzip -l "$APK" | grep -q 'assets/vortex_controls.json'
+          if unzip -l "$APK" | grep -q 'libdiscord_partner_sdk.so'; then
+            echo 'FAILED: native Discord SDK is still bundled'
+            exit 1
+          fi
+          {
+            echo "## VORTEX Neon 1.1"
+            echo
+            echo "- ZIP integrity: passed"
+            echo "- SHA-256: $SHA"
+            echo "- Size: $SIZE bytes"
+            echo
+            echo '```'
+            echo "$BADGING" | grep -E "^package:|^sdkVersion:|^targetSdkVersion:|^application-label:|^native-code:|^launchable-activity:"
+            echo '```'
+            echo
+            echo "### Faster repeat launches"
+            echo "- Reuses a still-valid Microsoft access token instead of signing in on every launch"
+            echo "- Reuses verified game files with Quick Launch"
+            echo "- Caches mod metadata and compatibility results with Fast Launch"
+            echo "- Keeps launch file I/O off the UI thread"
+            echo "- Loads the in-game menu and control editor only when opened"
+            echo
+            echo "- Removed intro sound absent: passed"
+            echo "- Mojo and Velocity control presets bundled: passed"
+            echo "- Discord native SDK absent: passed"
+            echo
+            echo "VORTEX remains a Java Edition launcher. It does not include Horizon's native Rust engine, Vulkan renderer or .hmod runtime."
+            echo
+            echo "This is a debug build. The first launch after updating may perform one fresh sign-in to cache the token expiry. Real-device gameplay, Discord visibility, visual layout, news access, and measured launch/FPS improvements still require device testing."
+          } > /tmp/neon-11-release-notes.md
+          gh release create vortex-1.1.0-neon-arm64-debug "$APK#VORTEXLAUNCHER-Debug-1.1.0-vortex-neon-arm64-v8a.apk" --target arena/02505024-vortex-launcher --title "VORTEX Neon 1.1 arm64 debug" --notes-file /tmp/neon-11-release-notes.md
