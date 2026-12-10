@@ -110,6 +110,12 @@ object BackgroundManager {
         }.getOrElse { e -> Logging.e("saveProperties", Tools.printToString(e)) }
     }
 
+    fun clearBackground(backgroundType: BackgroundType) {
+        val current = properties
+        current.setProperty(backgroundType.name, NULL)
+        saveProperties(current)
+    }
+
     fun saveProperties(map: Map<BackgroundType, String>) {
         val properties = Properties()
         properties.setProperty(

@@ -244,7 +244,9 @@ class ModParser {
                 gson.fromJson<List<ModInfoCache>>(
                     Tools.read(it),
                     object : TypeToken<List<ModInfoCache>>() {}.type
-                )?.associateBy { it.fileHash }
+                )?.flatMap { cache ->
+                    listOfNotNull(cache.fileHash, cache.fileName.takeIf { it.isNotBlank() }).distinct().map { it to cache }
+                }?.toMap()
             }.getOrElse { e ->
                 Logging.e("ModParser", "Cache load failed: ${it.absolutePath}", e)
                 emptyMap()

@@ -128,7 +128,8 @@ class LaunchGame {
             val inherits = runCatching {
                 Tools.GLOBAL_GSON.fromJson(Tools.read(json.absolutePath), JMinecraftVersionList.Version::class.java).inheritsFrom
             }.getOrNull()
-            val clientReady = jar.length() > 0 || !inherits.isNullOrBlank()
+            val clientReady = jar.length() > 0 || (!inherits.isNullOrBlank() &&
+                File(VersionsManager.getVersionPath(inherits!!), "$inherits.jar").length() > 0)
             return marker.isFile && json.isFile && clientReady
         }
 

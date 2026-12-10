@@ -125,6 +125,7 @@ public class MinecraftDownloader {
             // Interrupted while waiting, which means that the download was cancelled.
             // Kill all downloading threads immediately, and ignore any exceptions thrown by them
             downloaderPool.shutdownNow();
+            Thread.currentThread().interrupt();
         }
     }
 

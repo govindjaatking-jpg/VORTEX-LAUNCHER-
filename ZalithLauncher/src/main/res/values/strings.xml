@@ -35,7 +35,7 @@
     <string name="vortex_sustained_summary" translatable="false">Request sustained GPU/CPU performance on supported devices to reduce FPS drops during long sessions.</string>
     <string name="vortex_background_title" translatable="false">Launcher Background</string>
     <string name="vortex_background_summary" translatable="false">Choose a built-in VORTEX wallpaper or add your own image.</string>
-    <string name="vortex_background_vortex" translatable="false">VORTEX Night</string>
+    <string name="vortex_background_vortex" translatable="false">VORTEX Landscape</string>
     <string name="vortex_background_grid" translatable="false">Carbon Grid</string>
     <string name="vortex_background_solid" translatable="false">Pure Black</string>
     <string name="vortex_controls_title" translatable="false">Control Layout</string>

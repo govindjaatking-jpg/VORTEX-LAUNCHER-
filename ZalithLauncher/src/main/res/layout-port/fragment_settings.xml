@@ -7,15 +7,15 @@
         app:layout_constraintTop_toTopOf="parent" app:tab_deselect_color="@color/vortex_text_muted"
         app:tab_select_color="@color/vortex_accent" app:tab_indicator_drawable="@drawable/selector_bar_horizontal"
         app:tab_indicator_y_offset="@dimen/_3sdp" app:tab_indicator_enable_flow="true">
-        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent"
+        <TextView android:layout_width="wrap_content" android:layout_height="match_parent" android:paddingHorizontal="@dimen/_4sdp"
             android:gravity="center" android:text="@string/setting_category_video" android:textSize="@dimen/_9ssp" />
-        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent"
+        <TextView android:layout_width="wrap_content" android:layout_height="match_parent" android:paddingHorizontal="@dimen/_4sdp"
             android:gravity="center" android:text="@string/setting_category_control" android:textSize="@dimen/_9ssp" />
-        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent"
+        <TextView android:layout_width="wrap_content" android:layout_height="match_parent" android:paddingHorizontal="@dimen/_4sdp"
             android:gravity="center" android:text="@string/setting_category_game" android:textSize="@dimen/_9ssp" />
-        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent"
+        <TextView android:layout_width="wrap_content" android:layout_height="match_parent" android:paddingHorizontal="@dimen/_4sdp"
             android:gravity="center" android:text="@string/vortex_nav_settings" android:textSize="@dimen/_9ssp" />
-        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent"
+        <TextView android:layout_width="wrap_content" android:layout_height="match_parent" android:paddingHorizontal="@dimen/_4sdp"
             android:gravity="center" android:text="@string/setting_category_experimental" android:textSize="@dimen/_8ssp" />
     </com.angcyo.tablayout.DslTabLayout>
     <androidx.viewpager2.widget.ViewPager2 android:id="@+id/settings_viewpager"

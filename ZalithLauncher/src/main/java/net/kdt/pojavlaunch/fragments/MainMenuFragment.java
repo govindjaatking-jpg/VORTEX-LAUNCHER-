@@ -69,7 +69,7 @@ public class MainMenuFragment extends FragmentWithAnim {
     private static final String DOWNLOAD_PAGE = "download_page";
     private FragmentLauncherBinding binding;
     private final AtomicBoolean newsLoading = new AtomicBoolean();
-    private List<MinecraftNewsItem> newsItems = MinecraftNews.cached();
+    private List<MinecraftNewsItem> newsItems = MinecraftNews.INSTANCE.cached();
     private final ActivityResultLauncher<Object> runtimeInstaller = registerForActivityResult(
         new OpenDocumentWithExtension("xz"), uris -> {
             if (uris != null && !uris.isEmpty()) Tools.installRuntimeFromUri(requireContext(), uris.get(0));

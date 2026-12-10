@@ -116,6 +116,7 @@ class LauncherSettingsFragment() : AbstractSettingsFragment(R.layout.settings_fr
             R.array.launcher_background_names,
             R.array.launcher_background_values
         ) {
+            BackgroundManager.clearBackground(BackgroundType.MAIN_MENU)
             EventBus.getDefault().post(MainBackgroundChangeEvent())
         }
 

@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-
-    <!-- Adaptive-icon foreground: white V with a subtle green extrusion. -->
-    <path android:fillColor="#0B3B24" android:pathData="M28,30 L42,30 L55,57 L68,30 L82,30 L61,86 L47,86 Z" />
-    <path android:fillColor="#FFFFFF" android:pathData="M24,24 L40,24 L54,54 L68,24 L84,24 L61,90 L45,90 Z" />
-    <path android:fillColor="#E8FFF1" android:pathData="M24,24 L34,24 L50,68 L45,78 Z" />
-    <path android:fillColor="#FFFFFF" android:pathData="M38,24 L44,24 L55,54 L61,24 L67,24 L54,58 Z" />
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <group android:translateX="19" android:translateY="19" android:scaleX="0.65" android:scaleY="0.65">
+        <path android:fillColor="#101810" android:pathData="M54,5 L96,25 L96,45 L73,83 L67,98 L54,104 L41,98 L35,83 L12,45 L12,25 Z" />
+        <path android:pathData="M54,12 L88,29 L88,43 L68,77 L62,90 L54,95 L54,69 L39,39 Z">
+            <aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="20" android:startY="20" android:endX="88" android:endY="90"><item android:offset="0" android:color="#FFC6FF72"/><item android:offset="0.48" android:color="#FF9BFF3D"/><item android:offset="1" android:color="#FF43C85B"/></gradient></aapt:attr>
+        </path>
+        <path android:fillColor="#E4FFB5" android:pathData="M54,12 L54,69 L39,39 L20,29 Z" />
+        <path android:fillColor="#6DE33E" android:pathData="M54,69 L68,77 L62,90 L54,95 L46,90 L40,77 Z" />
+    </group>
 </vector>
