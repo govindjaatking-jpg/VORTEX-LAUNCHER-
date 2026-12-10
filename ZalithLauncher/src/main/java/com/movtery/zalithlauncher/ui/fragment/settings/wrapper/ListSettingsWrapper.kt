@@ -27,11 +27,13 @@ class ListSettingsWrapper(
         titleView: TextView,
         valueView: TextView,
         itemsId: Int,
-        itemValuesId: Int
+        itemValuesId: Int,
+        onSelected: ((String) -> Unit)? = null
     ) : this(
         context, unit, mainView, titleView, valueView,
         context.resources.getStringArray(itemsId),
-        context.resources.getStringArray(itemValuesId)
+        context.resources.getStringArray(itemValuesId),
+        onSelected
     )
 
     init {

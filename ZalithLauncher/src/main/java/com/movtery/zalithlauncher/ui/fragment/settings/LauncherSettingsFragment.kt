@@ -11,6 +11,8 @@ import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.databinding.SettingsFragmentLauncherBinding
 import com.movtery.zalithlaunch.event.single.MainBackgroundChangeEvent
 import com.movtery.zalithlauncher.event.single.PageOpacityChangeEvent
+import com.movtery.zalithlauncher.feature.background.BackgroundManager
+import com.movtery.zalithlauncher.feature.background.BackgroundType
 import com.movtery.zalithlauncher.feature.discord.DiscordRichPresence
 import com.movtery.zalithlauncher.feature.update.UpdateUtils
 import com.movtery.zalithlauncher.setting.AllSettings

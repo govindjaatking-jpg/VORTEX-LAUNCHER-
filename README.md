@@ -1,37 +1,41 @@
 <div align="center">
-    <img width="420" src="ZalithLauncher/src/main/res/drawable/app_name_title.png" alt="Vortex Launcher">
+    <img width="420" src="ZalithLauncher/src/main/res/drawable/vortex_java_banner.jpg" alt="VORTEX LAUNCHER — Minecraft, reimagined">
 </div>
 
 <div align="center">
 
-**Minecraft: Java Edition on Android — bright, fast and unmistakably Vortex.**
+**Minecraft: Java Edition on Android — MINECRAFT, REIMAGINED.**
 
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-8B5CF6.svg)](LICENSE)
-[![Platform](https://img.shields.io/badge/Platform-Android%208%2B-22D3EE.svg)]()
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-9BFF3D.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/Platform-Android%208%2B-9BFF3D.svg)]()
 
 </div>
 
-## What is Vortex Launcher?
+## What is VORTEX LAUNCHER?
 
-Vortex Launcher is a themed fork of [Zalith Launcher](https://github.com/ZalithLauncher/ZalithLauncher), which is itself based on [PojavLauncher](https://github.com/PojavLauncherTeam/PojavLauncher). It keeps the launcher and game-management features intact while giving the app its own visual identity.
+VORTEX LAUNCHER is a themed fork of [Zalith Launcher](https://github.com/ZalithLauncher/ZalithLauncher), which is itself based on [PojavLauncher](https://github.com/PojavLauncherTeam/PojavLauncher). It keeps the existing launcher and game-management backend while adding an original, portrait-first mobile interface.
 
-## Vortex theme
+## VORTEX Neon
 
-- Midnight navy wallpaper with animated violet and cyan light trails
-- Porcelain light surfaces and deep glass-style dark surfaces
-- Violet–cyan gradient launch button and navigation accents
-- Custom Vortex logo, launcher icon, splash screen and About wordmark
-- Refined rounded cards, version selector, account panel, dialogs and settings accents
-- Existing custom-background support is preserved
+- OLED-black surfaces, electric-lime accents and high-contrast readable text
+- Portrait-first Home with a Java Edition banner, player status, Quick Tools and official Minecraft news
+- Six working destinations: Home, Minecraft, Mods, Textures, Settings and About
+- Version/Fabric launch dock with the existing Java Edition launch pipeline
+- Silent optional intro; Quick Launch opens directly to Home
+- Original faceted V branding, adaptive icon and scalable wordmark
+- Mojo Touch, VORTEX Velocity and Classic control presets, plus the existing control editor
+- Light, dark and system themes; VORTEX Landscape, Carbon Grid, Pure Black and custom image backgrounds
+- Fast Launch reuses successfully verified game files and cached mod metadata instead of re-hashing everything on every start. It can be disabled for a full check each time.
+- Sustained performance option and mobile-oriented Java 9+ GC defaults. Actual FPS and load times depend on the device, version, mods and graphics settings.
 
 ## Features inherited from Zalith Launcher
 
-- Minecraft: Java Edition version management and launching
-- ModLoader installation, mods, modpacks, resource packs, saves and shaders
-- Microsoft, LittleSkin and local accounts
-- Custom control layouts, renderer options and game settings
+- Minecraft: Java Edition version management, Fabric/Forge/NeoForge/Quilt installation and launching
+- Mods, modpacks, resource packs, saves, shaders and screenshots
+- Microsoft, LittleSkin and offline/local accounts
+- Runtime import/selection, renderer options and game settings
 - Built-in file manager and configurable game directories
-- Light and dark themes with adjustable page opacity
+- Adjustable page opacity and existing custom-background support
 
 ## Build
 
@@ -45,6 +49,6 @@ The APK is written under `ZalithLauncher/build/outputs/apk/`. A CurseForge API k
 
 ## Credits and license
 
-Vortex Launcher is a community modification of Zalith Launcher. The original Zalith Launcher, PojavLauncher and all upstream contributors retain their credit and rights.
+VORTEX LAUNCHER is a community modification of Zalith Launcher. The original Zalith Launcher, PojavLauncher and all upstream contributors retain their credit and rights. Minecraft is a trademark of Mojang Studios; VORTEX is not affiliated with or endorsed by Mojang or Microsoft.
 
 This project is licensed under [GPL v3](LICENSE). If you distribute a modified build, please comply with the GPL and preserve the upstream attribution and license notices.
