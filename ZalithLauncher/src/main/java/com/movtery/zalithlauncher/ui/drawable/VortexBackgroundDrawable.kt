@@ -14,10 +14,11 @@ import com.movtery.zalithlauncher.R
 import kotlin.math.sin
 
 /**
- * Original VORTEX Overworld wallpaper: a crisp, static voxel landscape.
+ * Original VORTEX Volt-inspired wallpaper: a bright, static block sky with
+ * soft clouds and stepped green hills. Night resources switch the same scene
+ * to a restrained Horizon-style navy/cyan palette.
  *
- * The scene is drawn with integer-aligned blocks instead of downloaded artwork.
- * It deliberately has no animation loop, keeping the launcher idle CPU cost low.
+ * The scene is drawn once per bounds change and has no animation loop.
  */
 class VortexBackgroundDrawable(context: Context) : Drawable() {
     private val density = context.resources.displayMetrics.density
@@ -30,22 +31,22 @@ class VortexBackgroundDrawable(context: Context) : Drawable() {
     private val dirt = ContextCompat.getColor(context, R.color.vortex_dirt)
     private val stone = ContextCompat.getColor(context, R.color.vortex_stone)
     private val cloud = ContextCompat.getColor(context, R.color.vortex_cloud)
-    private val sun = ContextCompat.getColor(context, R.color.vortex_accent_secondary)
+    private val sun = ContextCompat.getColor(context, R.color.vortex_sun)
+    private val topScrim = ContextCompat.getColor(context, R.color.vortex_top_scrim)
 
     private val skyPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val blockPaint = Paint().apply { isAntiAlias = false }
     private val cloudPaint = Paint().apply {
         isAntiAlias = false
         color = cloud
-        alpha = 150
+        alpha = 205
     }
     private val sunPaint = Paint().apply {
         isAntiAlias = false
         color = sun
-        alpha = 225
+        alpha = 235
     }
     private val scrimPaint = Paint(Paint.ANTI_ALIAS_FLAG)
-
     private var alpha = 255
 
     init {
@@ -61,12 +62,12 @@ class VortexBackgroundDrawable(context: Context) : Drawable() {
         if (bounds.isEmpty || alpha == 0) return
         val width = bounds.width().toFloat()
         val height = bounds.height().toFloat()
-        val block = 20f * density
+        val block = 18f * density
 
         skyPaint.shader = LinearGradient(
             0f, 0f, 0f, height,
             intArrayOf(skyTop, skyHorizon),
-            floatArrayOf(0f, 0.72f),
+            floatArrayOf(0f, 0.78f),
             Shader.TileMode.CLAMP
         )
         canvas.drawRect(bounds, skyPaint)
@@ -76,86 +77,81 @@ class VortexBackgroundDrawable(context: Context) : Drawable() {
         drawHills(canvas, width, height, block)
         drawGround(canvas, width, height, block)
 
-        // A restrained top scrim keeps status-bar and title text readable without
-        // hiding the landscape behind the main content.
         scrimPaint.shader = LinearGradient(
-            0f, 0f, 0f, height * 0.42f,
-            intArrayOf(Color.argb(150, 4, 6, 14), Color.TRANSPARENT),
+            0f, 0f, 0f, height * 0.32f,
+            intArrayOf(topScrim, Color.TRANSPARENT),
             floatArrayOf(0f, 1f),
             Shader.TileMode.CLAMP
         )
-        canvas.drawRect(0f, 0f, width, height * 0.42f, scrimPaint)
+        canvas.drawRect(0f, 0f, width, height * 0.32f, scrimPaint)
     }
 
     private fun drawSun(canvas: Canvas, width: Float, height: Float, block: Float) {
-        val size = block * 2.4f
-        val x = width * 0.78f
-        val y = height * 0.14f
+        val size = block * 2.2f
+        val x = width * 0.80f
+        val y = height * 0.13f
         canvas.drawRect(x, y, x + size, y + size, sunPaint)
-        blockPaint.color = Color.argb(70, 255, 255, 255)
-        canvas.drawRect(x + size * 0.18f, y + size * 0.18f, x + size * 0.48f, y + size * 0.48f, blockPaint)
+        blockPaint.color = Color.argb(55, 255, 255, 255)
+        canvas.drawRect(x + size * 0.18f, y + size * 0.18f, x + size * 0.46f, y + size * 0.46f, blockPaint)
     }
 
     private fun drawClouds(canvas: Canvas, width: Float, height: Float, block: Float) {
-        val y = height * 0.19f
-        var x = width * 0.08f
-        while (x < width * 0.68f) {
-            val cloudWidth = block * (3 + ((x / block).toInt() % 3))
-            canvas.drawRect(x, y, x + cloudWidth, y + block * 0.55f, cloudPaint)
-            canvas.drawRect(x + block, y - block * 0.45f, x + cloudWidth - block, y + block * 0.55f, cloudPaint)
-            x += cloudWidth + block * 2.2f
+        val baseY = height * 0.18f
+        var x = width * 0.06f
+        var index = 0
+        while (x < width * 0.74f) {
+            val cloudWidth = block * (3 + index % 3)
+            canvas.drawRect(x, baseY, x + cloudWidth, baseY + block * 0.52f, cloudPaint)
+            canvas.drawRect(
+                x + block * 0.65f,
+                baseY - block * 0.42f,
+                x + cloudWidth - block * 0.55f,
+                baseY + block * 0.52f,
+                cloudPaint
+            )
+            x += cloudWidth + block * 2.4f
+            index++
         }
     }
 
     private fun drawHills(canvas: Canvas, width: Float, height: Float, block: Float) {
-        val farBase = height * 0.66f
+        val farBase = height * 0.72f
         blockPaint.color = hillFar
         var x = 0f
         var column = 0
         while (x < width) {
-            val wave = sin(column * 0.43f) + sin(column * 0.17f + 1.4f)
-            val steps = ((wave + 2f) * 1.6f).toInt().coerceAtLeast(1)
-            val top = farBase - steps * block
-            canvas.drawRect(x, top, x + block, height, blockPaint)
+            val wave = sin(column * 0.36f) + sin(column * 0.15f + 1.1f)
+            val steps = ((wave + 2f) * 1.35f).toInt().coerceAtLeast(1)
+            canvas.drawRect(x, farBase - steps * block, x + block, height, blockPaint)
             x += block
             column++
         }
 
-        val nearBase = height * 0.76f
+        val nearBase = height * 0.82f
         blockPaint.color = hillNear
         x = 0f
         column = 0
         while (x < width) {
-            val wave = sin(column * 0.31f + 2.1f) + sin(column * 0.71f)
-            val steps = ((wave + 2f) * 1.25f).toInt().coerceAtLeast(1)
-            val top = nearBase - steps * block
-            canvas.drawRect(x, top, x + block, height, blockPaint)
+            val wave = sin(column * 0.29f + 2.4f) + sin(column * 0.63f)
+            val steps = ((wave + 2f) * 1.05f).toInt().coerceAtLeast(1)
+            canvas.drawRect(x, nearBase - steps * block, x + block, height, blockPaint)
             x += block
             column++
         }
     }
 
     private fun drawGround(canvas: Canvas, width: Float, height: Float, block: Float) {
-        val groundTop = height * 0.84f
+        val groundTop = height * 0.91f
         blockPaint.color = grassTop
-        canvas.drawRect(0f, groundTop, width, groundTop + block * 0.55f, blockPaint)
+        canvas.drawRect(0f, groundTop, width, groundTop + block * 0.42f, blockPaint)
         blockPaint.color = grassMid
-        canvas.drawRect(0f, groundTop + block * 0.55f, width, groundTop + block * 1.05f, blockPaint)
+        canvas.drawRect(0f, groundTop + block * 0.42f, width, groundTop + block * 0.78f, blockPaint)
 
         var x = 0f
         var column = 0
         while (x < width) {
-            val variant = (column * 37 + 11) % 5
-            blockPaint.color = when (variant) {
-                0 -> stone
-                1 -> grassMid
-                else -> dirt
-            }
-            canvas.drawRect(x, groundTop + block * 1.05f, x + block, height, blockPaint)
-            if (variant == 0) {
-                blockPaint.color = Color.argb(90, 255, 255, 255)
-                canvas.drawRect(x + block * 0.18f, groundTop + block * 1.35f, x + block * 0.52f, groundTop + block * 1.62f, blockPaint)
-            }
+            blockPaint.color = if ((column * 37 + 11) % 6 == 0) stone else dirt
+            canvas.drawRect(x, groundTop + block * 0.78f, x + block, height, blockPaint)
             x += block
             column++
         }
@@ -163,8 +159,8 @@ class VortexBackgroundDrawable(context: Context) : Drawable() {
 
     private fun updateAlpha() {
         skyPaint.alpha = alpha
-        cloudPaint.alpha = 150 * alpha / 255
-        sunPaint.alpha = 225 * alpha / 255
+        cloudPaint.alpha = 205 * alpha / 255
+        sunPaint.alpha = 235 * alpha / 255
     }
 
     override fun setAlpha(newAlpha: Int) {
@@ -176,12 +172,8 @@ class VortexBackgroundDrawable(context: Context) : Drawable() {
     override fun getAlpha(): Int = alpha
 
     override fun setColorFilter(colorFilter: android.graphics.ColorFilter?) {
-        // The wallpaper uses fixed original VORTEX Overworld colors.
+        // The wallpaper uses original VORTEX colors.
     }
 
     override fun getOpacity(): Int = PixelFormat.TRANSLUCENT
-
-    override fun setVisible(visible: Boolean, restart: Boolean): Boolean {
-        return super.setVisible(visible, restart)
-    }
 }

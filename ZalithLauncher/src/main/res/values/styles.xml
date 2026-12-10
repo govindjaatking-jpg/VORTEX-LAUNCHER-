@@ -14,7 +14,7 @@
         <item name="colorControlActivated">@color/vortex_accent</item>
         <item name="android:colorAccent">@color/vortex_accent</item>
         <item name="android:colorControlHighlight">@color/vortex_accent_secondary</item>
-        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowLightNavigationBar">true</item>
     </style>
 

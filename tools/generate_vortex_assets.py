@@ -344,22 +344,16 @@ def generate_intro_sound() -> None:
 def generate_svg_masters() -> None:
     BRAND_DIR.mkdir(parents=True, exist_ok=True)
     mark = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" fill="none">
-  <path fill="#080B12" d="M24 28h20v12h10v12h10v12h10v16H58v-8H48v-12H38V48H28V36h-4z"/>
-  <path fill="#080B12" d="M64 28h20v8h-4v-8h-8v12H64v12H54v12H44v12h-6V72h10V60h10V48h10V36z"/>
-  <path fill="#7C8494" d="M20 24h20v12h10v12h10v12h10v12h-6V60H54V48H44V36H34V24z"/>
-  <path fill="#D7DCE7" d="M20 20h16v8h10v12h10v12h10v12h-6V52H50V40H40V28H30V20z"/>
-  <path fill="#63B84A" d="M20 16h16v4h-6v8h-10z"/>
-  <path fill="#3E7D36" d="M20 28h10v4H20z"/>
-  <path fill="#D7DCE7" d="M72 20h16v8h-10v-8h-6zM68 28h10v8H68zM58 36h10v8H58zM48 44h10v8H48zM38 52h10v8H38z"/>
-  <path fill="#63B84A" d="M72 16h16v4H72z"/>
-  <path fill="#3E7D36" d="M78 20h10v4H78z"/>
-  <path fill="#8B5CF6" d="M48 68h12v8h8v8H40v-8h8z"/>
-  <path fill="#C6FF4A" d="M52 72h4v8h-4z"/>
+  <path fill="#0B3B24" d="M28 30h14l13 27 13-27h14L61 86H47z"/>
+  <path fill="#123F2A" d="M24 24h16l14 30 14-30h16L61 90H45z"/>
+  <path fill="#F4FFF8" d="M24 20h16l14 30 14-30h16L61 86H45z"/>
+  <path fill="#D8F5E3" d="M24 20h10l16 44-5 10z"/>
+  <path fill="#FFFFFF" d="M38 20h6l11 30 6-30h6l-13 34z"/>
 </svg>
 """
     wordmark = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 260" fill="none">
-  <text x="700" y="166" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="180" font-weight="700" letter-spacing="28" fill="#F5F3FF">VORTEX</text>
-  <text x="700" y="232" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="42" font-weight="700" letter-spacing="18" fill="#C6FF4A">LAUNCHER</text>
+  <text x="700" y="166" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="180" font-weight="700" letter-spacing="28" stroke="#0B3B24" stroke-width="12" paint-order="stroke" fill="#FFFFFF">VORTEX</text>
+  <text x="700" y="232" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="42" font-weight="700" letter-spacing="18" fill="#34C759">LAUNCHER</text>
 </svg>
 """
     (BRAND_DIR / "vortex_master_logo.svg").write_text(mark, encoding="utf-8")

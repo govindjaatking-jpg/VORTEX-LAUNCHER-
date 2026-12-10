@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Adaptive-icon foreground: white V with a subtle green extrusion. -->
+    <path android:fillColor="#0B3B24" android:pathData="M28,30 L42,30 L55,57 L68,30 L82,30 L61,86 L47,86 Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M24,24 L40,24 L54,54 L68,24 L84,24 L61,90 L45,90 Z" />
+    <path android:fillColor="#E8FFF1" android:pathData="M24,24 L34,24 L50,68 L45,78 Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M38,24 L44,24 L55,54 L61,24 L67,24 L54,58 Z" />
+</vector>

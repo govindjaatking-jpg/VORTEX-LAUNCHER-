@@ -1,67 +1,70 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black_or_white">#F5F3FF</color>
+    <!-- VORTEX Volt Sky: bright sky, clean white cards and energetic green. -->
+    <color name="black_or_white">#14213D</color>
 
-    <!-- VORTEX Velocity: charcoal, electric violet and acid lime. -->
-    <color name="background_app">#101A3A</color>
-    <color name="background_app_error">#351B18</color>
-    <color name="background_overlay">#12172B</color>
-    <color name="background_status_bar">#090E20</color>
-    <color name="background_menu_top">#E60A0D1A</color>
-    <color name="background_menu_top_error">#5A211B</color>
-    <color name="background_menu_element">#8B5CF6</color>
-    <color name="background_ripple_effect">#8B5CF6</color>
+    <color name="background_app">#DDF2FF</color>
+    <color name="background_app_error">#FFF1F0</color>
+    <color name="background_overlay">#F7FCFF</color>
+    <color name="background_status_bar">#EAF7FF</color>
+    <color name="background_menu_top">#E6F5FF</color>
+    <color name="background_menu_top_error">#FFE4E1</color>
+    <color name="background_menu_element">#34C759</color>
+    <color name="background_ripple_effect">#34C759</color>
 
-    <color name="button_background">#1B2038</color>
-    <color name="button_background_selected">#332A52</color>
-    <color name="dialog_background">#12172B</color>
+    <color name="button_background">#FFFFFFFF</color>
+    <color name="button_background_selected">#DDF5E4</color>
+    <color name="dialog_background">#FAFDFF</color>
 
-    <color name="menu_bar">#E60A0D1A</color>
-    <color name="menu_bar_text">#F5F3FF</color>
-    <color name="menu_overlay">#E60A0D1A</color>
-    <color name="menu_progress">#8B5CF6</color>
+    <color name="menu_bar">#E6F5FF</color>
+    <color name="menu_bar_text">#10213A</color>
+    <color name="menu_overlay">#E6F5FF</color>
+    <color name="menu_progress">#34C759</color>
 
-    <color name="background_item">#D9171B31</color>
-    <color name="background_item_selected">#E6332A52</color>
-    <color name="background_item_disabled">#171922</color>
-    <color name="background_sponsor_intermediate">#CC292243</color>
-    <color name="background_sponsor_advanced">#CC1D1740</color>
+    <color name="background_item">#F8FCFF</color>
+    <color name="background_item_selected">#DDF5E4</color>
+    <color name="background_item_disabled">#E8EEF3</color>
+    <color name="background_sponsor_intermediate">#E4F5FF</color>
+    <color name="background_sponsor_advanced">#DDF5E4</color>
 
-    <color name="edit_box_fill">#D9171B31</color>
-    <color name="edit_box_fill_selected">#E6332A52</color>
+    <color name="edit_box_fill">#FFFFFFFF</color>
+    <color name="edit_box_fill_selected">#E7F8EF</color>
 
-    <color name="mod_category_fill">#CC2A1D4D</color>
-    <color name="text_background_fill">#B31A1C2A</color>
+    <color name="mod_category_fill">#E4F5FF</color>
+    <color name="text_background_fill">#EAF6FF</color>
 
-    <color name="settings_category">#C6FF4A</color>
-    <color name="favorite_color">#C6FF4A</color>
-    <color name="icon_color">#F5F3FF</color>
-    <color name="primary_text">#F5F3FF</color>
+    <color name="settings_category">#34C759</color>
+    <color name="favorite_color">#34C759</color>
+    <color name="icon_color">#14213D</color>
+    <color name="primary_text">#14213D</color>
 
-    <color name="vortex_accent">#8B5CF6</color>
-    <color name="vortex_accent_secondary">#C6FF4A</color>
-    <color name="vortex_text_muted">#C7CBDB</color>
-    <color name="vortex_icon_surface">#D9171B31</color>
-    <color name="vortex_panel_start">#D90D1224</color>
-    <color name="vortex_panel_end">#D90D1224</color>
-    <color name="vortex_stroke">#FF404663</color>
-    <color name="vortex_stroke_accent">#998B5CF6</color>
-    <color name="vortex_launch_text">#0A0614</color>
+    <color name="vortex_accent">#34C759</color>
+    <color name="vortex_accent_secondary">#0E9F6E</color>
+    <color name="vortex_text_muted">#4B5B73</color>
+    <color name="vortex_icon_surface">#F2FAFF</color>
+    <color name="vortex_panel_start">#F8FCFF</color>
+    <color name="vortex_panel_end">#EEF8FF</color>
+    <color name="vortex_stroke">#FFD4E4F0</color>
+    <color name="vortex_stroke_accent">#FF34C759</color>
+    <color name="vortex_launch_text">#06210F</color>
+    <color name="vortex_rail_surface">#CCF8FCFF</color>
 
-    <color name="vortex_bg_start">#101A3A</color>
-    <color name="vortex_bg_center">#6D4AA5</color>
-    <color name="vortex_bg_end">#244D3E</color>
-    <color name="vortex_glow_violet">#8B5CF6</color>
-    <color name="vortex_glow_cyan">#C6FF4A</color>
+    <color name="vortex_bg_start">#73BDF3</color>
+    <color name="vortex_bg_center">#C9ECFF</color>
+    <color name="vortex_bg_end">#E8F7E8</color>
+    <color name="vortex_glow_violet">#34C759</color>
+    <color name="vortex_glow_cyan">#0E9F6E</color>
 
-    <!-- VORTEX Overworld landscape -->
-    <color name="vortex_sky_top">#101A3A</color>
-    <color name="vortex_sky_horizon">#6D4AA5</color>
-    <color name="vortex_hill_far">#3B3D78</color>
-    <color name="vortex_hill_near">#244D3E</color>
-    <color name="vortex_grass_top">#63B84A</color>
-    <color name="vortex_grass_mid">#3E7D36</color>
-    <color name="vortex_dirt">#5A3B2E</color>
-    <color name="vortex_stone">#59616E</color>
-    <color name="vortex_cloud">#E8EDFF</color>
+    <!-- Original Volt-inspired block landscape. -->
+    <color name="vortex_sky_top">#73BDF3</color>
+    <color name="vortex_sky_horizon">#D9F0FF</color>
+    <color name="vortex_hill_far">#A8D97F</color>
+    <color name="vortex_hill_near">#6FBF73</color>
+    <color name="vortex_grass_top">#5AA85A</color>
+    <color name="vortex_grass_mid">#3F8F4B</color>
+    <color name="vortex_dirt">#8B6B4A</color>
+    <color name="vortex_stone">#7C8A97</color>
+    <color name="vortex_cloud">#FFFFFF</color>
+    <color name="vortex_sun">#FFF4B8</color>
+    <color name="vortex_top_scrim">#B3FFFFFF</color>
 </resources>

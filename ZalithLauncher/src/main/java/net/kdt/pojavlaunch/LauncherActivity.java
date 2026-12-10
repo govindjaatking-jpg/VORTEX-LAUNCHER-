@@ -750,7 +750,7 @@ public class LauncherActivity extends BaseActivity {
         binding.topLayout.setBackgroundResource(R.drawable.vortex_top_bar);
         binding.appTitleText.setTextColor(ContextCompat.getColor(this, R.color.menu_bar_text));
         binding.downloadButton.setImageTintList(ContextCompat.getColorStateList(this, R.color.vortex_accent_secondary));
-        binding.settingButton.setImageTintList(ColorStateList.valueOf(0xFFFFFFFF));
+        binding.settingButton.setImageTintList(ContextCompat.getColorStateList(this, R.color.icon_color));
     }
 
     @SuppressWarnings("SameParameterValue")

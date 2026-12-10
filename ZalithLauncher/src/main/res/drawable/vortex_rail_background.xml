@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
-    <solid android:color="#B80A0D1A" />
+    <solid android:color="@color/vortex_rail_surface" />
     <stroke
         android:width="1dp"
         android:color="@color/vortex_stroke" />

@@ -1,15 +1,17 @@
 package com.movtery.zalithlauncher.feature.discord;
 
 import android.app.Activity;
-import android.content.pm.PackageManager;
+import android.content.Context;
 
 import com.movtery.zalithlauncher.feature.log.Logging;
 import com.movtery.zalithlauncher.setting.AllSettings;
 
 /**
- * Opt-in Discord Rich Presence. No SDK class is touched until a valid Application
- * ID has been saved and Discord is installed, keeping normal launches independent
- * of the optional native integration.
+ * Optional Discord Rich Presence using Discord Android's public RPC Binder
+ * service. No native SDK, user token, OAuth flow or extra permission is used.
+ *
+ * Every operation is best-effort and asynchronous: Discord can never delay or
+ * terminate Minecraft startup.
  */
 public final class DiscordRichPresence {
     private static DiscordRpcBridge bridge;
@@ -20,25 +22,41 @@ public final class DiscordRichPresence {
         return !AllSettings.getDiscordApplicationId().getValue().trim().isEmpty();
     }
 
+    public static boolean isAvailable(Context context) {
+        if (context == null) return false;
+        String[] packages = {"com.discord", "com.discord.canary", "com.discord.ptb", "com.discord.debug"};
+        for (String packageName : packages) {
+            try {
+                android.content.Intent intent = new android.content.Intent(
+                        "com.discord.socialsdk.rpc.IDiscordRpcService"
+                ).setPackage(packageName);
+                if (context.getPackageManager().resolveService(intent, 0) != null) return true;
+            } catch (Throwable ignored) {
+                // Try the next Discord channel.
+            }
+        }
+        return false;
+    }
+
     public static synchronized void start(Activity activity, String details, String state) {
         if (activity == null) return;
+        start(activity.getApplicationContext(), details, state);
+    }
+
+    public static synchronized void start(Context context, String details, String state) {
+        if (context == null) return;
         String rawId = AllSettings.getDiscordApplicationId().getValue().trim();
         if (!isValidApplicationId(rawId)) return;
 
-        try {
-            activity.getPackageManager().getPackageInfo("com.discord", 0);
-        } catch (PackageManager.NameNotFoundException | RuntimeException e) {
-            Logging.i("DiscordRpc", "Discord is not installed; Rich Presence skipped.");
-            return;
-        }
-
         stop();
         try {
-            DiscordRpcBridge newBridge = new DiscordRpcBridge();
-            newBridge.start(activity, Long.parseLong(rawId), details, state);
+            DiscordRpcBridge newBridge = new DiscordRpcBridge(
+                    context.getApplicationContext(), Long.parseLong(rawId), details, state
+            );
             bridge = newBridge;
+            newBridge.start();
         } catch (Throwable throwable) {
-            // LinkageError and native SDK failures must never prevent Minecraft from starting.
+            // Binder, JSON and OEM ROM failures must never prevent a game launch.
             bridge = null;
             Logging.e("DiscordRpc", "Discord Rich Presence is unavailable", throwable);
         }

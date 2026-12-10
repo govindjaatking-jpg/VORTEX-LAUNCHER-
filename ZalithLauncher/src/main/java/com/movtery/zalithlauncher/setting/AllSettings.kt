@@ -161,7 +161,7 @@ class AllSettings {
         val maxDownloadThreads = IntSettingUnit("maxDownloadThreads", 64)
 
         @JvmStatic
-        val launcherTheme = StringSettingUnit("launcherTheme", "system")
+        val launcherTheme = StringSettingUnit("launcherTheme", "light")
 
         @JvmStatic
         val animation = BooleanSettingUnit("animation", true)
@@ -184,7 +184,7 @@ class AllSettings {
         @JvmStatic
         val acceptPreReleaseUpdates = BooleanSettingUnit("acceptPreReleaseUpdates", false)
 
-        /** User-configurable Discord Social SDK Application ID. Empty disables Rich Presence. */
+        /** User-configurable Discord Application ID. Empty disables Rich Presence. */
         @JvmStatic
         val discordApplicationId = StringSettingUnit("discordApplicationId", "1580291862424453122")
 

@@ -20,7 +20,7 @@
     <string name="vortex_skin_amethyst" translatable="false">Amethyst</string>
     <string name="vortex_skin_applied" translatable="false">%1$s skin applied</string>
     <string name="vortex_discord_title">Discord Rich Presence</string>
-    <string name="vortex_discord_summary">Optional. Shows the Minecraft version you are playing in Discord. Leave the Application ID empty to disable.</string>
+    <string name="vortex_discord_summary">Optional. Uses the installed Discord Android app to show the Minecraft version you are playing. No login or token is needed. Leave the Application ID empty to disable.</string>
     <string name="vortex_discord_hint">Numeric Application ID</string>
     <string name="vortex_discord_inactive">Not configured — Rich Presence is off</string>
     <string name="vortex_discord_active">Configured — activates when Minecraft starts</string>

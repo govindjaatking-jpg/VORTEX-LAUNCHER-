@@ -158,9 +158,11 @@ class LaunchGame {
 
             JREUtils.redirectAndPrintJRELog()
 
-            val presenceState = minecraftVersion.getVersionInfo()?.getInfoString()
-                ?: "Playing Minecraft: Java Edition"
-            DiscordRichPresence.start(activity, minecraftVersion.getVersionName(), presenceState)
+            DiscordRichPresence.start(
+                activity,
+                "Minecraft ${minecraftVersion.getVersionName()}",
+                "via VORTEX LAUNCHER"
+            )
             try {
                 launch(activity, account, minecraftVersion, javaRuntime, customArgs)
             } finally {

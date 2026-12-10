@@ -4,7 +4,7 @@
 
 <div align="center">
 
-**Minecraft: Java Edition on Android — with a darker, sharper Vortex identity.**
+**Minecraft: Java Edition on Android — bright, fast and unmistakably Vortex.**
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-8B5CF6.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Android%208%2B-22D3EE.svg)]()
