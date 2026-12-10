@@ -240,8 +240,8 @@
 
             <ImageView
                 android:id="@+id/intro_wordmark"
-                android:layout_width="280dp"
-                android:layout_height="44dp"
+                android:layout_width="240dp"
+                android:layout_height="74dp"
                 android:layout_marginTop="@dimen/_14sdp"
                 android:adjustViewBounds="true"
                 android:scaleType="fitCenter"

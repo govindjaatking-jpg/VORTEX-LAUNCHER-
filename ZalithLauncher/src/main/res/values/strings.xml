@@ -2,6 +2,8 @@
 <resources>
     <!-- Vortex Launcher -->
     <string name="vortex_tagline" translatable="false">MINECRAFT, REIMAGINED</string>
+    <string name="vortex_quick_launch_title" translatable="false">Quick Launch</string>
+    <string name="vortex_quick_launch_summary" translatable="false">Open the launcher immediately and play the intro sound without blocking the UI.</string>
     <string name="vortex_command_center" translatable="false">COMMAND CENTER</string>
     <string name="vortex_quick_tools" translatable="false">QUICK TOOLS</string>
     <string name="vortex_quick_versions" translatable="false">VERSIONS</string>

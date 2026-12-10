@@ -360,8 +360,12 @@ public class LauncherActivity extends BaseActivity {
 
         processFragment();
         processViews();
-        if (savedInstanceState == null && AllSettings.getAnimation().getValue()) {
-            playLaunchIntro();
+        if (savedInstanceState == null) {
+            if (AllSettings.getAnimation().getValue() && !AllSettings.getQuickLaunch().getValue()) {
+                playLaunchIntro();
+            } else {
+                playIntroSound();
+            }
         }
 
         mRequestNotificationPermissionLauncher = registerForActivityResult(
@@ -400,9 +404,9 @@ public class LauncherActivity extends BaseActivity {
         binding.introOverlay.setVisibility(View.VISIBLE);
         binding.introOverlay.setAlpha(1f);
         binding.introLogo.setAlpha(0f);
-        binding.introLogo.setScaleX(0.55f);
-        binding.introLogo.setScaleY(0.55f);
-        binding.introLogo.setRotation(-24f);
+        binding.introLogo.setScaleX(0.72f);
+        binding.introLogo.setScaleY(0.72f);
+        binding.introLogo.setRotation(-8f);
         binding.introWordmark.setAlpha(0f);
         binding.introWordmark.setTranslationY(36f);
         binding.introLine.setAlpha(0f);
@@ -419,49 +423,49 @@ public class LauncherActivity extends BaseActivity {
                 .scaleX(1f)
                 .scaleY(1f)
                 .rotation(0f)
-                .setDuration(900)
-                .setInterpolator(new OvershootInterpolator(1.15f))
+                .setDuration(650)
+                .setInterpolator(new OvershootInterpolator(1.08f))
                 .start();
         binding.introWordmark.animate()
                 .alpha(1f)
                 .translationY(0f)
-                .setStartDelay(450)
-                .setDuration(700)
+                .setStartDelay(250)
+                .setDuration(500)
                 .setInterpolator(new AccelerateDecelerateInterpolator())
                 .start();
         binding.introLine.animate()
                 .alpha(1f)
                 .scaleX(1f)
-                .setStartDelay(900)
-                .setDuration(700)
+                .setStartDelay(550)
+                .setDuration(450)
                 .setInterpolator(new AccelerateDecelerateInterpolator())
                 .start();
         binding.introTagline.animate()
                 .alpha(1f)
                 .translationY(0f)
-                .setStartDelay(1250)
-                .setDuration(650)
+                .setStartDelay(800)
+                .setDuration(400)
                 .setInterpolator(new AccelerateDecelerateInterpolator())
                 .start();
 
-        // Hold the complete identity long enough for the original 3.6-second sound to resolve.
+        // Reveal the launcher quickly; the soft chime can finish over the UI.
         binding.introOverlay.postDelayed(() -> {
             if (isFinishing() || isDestroyed()) return;
             binding.containerFragment.animate()
                     .alpha(1f)
                     .translationY(0f)
-                    .setDuration(500)
+                    .setDuration(420)
                     .setInterpolator(new AccelerateDecelerateInterpolator())
                     .start();
             binding.introOverlay.animate()
                     .alpha(0f)
-                    .setDuration(650)
+                    .setDuration(450)
                     .setInterpolator(new AccelerateDecelerateInterpolator())
                     .withEndAction(() -> {
                         if (!isFinishing() && !isDestroyed()) binding.introOverlay.setVisibility(View.GONE);
                     })
                     .start();
-        }, 3100);
+        }, 1900);
         binding.introOverlay.postDelayed(() -> {
             if (isFinishing() || isDestroyed()) return;
             binding.introOverlay.animate().cancel();
@@ -470,7 +474,7 @@ public class LauncherActivity extends BaseActivity {
             binding.containerFragment.setTranslationY(0f);
             binding.introOverlay.setAlpha(0f);
             binding.introOverlay.setVisibility(View.GONE);
-        }, 3900);
+        }, 2450);
     }
 
     private void playIntroSound() {

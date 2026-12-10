@@ -117,6 +117,13 @@ class LauncherSettingsFragment() : AbstractSettingsFragment(R.layout.settings_fr
 
         SwitchSettingsWrapper(
             context,
+            AllSettings.quickLaunch,
+            binding.quickLaunchLayout,
+            binding.quickLaunch
+        )
+
+        SwitchSettingsWrapper(
+            context,
             AllSettings.animation,
             binding.animationLayout,
             binding.animation

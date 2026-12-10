@@ -167,6 +167,9 @@ class AllSettings {
         val animation = BooleanSettingUnit("animation", true)
 
         @JvmStatic
+        val quickLaunch = BooleanSettingUnit("quickLaunch", true)
+
+        @JvmStatic
         val animationSpeed = IntSettingUnit("animationSpeed", 600)
 
         @JvmStatic

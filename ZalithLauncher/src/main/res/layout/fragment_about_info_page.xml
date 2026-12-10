@@ -34,7 +34,7 @@
                 <ImageView
                     android:id="@+id/title"
                     android:layout_width="0dp"
-                    android:layout_height="@dimen/_40sdp"
+                    android:layout_height="@dimen/_60sdp"
                     android:layout_marginTop="@dimen/_16sdp"
                     android:src="@drawable/app_name_title"
                     android:scaleType="centerInside"

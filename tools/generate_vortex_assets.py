@@ -154,6 +154,70 @@ def generate_skins() -> None:
         make_skin(name, palette, variant)
 
 
+def generate_wordmark() -> None:
+    """Render an original crisp pixel wordmark with no external dependencies."""
+    glyphs = {
+        "V": ["10001", "10001", "10001", "10001", "10001", "01010", "00100"],
+        "O": ["01110", "10001", "10001", "10001", "10001", "10001", "01110"],
+        "R": ["11110", "10001", "10001", "11110", "10100", "10010", "10001"],
+        "T": ["11111", "00100", "00100", "00100", "00100", "00100", "00100"],
+        "E": ["11111", "10000", "10000", "11110", "10000", "10000", "11111"],
+        "X": ["10001", "10001", "01010", "00100", "01010", "10001", "10001"],
+        "L": ["10000", "10000", "10000", "10000", "10000", "10000", "11111"],
+        "A": ["01110", "10001", "10001", "11111", "10001", "10001", "10001"],
+        "U": ["10001", "10001", "10001", "10001", "10001", "10001", "01110"],
+        "N": ["10001", "11001", "11001", "10101", "10011", "10011", "10001"],
+        "C": ["01111", "10000", "10000", "10000", "10000", "10000", "01111"],
+        "H": ["10001", "10001", "10001", "11111", "10001", "10001", "10001"],
+    }
+    width, height = 680, 210
+    pixels = bytearray(width * height * 4)
+
+    def rect(x: int, y: int, w: int, h: int, color: tuple[int, int, int, int]) -> None:
+        for py in range(max(0, y), min(height, y + h)):
+            for px in range(max(0, x), min(width, x + w)):
+                offset = (py * width + px) * 4
+                pixels[offset:offset + 4] = bytes(color)
+
+    def text(value: str, y: int, scale: int, spacing: int, color: tuple[int, int, int, int], shadow: bool) -> None:
+        text_width = len(value) * 5 * scale + (len(value) - 1) * spacing
+        x = (width - text_width) // 2
+        if shadow:
+            for char in value:
+                pattern = glyphs[char]
+                for row, line in enumerate(pattern):
+                    for col, bit in enumerate(line):
+                        if bit == "1":
+                            rect(x + col * scale + 6, y + row * scale + 6, scale, scale, (42, 29, 77, 255))
+                x += 5 * scale + spacing
+            x = (width - text_width) // 2
+        for char in value:
+            pattern = glyphs[char]
+            for row, line in enumerate(pattern):
+                for col, bit in enumerate(line):
+                    if bit == "1":
+                        rect(x + col * scale, y + row * scale, scale, scale, color)
+            x += 5 * scale + spacing
+
+    text("VORTEX", 22, 16, 16, (245, 243, 255, 255), True)
+    text("LAUNCHER", 150, 4, 6, (198, 255, 74, 255), False)
+
+    def chunk(kind: bytes, data: bytes) -> bytes:
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data) & 0xFFFFFFFF)
+
+    rows = bytearray()
+    for y in range(height):
+        rows.append(0)
+        rows.extend(pixels[y * width * 4:(y + 1) * width * 4])
+    png = b"\x89PNG\r\n\x1a\n"
+    png += chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 6, 0, 0, 0))
+    png += chunk(b"IDAT", zlib.compress(bytes(rows), 9))
+    png += chunk(b"IEND", b"")
+    output = ROOT / "ZalithLauncher/src/main/res/drawable/app_name_title.png"
+    output.write_bytes(png)
+    (BRAND_DIR / "vortex_wordmark.png").write_bytes(png)
+
+
 def generate_control_layout() -> None:
     """Original compact touch layout: one joystick and a small glass action cluster."""
     def button(name: str, key: int, x: str, y: str, *, toggle: bool = False) -> dict:
@@ -280,14 +344,22 @@ def generate_intro_sound() -> None:
 def generate_svg_masters() -> None:
     BRAND_DIR.mkdir(parents=True, exist_ok=True)
     mark = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" fill="none">
-  <path fill="#8B5CF6" d="M18 22h20l22 44 22-44h12L65 88H49L18 22Z"/>
-  <path fill="#C6FF4A" d="M47 22h8l11 27-8 16-11-43Z"/>
-  <path fill="#8B5CF6" d="M82 14h8v8h-8z"/>
+  <path fill="#080B12" d="M24 28h20v12h10v12h10v12h10v16H58v-8H48v-12H38V48H28V36h-4z"/>
+  <path fill="#080B12" d="M64 28h20v8h-4v-8h-8v12H64v12H54v12H44v12h-6V72h10V60h10V48h10V36z"/>
+  <path fill="#7C8494" d="M20 24h20v12h10v12h10v12h10v12h-6V60H54V48H44V36H34V24z"/>
+  <path fill="#D7DCE7" d="M20 20h16v8h10v12h10v12h10v12h-6V52H50V40H40V28H30V20z"/>
+  <path fill="#63B84A" d="M20 16h16v4h-6v8h-10z"/>
+  <path fill="#3E7D36" d="M20 28h10v4H20z"/>
+  <path fill="#D7DCE7" d="M72 20h16v8h-10v-8h-6zM68 28h10v8H68zM58 36h10v8H58zM48 44h10v8H48zM38 52h10v8H38z"/>
+  <path fill="#63B84A" d="M72 16h16v4H72z"/>
+  <path fill="#3E7D36" d="M78 20h10v4H78z"/>
+  <path fill="#8B5CF6" d="M48 68h12v8h8v8H40v-8h8z"/>
+  <path fill="#C6FF4A" d="M52 72h4v8h-4z"/>
 </svg>
 """
     wordmark = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 260" fill="none">
-  <text x="700" y="166" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="180" font-weight="700" letter-spacing="28" fill="#F4F8F5">VORTEX</text>
-  <text x="700" y="232" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="42" font-weight="700" letter-spacing="18" fill="#8B5CF6">LAUNCHER</text>
+  <text x="700" y="166" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="180" font-weight="700" letter-spacing="28" fill="#F5F3FF">VORTEX</text>
+  <text x="700" y="232" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="42" font-weight="700" letter-spacing="18" fill="#C6FF4A">LAUNCHER</text>
 </svg>
 """
     (BRAND_DIR / "vortex_master_logo.svg").write_text(mark, encoding="utf-8")
@@ -296,7 +368,8 @@ def generate_svg_masters() -> None:
 
 if __name__ == "__main__":
     generate_skins()
+    generate_wordmark()
     generate_control_layout()
     generate_intro_sound()
     generate_svg_masters()
-    print("Generated five 64x64 skins, compact controls, intro WAV, and SVG brand masters.")
+    print("Generated five 64x64 skins, pixel wordmark, compact controls, intro WAV, and SVG brand masters.")
