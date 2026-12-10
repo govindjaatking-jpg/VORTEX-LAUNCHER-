@@ -13,4 +13,4 @@ Discord and the Discord RPC service are trademarks of Discord Inc. VORTEX is not
 
 ## Original VORTEX assets
 
-The VORTEX V mark, wordmark, Volt-inspired sky wallpaper, compact touch-control layout, five bundled skins, and intro sound under `assets/branding/`, `ZalithLauncher/src/main/assets/skins/`, and `ZalithLauncher/src/main/assets/vortex_intro.wav` were generated for this project. No Minecraft game textures or third-party launcher artwork are included in those assets.
+The VORTEX V mark, wordmark, neon-night Java Edition banner, static wallpapers, compact touch-control layout, and five bundled skins under `ZalithLauncher/src/main/res/` and `ZalithLauncher/src/main/assets/` were generated for this project. No Minecraft game textures or third-party launcher artwork are included in those assets.
