@@ -9,7 +9,7 @@ import com.movtery.anim.AnimPlayer
 import com.movtery.anim.animations.Animations
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.databinding.SettingsFragmentLauncherBinding
-import com.movtery.zalithlaunch.event.single.MainBackgroundChangeEvent
+import com.movtery.zalithlauncher.event.single.MainBackgroundChangeEvent
 import com.movtery.zalithlauncher.event.single.PageOpacityChangeEvent
 import com.movtery.zalithlauncher.feature.background.BackgroundManager
 import com.movtery.zalithlauncher.feature.background.BackgroundType
