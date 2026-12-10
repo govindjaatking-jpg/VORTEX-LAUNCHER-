@@ -188,7 +188,7 @@ final class DiscordRpcBridge {
         if (stopped || acknowledged || connection == null) return;
         frameAttempts++;
         try {
-            if (!connection.asBinder().isBinderAlive) throw new RemoteException("Discord binder is dead");
+            if (!connection.asBinder().isBinderAlive()) throw new RemoteException("Discord binder is dead");
             connection.sendFrame(activityFrame);
             Logging.d(TAG, "Minecraft activity sent to Discord (attempt " + frameAttempts + ").");
         } catch (Throwable throwable) {
