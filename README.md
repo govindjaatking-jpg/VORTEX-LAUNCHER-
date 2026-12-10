@@ -21,11 +21,11 @@ VORTEX LAUNCHER is a themed fork of [Zalith Launcher](https://github.com/ZalithL
 - Portrait-first Home with a Java Edition banner, player status, Quick Tools and official Minecraft news
 - Six working destinations: Home, Minecraft, Mods, Textures, Settings and About
 - Version/Fabric launch dock with the existing Java Edition launch pipeline
-- Silent optional intro; Quick Launch opens directly to Home
+- Immediate Home opening with no intro sound or animation
 - Original faceted V branding, adaptive icon and scalable wordmark
 - Mojo Touch, VORTEX Velocity and Classic control presets, plus the existing control editor
 - Light, dark and system themes; VORTEX Landscape, Carbon Grid, Pure Black and custom image backgrounds
-- Fast Launch reuses successfully verified game files and cached mod metadata instead of re-hashing everything on every start. It can be disabled for a full check each time.
+- Quick Launch reuses successfully downloaded game files; Fast Launch reuses cached mod metadata. Disable either for a full check of that step.
 - Sustained performance option and mobile-oriented Java 9+ GC defaults. Actual FPS and load times depend on the device, version, mods and graphics settings.
 
 ## Features inherited from Zalith Launcher

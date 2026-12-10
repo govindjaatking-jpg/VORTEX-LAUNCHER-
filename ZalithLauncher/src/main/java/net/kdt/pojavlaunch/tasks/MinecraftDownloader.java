@@ -5,6 +5,7 @@ import androidx.annotation.Nullable;
 
 import com.kdt.mcgui.ProgressLayout;
 import com.movtery.zalithlauncher.R;
+import com.movtery.zalithlauncher.launch.LaunchGame;
 import com.movtery.zalithlauncher.feature.customprofilepath.ProfilePathHome;
 import com.movtery.zalithlauncher.feature.log.Logging;
 import com.movtery.zalithlauncher.setting.AllSettings;
@@ -61,10 +62,22 @@ public class MinecraftDownloader {
     public void start(@Nullable JMinecraftVersionList.Version version,
                       @NonNull String realVersion, // this was there for a reason
                       @NonNull AsyncMinecraftDownloader.DoneListener listener) {
+        File ready = new File(ProfilePathHome.getVersionsHome() + File.separator + realVersion, ".vortex-ready");
+        // Quick Launch preserves the direct-to-game path while still running the
+        // real mod compatibility check in the download listener.
+        if (AllSettings.getQuickLaunch().getValue() && LaunchGame.isFastLaunchReady(realVersion)) {
+            ProgressLayout.clearProgress(ProgressLayout.DOWNLOAD_MINECRAFT);
+            listener.onDownloadDone();
+            return;
+        }
+
         Task.runTask(() -> {
+            // A failed or cancelled repair must never leave a stale ready marker.
+            if (ready.exists() && !ready.delete()) {
+                Logging.i("NewMCDownloader", "Could not remove old fast-launch marker");
+            }
             downloadGame(version, realVersion);
             try {
-                File ready = new File(ProfilePathHome.getVersionsHome() + File.separator + realVersion, ".vortex-ready");
                 if (ready.getParentFile().isDirectory() && !ready.exists()) ready.createNewFile();
             } catch (IOException ignored) {
                 Logging.i("NewMCDownloader", "Could not write fast-launch marker", ignored);
@@ -126,6 +139,7 @@ public class MinecraftDownloader {
             // Kill all downloading threads immediately, and ignore any exceptions thrown by them
             downloaderPool.shutdownNow();
             Thread.currentThread().interrupt();
+            throw e;
         }
     }
 

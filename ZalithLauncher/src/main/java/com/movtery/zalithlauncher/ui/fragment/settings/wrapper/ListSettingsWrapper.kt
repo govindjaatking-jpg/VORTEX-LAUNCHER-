@@ -50,6 +50,7 @@ class ListSettingsWrapper(
                     val selectedValue = entryValues[which]
                     unit.put(selectedValue).save()
                     updateListViewValue()
+                    onSelected?.invoke(selectedValue)
                     checkShowRebootDialog(context)
                 }
                 dialog.dismiss()

@@ -120,7 +120,8 @@ class LaunchGame {
             setGameProgress(true)
         }
 
-        private fun isFastLaunchReady(versionName: String): Boolean {
+        @JvmStatic
+        fun isFastLaunchReady(versionName: String): Boolean {
             val folder = VersionsManager.getVersionPath(versionName)
             val marker = File(folder, ".vortex-ready")
             val json = File(folder, "$versionName.json")
@@ -130,9 +131,14 @@ class LaunchGame {
             val inherits = runCatching {
                 Tools.GLOBAL_GSON.fromJson(Tools.read(json.absolutePath), JMinecraftVersionList.Version::class.java).inheritsFrom
             }.getOrNull()
-            val clientReady = jar.length() > 0 || (!inherits.isNullOrBlank() &&
-                File(VersionsManager.getVersionPath(inherits!!), "$inherits.jar").length() > 0)
-            return marker.isFile && json.isFile && clientReady
+            val clientJar = if (jar.length() > 0) jar else
+                inherits?.takeIf { it.isNotBlank() }?.let {
+                    File(VersionsManager.getVersionPath(it), "$it.jar")
+                }
+            val clientReady = clientJar != null && clientJar.length() > 0
+            return marker.isFile && json.isFile && clientReady &&
+                marker.lastModified() >= json.lastModified() &&
+                marker.lastModified() >= (clientJar?.lastModified() ?: 0L)
         }
 
         @Throws(Throwable::class)

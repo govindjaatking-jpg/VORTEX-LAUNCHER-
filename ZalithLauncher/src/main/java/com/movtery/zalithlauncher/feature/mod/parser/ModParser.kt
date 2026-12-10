@@ -8,6 +8,7 @@ import com.google.gson.reflect.TypeToken
 import com.moandjiezana.toml.Toml
 import com.movtery.zalithlauncher.feature.log.Logging
 import com.movtery.zalithlauncher.feature.version.Version
+import com.movtery.zalithlauncher.setting.AllSettings
 import com.movtery.zalithlauncher.task.Task
 import com.movtery.zalithlauncher.utils.file.FileTools
 import com.movtery.zalithlauncher.utils.path.PathManager
@@ -94,20 +95,44 @@ class ModParser {
         modQueue: ConcurrentLinkedQueue<ModInfo>,
         listener: ModParserListener
     ) {
-        val fileHash = FileTools.calculateFileHash(modFile)
+        val fastLaunch = AllSettings.fastLaunch.getValue()
+        val metadataCached = if (fastLaunch) {
+            existingCache[modFile.name]?.takeIf {
+                it.fileSize == modFile.length() && it.fileModified == modFile.lastModified()
+            }
+        } else null
 
+        metadataCached?.let { cached ->
+            val modInfo = cached.modInfo.apply { file = modFile }
+            modQueue.add(modInfo)
+            listener.onProgress(modInfo, totalCount)
+            newCache[cached.fileHash] = cached
+            return
+        }
+
+        val fileHash = FileTools.calculateFileHash(modFile)
         existingCache[fileHash]?.let { cached ->
             val modInfo = cached.modInfo.apply { file = modFile }
             modQueue.add(modInfo)
             listener.onProgress(modInfo, totalCount)
-            newCache[fileHash] = cached
+            newCache[fileHash] = cached.copy(
+                fileName = modFile.name,
+                fileSize = modFile.length(),
+                fileModified = modFile.lastModified()
+            )
             return
         }
 
         parseModContents(modFile)?.let { modInfo ->
             modQueue.add(modInfo)
             listener.onProgress(modInfo, totalCount)
-            newCache[fileHash] = ModInfoCache(fileHash, modInfo)
+            newCache[fileHash] = ModInfoCache(
+                fileHash,
+                modInfo,
+                modFile.name,
+                modFile.length(),
+                modFile.lastModified()
+            )
         }
     }
 

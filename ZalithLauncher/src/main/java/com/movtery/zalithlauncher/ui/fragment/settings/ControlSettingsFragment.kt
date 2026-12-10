@@ -4,6 +4,7 @@ import android.content.Context
 import android.hardware.Sensor
 import android.hardware.SensorManager
 import android.os.Bundle
+import androidx.appcompat.app.AlertDialog
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -13,6 +14,7 @@ import com.movtery.anim.animations.Animations
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.databinding.SettingsFragmentControlBinding
 import com.movtery.zalithlauncher.setting.AllSettings
+import com.movtery.zalithlauncher.ui.fragment.ControlButtonFragment
 import com.movtery.zalithlauncher.utils.path.PathManager
 import net.kdt.pojavlaunch.Tools
 import java.io.File
@@ -130,6 +132,22 @@ class ControlSettingsFragment() : AbstractSettingsFragment(R.layout.settings_fra
             }
         }
 
+        binding.controlPresetValue.text = controlPresetLabel(File(AllSettings.defaultCtrl.getValue()).name)
+        BaseSettingsWrapper(context, binding.controlPresetLayout) {
+            showControlPresetDialog()
+        }
+
+        BaseSettingsWrapper(context, binding.controlEditorLayout) {
+            parentFragment?.apply {
+                ZHTools.swapFragmentWithAnim(
+                    this,
+                    ControlButtonFragment::class.java,
+                    ControlButtonFragment.TAG,
+                    null
+                )
+            }
+        }
+
         SwitchSettingsWrapper(
             context,
             AllSettings.enableGyro,
@@ -230,6 +248,40 @@ class ControlSettingsFragment() : AbstractSettingsFragment(R.layout.settings_fra
 
     override fun slideIn(animPlayer: AnimPlayer) {
         animPlayer.apply(AnimPlayer.Entry(binding.root, Animations.BounceInDown))
+    }
+
+    private fun showControlPresetDialog() {
+        val context = requireContext()
+        val labels = arrayOf(
+            context.getString(R.string.vortex_preset_mojo),
+            context.getString(R.string.vortex_preset_velocity),
+            context.getString(R.string.vortex_preset_classic)
+        )
+        val files = arrayOf("mojo_controls.json", "vortex_controls.json", "default.json")
+        val selected = files.indexOf(File(AllSettings.defaultCtrl.getValue()).name)
+        AlertDialog.Builder(context, R.style.CustomAlertDialogTheme)
+            .setTitle(R.string.vortex_controls_title)
+            .setSingleChoiceItems(labels, selected) { dialog, which ->
+                dialog.dismiss()
+                try {
+                    Tools.copyAssetFile(context, files[which], PathManager.DIR_CTRLMAP_PATH, false)
+                    val preset = File(PathManager.DIR_CTRLMAP_PATH, files[which])
+                    if (!preset.isFile) throw java.io.IOException("Preset was not copied")
+                    AllSettings.defaultCtrl.put(preset.absolutePath).save()
+                    binding.controlPresetValue.text = labels[which]
+                    Toast.makeText(context, R.string.vortex_preset_applied, Toast.LENGTH_SHORT).show()
+                } catch (e: Exception) {
+                    Tools.showError(context, e)
+                }
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+    }
+
+    private fun controlPresetLabel(fileName: String): String = when (fileName) {
+        "mojo_controls.json" -> getString(R.string.vortex_preset_mojo)
+        "vortex_controls.json" -> getString(R.string.vortex_preset_velocity)
+        else -> getString(R.string.vortex_preset_classic)
     }
 
     private fun computeVisibility() {
