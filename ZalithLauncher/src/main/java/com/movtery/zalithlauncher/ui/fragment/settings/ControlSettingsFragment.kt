@@ -281,7 +281,8 @@ class ControlSettingsFragment() : AbstractSettingsFragment(R.layout.settings_fra
     private fun controlPresetLabel(fileName: String): String = when (fileName) {
         "mojo_controls.json" -> getString(R.string.vortex_preset_mojo)
         "vortex_controls.json" -> getString(R.string.vortex_preset_velocity)
-        else -> getString(R.string.vortex_preset_classic)
+        "default.json" -> getString(R.string.vortex_preset_classic)
+        else -> fileName
     }
 
     private fun computeVisibility() {

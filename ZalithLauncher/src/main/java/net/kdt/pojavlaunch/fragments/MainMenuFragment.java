@@ -224,6 +224,7 @@ public class MainMenuFragment extends FragmentWithAnim {
     }
 
     private void refreshAccount() {
+        updateReadyStatus();
         binding.accountHome.getRoot().setOnClickListener(v -> open(AccountFragment.class, AccountFragment.TAG, null));
         binding.accountHome.accountChange.setOnClickListener(v -> open(AccountFragment.class, AccountFragment.TAG, null));
         if (AccountsManager.INSTANCE.getCurrentAccount() == null) {

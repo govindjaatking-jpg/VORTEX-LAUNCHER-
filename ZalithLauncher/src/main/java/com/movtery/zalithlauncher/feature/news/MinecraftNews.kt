@@ -1,8 +1,6 @@
 package com.movtery.zalithlauncher.feature.news
 
 import com.movtery.zalithlauncher.feature.log.Logging
-import com.movtery.zalithlauncher.utils.path.UrlManager
-import net.kdt.pojavlaunch.Tools
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.json.JSONArray
