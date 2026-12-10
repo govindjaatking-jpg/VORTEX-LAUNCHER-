@@ -362,6 +362,7 @@ public final class JREUtils {
 
     private static void launchJavaVM(
             final AppCompatActivity activity,
+            final Runtime runtime,
             String runtimeHome,
             Version gameVersion,
             final List<String> JVMArgs,
@@ -451,7 +452,7 @@ public final class JREUtils {
 
         initGraphicAndSoundEngine(gameVersion != null);
 
-        launchJavaVM(activity, runtimeHome, gameVersion, JVMArgs, userArgsString);
+        launchJavaVM(activity, runtime, runtimeHome, gameVersion, JVMArgs, userArgsString);
     }
 
     /**

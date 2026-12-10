@@ -234,11 +234,11 @@ public class MainMenuFragment extends FragmentWithAnim {
         }
         try {
             binding.accountHome.userIcon.setImageDrawable(SkinLoader.getAvatarDrawable(requireContext(),
-                AccountsManager.INSTANCE.getCurrentAccount(), Tools.dpToPx(44)));
+                AccountsManager.INSTANCE.getCurrentAccount(), (int) Tools.dpToPx(44)));
         } catch (Exception e) {
             Logging.e("MainMenuFragment", "Unable to load account avatar", e);
         }
-        binding.accountHome.userName.setText(AccountsManager.INSTANCE.getCurrentAccount().getUsername());
+        binding.accountHome.userName.setText(AccountsManager.INSTANCE.getCurrentAccount().username);
         binding.accountHome.accountType.setText(AccountUtils.Companion.getAccountTypeName(requireContext(), AccountsManager.INSTANCE.getCurrentAccount()));
         binding.accountHome.accountType.setVisibility(View.VISIBLE);
     }
