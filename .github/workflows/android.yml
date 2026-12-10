@@ -14,6 +14,7 @@ jobs:
           java-version: '17'
       - name: Build JRE
         run: |
+          chmod +x gradlew
           mkdir -p out
           ./gradlew jre_lwjgl3glfw:build --no-daemon
       - name: Diagnose arm64 build
@@ -21,6 +22,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set +e
+          chmod +x gradlew
           ./gradlew :ZalithLauncher:assembleDebug -Darch=arm64 --stacktrace --no-daemon > /tmp/vortex-build.log 2>&1
           code=$?
           tail -n 220 /tmp/vortex-build.log > /tmp/vortex-build-error.txt
