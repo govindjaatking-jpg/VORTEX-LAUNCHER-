@@ -183,7 +183,13 @@ public class MainMenuFragment extends FragmentWithAnim {
         new MultiRTConfigDialog().prepare(requireActivity(), runtimeInstaller).show();
     }
 
+    private void updateReadyStatus() {
+        boolean ready = VersionsManager.INSTANCE.getCurrentVersion() != null && AccountsManager.INSTANCE.getCurrentAccount() != null;
+        binding.vortexSystemOnline.setText(ready ? R.string.vortex_ready : R.string.vortex_setup_required);
+    }
+
     private void refreshCurrentVersion() {
+        updateReadyStatus();
         Version version = VersionsManager.INSTANCE.getCurrentVersion();
         boolean available = version != null;
         binding.playButton.setEnabled(available);

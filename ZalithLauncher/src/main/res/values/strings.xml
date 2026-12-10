@@ -13,6 +13,7 @@
     <string name="vortex_java_edition" translatable="false">MINECRAFT</string>
     <string name="vortex_java_subtitle" translatable="false">JAVA EDITION</string>
     <string name="vortex_ready" translatable="false">READY TO PLAY</string>
+    <string name="vortex_setup_required" translatable="false">SETUP REQUIRED</string>
     <string name="vortex_launch_game" translatable="false">LAUNCH GAME</string>
     <string name="vortex_launch_hint" translatable="false">Your next world is one tap away.</string>
     <string name="vortex_add_runtime" translatable="false">Add Runtime</string>
