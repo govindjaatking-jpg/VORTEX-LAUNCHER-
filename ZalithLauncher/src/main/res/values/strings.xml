@@ -29,9 +29,9 @@
     <string name="vortex_vanilla" translatable="false">VANILLA</string>
     <string name="vortex_fabric" translatable="false">FABRIC</string>
     <string name="vortex_quick_launch_title" translatable="false">Quick Launch</string>
-    <string name="vortex_quick_launch_summary" translatable="false">Skip repeat checks for successfully downloaded game files. Turn off for a full file check every launch.</string>
+    <string name="vortex_quick_launch_summary" translatable="false">Reuse a valid Microsoft token and verified game files. Turn off for a fresh sign-in and full file check.</string>
     <string name="vortex_fast_launch_title" translatable="false">Fast Launch</string>
-    <string name="vortex_fast_launch_summary" translatable="false">Reuse cached mod metadata when files are unchanged. Turn off to parse and hash mods every launch.</string>
+    <string name="vortex_fast_launch_summary" translatable="false">Reuse cached mod metadata and compatibility checks when files are unchanged. Turn off to scan mods every launch.</string>
     <string name="vortex_preset_mojo" translatable="false">Mojo</string>
     <string name="vortex_preset_velocity" translatable="false">Velocity</string>
     <string name="vortex_preset_classic" translatable="false">Classic</string>

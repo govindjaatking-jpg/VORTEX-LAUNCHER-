@@ -1,5 +1,7 @@
 package net.kdt.pojavlaunch.value;
 
+import android.util.Base64;
+
 import androidx.annotation.Keep;
 import androidx.annotation.NonNull;
 
@@ -13,9 +15,11 @@ import com.movtery.zalithlauncher.utils.stringutils.StringUtilsKt;
 import net.kdt.pojavlaunch.Tools;
 
 import org.apache.commons.io.FileUtils;
+import org.json.JSONObject;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.UUID;
@@ -23,6 +27,7 @@ import java.util.UUID;
 @Keep
 public class MinecraftAccount {
     public String accessToken = "0"; // access token
+    public long accessTokenExpiresAt;
     public String clientToken = "0"; // clientID: refresh and invalidate
     public String profileId = "00000000-0000-0000-0000-000000000000"; // profile UUID, for obtaining skin
     public String username = "Steve";
@@ -34,6 +39,26 @@ public class MinecraftAccount {
     public String accountType;
     public boolean customSkin;
     private final String uniqueUUID = UUID.randomUUID().toString().toLowerCase(Locale.ROOT);
+
+    public boolean hasValidAccessToken() {
+        return accessToken != null && !accessToken.isEmpty() && !accessToken.equals("0") &&
+                accessTokenExpiresAt > System.currentTimeMillis() + 5 * 60 * 1000L;
+    }
+
+    public static long getAccessTokenExpiry(String token) {
+        if (token == null) return 0;
+        String[] parts = token.split("\\.");
+        if (parts.length < 2) return 0;
+        try {
+            byte[] payload = Base64.decode(parts[1], Base64.URL_SAFE | Base64.NO_WRAP);
+            JSONObject json = new JSONObject(new String(payload, StandardCharsets.UTF_8));
+            long expiresAt = json.optLong("exp", 0);
+            return expiresAt > 0 ? expiresAt * 1000L : 0;
+        } catch (Exception e) {
+            Logging.i("MinecraftAccount", "Unable to read access token expiry", e);
+            return 0;
+        }
+    }
 
     public void updateMicrosoftSkin() {
         updateSkin("https://sessionserver.mojang.com");

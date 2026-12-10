@@ -25,7 +25,8 @@ VORTEX LAUNCHER is a themed fork of [Zalith Launcher](https://github.com/ZalithL
 - Original faceted V branding, adaptive icon and scalable wordmark
 - Mojo Touch, VORTEX Velocity and Classic control presets, plus the existing control editor
 - Light, dark and system themes; VORTEX Landscape, Carbon Grid, Pure Black and custom image backgrounds
-- Quick Launch reuses successfully downloaded game files; Fast Launch reuses cached mod metadata. Disable either for a full check of that step.
+- Quick Launch reuses a still-valid Microsoft access token and successfully downloaded game files; Fast Launch reuses cached mod metadata and compatibility results. Disable either for a fresh check of that step.
+- Game menu and control-editor screens are inflated only when opened, keeping repeat launches lighter.
 - Sustained performance option and mobile-oriented Java 9+ GC defaults. Actual FPS and load times depend on the device, version, mods and graphics settings.
 
 ## Features inherited from Zalith Launcher

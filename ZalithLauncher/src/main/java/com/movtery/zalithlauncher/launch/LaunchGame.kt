@@ -53,6 +53,7 @@ class LaunchGame {
         @JvmStatic
         fun preLaunch(context: Context, version: Version) {
             val networkAvailable = NetworkUtils.isNetworkAvailable(context)
+            val account = AccountsManager.currentAccount
 
             fun launch(setOfflineAccount: Boolean = false) {
                 version.offlineAccountLogin = setOfflineAccount
@@ -85,13 +86,21 @@ class LaunchGame {
                 return
             }
 
-            if (AccountUtils.isNoLoginRequired(AccountsManager.currentAccount)) {
+            if (AccountUtils.isNoLoginRequired(account)) {
+                launch()
+                return
+            }
+
+            if (account != null && AccountUtils.isMicrosoftAccount(account) &&
+                AllSettings.quickLaunch.getValue() && account.hasValidAccessToken()
+            ) {
+                Logging.i("LaunchGame", "Quick Launch: reused valid Microsoft access token")
                 launch()
                 return
             }
 
             AccountsManager.performLogin(
-                context, AccountsManager.currentAccount!!,
+                context, account!!,
                 { _ ->
                     EventBus.getDefault().post(AccountUpdateEvent())
                     TaskExecutors.runInUIThread {

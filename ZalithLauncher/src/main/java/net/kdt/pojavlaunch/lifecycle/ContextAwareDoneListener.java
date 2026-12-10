@@ -13,6 +13,7 @@ import com.movtery.zalithlauncher.R;
 import com.movtery.zalithlauncher.context.ContextExecutor;
 import com.movtery.zalithlauncher.feature.mod.parser.ModChecker;
 import com.movtery.zalithlauncher.feature.mod.parser.ModInfo;
+import com.movtery.zalithlauncher.feature.mod.parser.ModLaunchCache;
 import com.movtery.zalithlauncher.feature.mod.parser.ModParser;
 import com.movtery.zalithlauncher.feature.mod.parser.ModParserListener;
 import com.movtery.zalithlauncher.feature.version.Version;
@@ -49,6 +50,15 @@ public class ContextAwareDoneListener implements AsyncMinecraftDownloader.DoneLi
 
     @Override
     public void onDownloadDone() {
+        if (AllSettings.getFastLaunch().getValue()) {
+            ModChecker.ModCheckResult cached = ModLaunchCache.get(mVersion);
+            if (cached != null) {
+                mVersion.setModCheckResult(cached);
+                executeTask();
+                return;
+            }
+        }
+
         AtomicInteger progressCount = new AtomicInteger(0);
         ModParser.checkAllMods(mVersion, new ModParserListener() {
             @Override
@@ -59,12 +69,14 @@ public class ContextAwareDoneListener implements AsyncMinecraftDownloader.DoneLi
             }
 
             @Override
-            public void onParseEnded(@NonNull List<? extends ModInfo> modInfoList) {
+            public void onParseEnded(@NonNull List<? extends ModInfo> modInfoList, boolean successful) {
                 ProgressLayout.clearProgress(ProgressLayout.CHECKING_MODS);
-                if (modInfoList.isEmpty()) executeTask();
-                else {
+                if (modInfoList.isEmpty()) {
+                    executeTask();
+                } else {
                     ContextExecutor.executeTaskWithAllContext(context -> new ModChecker().check(context, modInfoList, modCheckResult -> {
                         mVersion.setModCheckResult(modCheckResult);
+                        if (successful && modCheckResult != null) ModLaunchCache.put(mVersion, modCheckResult);
                         executeTask();
                         return null;
                     }));
