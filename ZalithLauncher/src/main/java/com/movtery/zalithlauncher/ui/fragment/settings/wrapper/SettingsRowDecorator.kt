@@ -39,12 +39,14 @@ internal object SettingsRowDecorator {
 
         for (index in 0 until row.childCount) {
             val child = row.getChildAt(index)
-            if (child !is TextView) continue
             val childName = resourcesIdName(context, child.id)
-            if (!childName.endsWith("_title") &&
-                !childName.endsWith("_summary") &&
-                !childName.endsWith("_value")
-            ) continue
+            val isText = child is TextView && (
+                childName.endsWith("_title") ||
+                    childName.endsWith("_summary") ||
+                    childName.endsWith("_value")
+                )
+            val isSeekBar = child is android.widget.SeekBar
+            if (!isText && !isSeekBar) continue
             val params = child.layoutParams as RelativeLayout.LayoutParams
             params.removeRule(RelativeLayout.ALIGN_PARENT_START)
             params.addRule(RelativeLayout.RIGHT_OF, icon.id)
