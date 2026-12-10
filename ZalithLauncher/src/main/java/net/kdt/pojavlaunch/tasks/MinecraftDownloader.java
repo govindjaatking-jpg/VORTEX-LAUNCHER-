@@ -63,18 +63,16 @@ public class MinecraftDownloader {
                       @NonNull String realVersion, // this was there for a reason
                       @NonNull AsyncMinecraftDownloader.DoneListener listener) {
         File ready = new File(ProfilePathHome.getVersionsHome() + File.separator + realVersion, ".vortex-ready");
-        // Quick Launch preserves the direct-to-game path while still running the
-        // real mod compatibility check in the download listener.
-        if (AllSettings.getQuickLaunch().getValue() && LaunchGame.isFastLaunchReady(realVersion)) {
-            ProgressLayout.clearProgress(ProgressLayout.DOWNLOAD_MINECRAFT);
-            Task.runTask(() -> {
+        Task.runTask(() -> {
+            // Quick Launch preserves the direct-to-game path while still running the
+            // real mod compatibility check in the download listener. All file I/O
+            // stays off the UI thread.
+            if (AllSettings.getQuickLaunch().getValue() && LaunchGame.isFastLaunchReady(realVersion)) {
+                ProgressLayout.clearProgress(ProgressLayout.DOWNLOAD_MINECRAFT);
                 listener.onDownloadDone();
                 return null;
-            }).execute();
-            return;
-        }
+            }
 
-        Task.runTask(() -> {
             // A failed or cancelled repair must never leave a stale ready marker.
             if (ready.exists() && !ready.delete()) {
                 Logging.i("NewMCDownloader", "Could not remove old fast-launch marker");
