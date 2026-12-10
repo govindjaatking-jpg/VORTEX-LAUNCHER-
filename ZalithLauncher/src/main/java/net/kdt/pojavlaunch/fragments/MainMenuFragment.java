@@ -180,7 +180,9 @@ public class MainMenuFragment extends FragmentWithAnim {
             Toast.makeText(requireContext(), R.string.tasks_ongoing, Toast.LENGTH_LONG).show();
             return;
         }
-        new MultiRTConfigDialog().prepare(requireActivity(), runtimeInstaller).show();
+        MultiRTConfigDialog runtimeDialog = new MultiRTConfigDialog();
+        runtimeDialog.prepare(requireActivity(), runtimeInstaller);
+        runtimeDialog.show();
     }
 
     private void updateReadyStatus() {
