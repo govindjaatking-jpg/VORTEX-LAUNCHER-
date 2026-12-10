@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="@dimen/_10sdp">
+    <androidx.viewpager2.widget.ViewPager2 android:id="@+id/info_view_pager" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1" />
+    <com.movtery.zalithlauncher.ui.view.AnimTextView android:id="@+id/app_info" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginVertical="@dimen/_6sdp" android:background="@drawable/vortex_version_card"
+        android:lineSpacingExtra="@dimen/_2sdp" android:padding="@dimen/_10sdp" android:textColor="@color/primary_text"
+        android:textSize="@dimen/_10ssp" />
+    <LinearLayout android:id="@+id/operate_layout" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal">
+        <com.movtery.zalithlauncher.ui.view.AnimButton android:id="@+id/return_button" android:layout_width="0dp"
+            android:layout_weight="1" android:layout_height="@dimen/_46sdp" android:layout_marginEnd="@dimen/_5sdp"
+            android:text="@string/generic_return" android:textSize="@dimen/_10ssp" />
+        <com.movtery.zalithlauncher.ui.view.AnimButton android:id="@+id/support_development" android:layout_width="0dp"
+            android:layout_weight="1.6" android:layout_height="@dimen/_46sdp" android:layout_marginStart="@dimen/_5sdp"
+            android:text="@string/about_button_support_development" android:textSize="@dimen/_9ssp" />
+    </LinearLayout>
+</LinearLayout>

@@ -385,8 +385,19 @@ public final class JREUtils {
 
         userArgs.add("-javaagent:" + LibPath.MIO_LIB_PATCHER.getAbsolutePath());
 
-        //Add automatically generated args
-        userArgs.add("-Xms" + AllSettings.getRamAllocation().getValue().getValue() + "M");
+        // Responsive mobile defaults for Java 9+. Keep any GC selected by the user.
+        if (runtime.javaVersion >= 9 && userArgs.stream().noneMatch(arg -> arg.startsWith("-XX:+Use") && arg.endsWith("GC"))) {
+            userArgs.add("-XX:+UseG1GC");
+            userArgs.add("-XX:+ParallelRefProcEnabled");
+            userArgs.add("-XX:MaxGCPauseMillis=40");
+            userArgs.add("-XX:G1NewSizePercent=30");
+            userArgs.add("-XX:G1MaxNewSizePercent=40");
+            userArgs.add("-XX:G1ReservePercent=15");
+            userArgs.add("-XX:+UseStringDeduplication");
+        }
+
+        //Add automatically generated args. Committing only half up front reduces launch stalls.
+        userArgs.add("-Xms" + Math.max(256, AllSettings.getRamAllocation().getValue().getValue() / 2) + "M");
         userArgs.add("-Xmx" + AllSettings.getRamAllocation().getValue().getValue() + "M");
         if (Renderers.INSTANCE.isCurrentRendererValid()) userArgs.add("-Dorg.lwjgl.opengl.libname=" + loadGraphicsLibrary());
 

@@ -161,13 +161,19 @@ class AllSettings {
         val maxDownloadThreads = IntSettingUnit("maxDownloadThreads", 64)
 
         @JvmStatic
-        val launcherTheme = StringSettingUnit("launcherTheme", "light")
+        val launcherTheme = StringSettingUnit("launcherTheme", "dark")
+
+        @JvmStatic
+        val launcherBackground = StringSettingUnit("launcherBackground", "vortex")
 
         @JvmStatic
         val animation = BooleanSettingUnit("animation", true)
 
         @JvmStatic
         val quickLaunch = BooleanSettingUnit("quickLaunch", true)
+
+        @JvmStatic
+        val fastLaunch = BooleanSettingUnit("fastLaunch", true)
 
         @JvmStatic
         val animationSpeed = IntSettingUnit("animationSpeed", 600)

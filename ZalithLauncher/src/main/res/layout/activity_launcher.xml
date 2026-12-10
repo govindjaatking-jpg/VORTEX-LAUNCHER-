@@ -18,7 +18,7 @@
         android:layout_width="match_parent"
         android:layout_height="@dimen/_52sdp"
         android:background="@drawable/vortex_top_bar"
-        android:elevation="@dimen/_4sdp"
+        android:elevation="@dimen/_4sdp" android:visibility="gone"
         app:layout_constraintTop_toTopOf="parent">
 
         <ImageView
@@ -104,11 +104,11 @@
         android:layout_height="0dp"
         app:layout_constraintBottom_toTopOf="@id/progress_layout"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/top_layout" />
+        app:layout_constraintTop_toTopOf="parent" />
 
     <View
         android:id="@+id/shadowView"
-        android:layout_width="match_parent"
+        android:layout_width="match_parent" android:visibility="gone"
         android:layout_height="1dp"
         android:background="@drawable/vortex_accent_line"
         app:layout_constraintTop_toBottomOf="@id/top_layout" />

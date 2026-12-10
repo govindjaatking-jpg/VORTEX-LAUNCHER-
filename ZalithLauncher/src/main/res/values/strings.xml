@@ -1,9 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Vortex Launcher -->
-    <string name="vortex_tagline" translatable="false">MINECRAFT, REIMAGINED</string>
+    <string name="vortex_tagline" translatable="false">MINECRAFT, REIMAGINED.</string>
+    <string name="vortex_app_name" translatable="false">VORTEX LAUNCHER</string>
+    <string name="vortex_manage" translatable="false">MANAGE</string>
+    <string name="vortex_home" translatable="false">Home</string>
+    <string name="vortex_nav_minecraft" translatable="false">Minecraft</string>
+    <string name="vortex_nav_mods" translatable="false">Mods</string>
+    <string name="vortex_nav_textures" translatable="false">Textures</string>
+    <string name="vortex_nav_settings" translatable="false">Settings</string>
+    <string name="vortex_nav_about" translatable="false">About</string>
+    <string name="vortex_java_edition" translatable="false">MINECRAFT</string>
+    <string name="vortex_java_subtitle" translatable="false">JAVA EDITION</string>
+    <string name="vortex_ready" translatable="false">READY TO PLAY</string>
+    <string name="vortex_launch_game" translatable="false">LAUNCH GAME</string>
+    <string name="vortex_launch_hint" translatable="false">Your next world is one tap away.</string>
+    <string name="vortex_add_runtime" translatable="false">Add Runtime</string>
+    <string name="vortex_manage_mods" translatable="false">Manage Mods</string>
+    <string name="vortex_manage_files" translatable="false">Manage Files</string>
+    <string name="vortex_news" translatable="false">MINECRAFT NEWS</string>
+    <string name="vortex_news_loading" translatable="false">Loading the latest from Minecraft…</string>
+    <string name="vortex_news_unavailable" translatable="false">News is unavailable right now. Tap to retry.</string>
+    <string name="vortex_view_all" translatable="false">VIEW ALL</string>
+    <string name="vortex_import_mod" translatable="false">Import Mod</string>
+    <string name="vortex_share_logs" translatable="false">Share Logs</string>
+    <string name="vortex_more_tools" translatable="false">MORE TOOLS</string>
+    <string name="vortex_vanilla" translatable="false">VANILLA</string>
+    <string name="vortex_fabric" translatable="false">FABRIC</string>
     <string name="vortex_quick_launch_title" translatable="false">Quick Launch</string>
-    <string name="vortex_quick_launch_summary" translatable="false">Open the launcher immediately and play the intro sound without blocking the UI.</string>
+    <string name="vortex_quick_launch_summary" translatable="false">Open directly to your games. Turn off to show the short, silent VORTEX intro.</string>
+    <string name="vortex_fast_launch_title" translatable="false">Fast Launch</string>
+    <string name="vortex_fast_launch_summary" translatable="false">Reuse verified game files instead of re-hashing every asset on each launch. Turn off for a full file check every time.</string>
+    <string name="vortex_sustained_title" translatable="false">Sustained Performance</string>
+    <string name="vortex_sustained_summary" translatable="false">Request sustained GPU/CPU performance on supported devices to reduce FPS drops during long sessions.</string>
+    <string name="vortex_background_title" translatable="false">Launcher Background</string>
+    <string name="vortex_background_summary" translatable="false">Choose a built-in VORTEX wallpaper or add your own image.</string>
+    <string name="vortex_background_vortex" translatable="false">VORTEX Night</string>
+    <string name="vortex_background_grid" translatable="false">Carbon Grid</string>
+    <string name="vortex_background_solid" translatable="false">Pure Black</string>
+    <string name="vortex_controls_title" translatable="false">Control Layout</string>
+    <string name="vortex_controls_summary" translatable="false">Choose a preset or open the control editor.</string>
+    <string name="vortex_controls_presets" translatable="false">Mojo / Velocity / Default</string>
+    <string name="vortex_controls_edit" translatable="false">Edit Control Layout</string>
+    <string name="vortex_mojo_layout" translatable="false">Mojo Touch</string>
+    <string name="vortex_velocity_layout" translatable="false">VORTEX Velocity</string>
+    <string name="vortex_default_layout" translatable="false">Classic Controls</string>
     <string name="vortex_command_center" translatable="false">COMMAND CENTER</string>
     <string name="vortex_quick_tools" translatable="false">QUICK TOOLS</string>
     <string name="vortex_quick_versions" translatable="false">VERSIONS</string>

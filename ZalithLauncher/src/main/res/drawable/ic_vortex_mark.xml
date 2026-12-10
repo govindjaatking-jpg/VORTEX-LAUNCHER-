@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-
-    <!-- Original VORTEX monogram: a clean, heavy geometric V. -->
-    <path android:fillColor="#0B3B24" android:pathData="M28,30 L42,30 L55,57 L68,30 L82,30 L61,86 L47,86 Z" />
-    <path android:fillColor="#123F2A" android:pathData="M24,24 L40,24 L54,54 L68,24 L84,24 L61,90 L45,90 Z" />
-    <path android:fillColor="#F4FFF8" android:pathData="M24,20 L40,20 L54,50 L68,20 L84,20 L61,86 L45,86 Z" />
-    <path android:fillColor="#D8F5E3" android:pathData="M24,20 L34,20 L50,64 L45,74 Z" />
-    <path android:fillColor="#FFFFFF" android:pathData="M38,20 L44,20 L55,50 L61,20 L67,20 L54,54 Z" />
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Original faceted V: one continuous silhouette, beveled inner faces. -->
+    <path android:pathData="M54,5 L96,25 L96,45 L73,83 L67,98 L54,104 L41,98 L35,83 L12,45 L12,25 Z" android:fillColor="#101810"/>
+    <path android:pathData="M54,12 L88,29 L88,43 L68,77 L62,90 L54,95 L46,90 L40,77 L20,43 L20,29 Z" android:fillColor="#1C2A1D"/>
+    <path android:pathData="M54,12 L88,29 L88,43 L68,77 L62,90 L54,95 L54,69 L39,39 Z">
+        <aapt:attr name="android:fillColor"><gradient android:type="linear" android:startX="20" android:startY="20" android:endX="88" android:endY="90"><item android:offset="0" android:color="#FFC6FF72"/><item android:offset="0.48" android:color="#FF9BFF3D"/><item android:offset="1" android:color="#FF43C85B"/></gradient></aapt:attr>
+    </path>
+    <path android:pathData="M54,12 L54,69 L39,39 L20,29 Z" android:fillColor="#E4FFB5"/>
+    <path android:pathData="M54,69 L68,77 L62,90 L54,95 L46,90 L40,77 Z" android:fillColor="#6DE33E"/>
+    <path android:pathData="M54,12 L68,12 L80,29 L72,29 L64,19 L56,36 L54,43 Z" android:fillColor="#FFFFFFFF"/>
 </vector>

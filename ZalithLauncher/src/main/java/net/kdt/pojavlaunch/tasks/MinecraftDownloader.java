@@ -63,6 +63,12 @@ public class MinecraftDownloader {
                       @NonNull AsyncMinecraftDownloader.DoneListener listener) {
         Task.runTask(() -> {
             downloadGame(version, realVersion);
+            try {
+                File ready = new File(ProfilePathHome.getVersionsHome() + File.separator + realVersion, ".vortex-ready");
+                if (ready.getParentFile().isDirectory() && !ready.exists()) ready.createNewFile();
+            } catch (IOException ignored) {
+                Logging.i("NewMCDownloader", "Could not write fast-launch marker", ignored);
+            }
             listener.onDownloadDone();
             return null;
         }).onThrowable(listener::onDownloadFailed)

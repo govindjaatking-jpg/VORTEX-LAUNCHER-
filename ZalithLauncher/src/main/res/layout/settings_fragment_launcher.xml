@@ -333,6 +333,54 @@
             </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
 
             <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+                android:id="@+id/fastLaunch_layout" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:background="?android:attr/selectableItemBackground"
+                android:padding="@dimen/_12sdp">
+                <TextView android:id="@+id/fastLaunch_title" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:layout_toStartOf="@id/fastLaunch"
+                    android:text="@string/vortex_fast_launch_title" android:textColor="@color/black_or_white" />
+                <TextView android:id="@+id/fastLaunch_summary" android:layout_width="0dp"
+                    android:layout_height="wrap_content" android:layout_below="@id/fastLaunch_title"
+                    android:layout_toStartOf="@id/fastLaunch" android:text="@string/vortex_fast_launch_summary" />
+                <Switch android:id="@+id/fastLaunch" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true" />
+            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+
+            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+                android:id="@+id/sustainedPerformance_layout" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:background="?android:attr/selectableItemBackground"
+                android:padding="@dimen/_12sdp">
+                <TextView android:id="@+id/sustainedPerformance_title" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:layout_toStartOf="@id/sustainedPerformance"
+                    android:text="@string/vortex_sustained_title" android:textColor="@color/black_or_white" />
+                <TextView android:id="@+id/sustainedPerformance_summary" android:layout_width="0dp"
+                    android:layout_height="wrap_content" android:layout_below="@id/sustainedPerformance_title"
+                    android:layout_toStartOf="@id/sustainedPerformance" android:text="@string/vortex_sustained_summary" />
+                <Switch android:id="@+id/sustainedPerformance" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true" />
+            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+
+            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+                android:id="@+id/launcherBackground_layout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?android:attr/selectableItemBackground"
+                android:padding="@dimen/_12sdp">
+                <TextView android:id="@+id/launcherBackground_title" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="@string/vortex_background_title"
+                    android:textColor="@color/black_or_white" />
+                <TextView android:id="@+id/launcherBackground_summary" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_below="@id/launcherBackground_title"
+                    android:text="@string/vortex_background_summary" />
+                <TextView android:id="@+id/launcherBackground_value" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_below="@id/launcherBackground_summary"
+                    android:layout_marginTop="@dimen/_4sdp" android:textColor="@color/vortex_accent"
+                    android:textStyle="bold" />
+            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+
+            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
                 android:id="@+id/quickLaunch_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

@@ -16,7 +16,8 @@ class ListSettingsWrapper(
     val titleView: TextView,
     val valueView: TextView,
     val entries: Array<String>,
-    val entryValues: Array<String>
+    val entryValues: Array<String>,
+    private val onSelected: ((String) -> Unit)? = null
 ) : AbstractSettingsWrapper(mainView) {
 
     constructor(

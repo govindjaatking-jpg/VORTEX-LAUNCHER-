@@ -9,6 +9,7 @@ import com.movtery.anim.AnimPlayer
 import com.movtery.anim.animations.Animations
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.databinding.SettingsFragmentLauncherBinding
+import com.movtery.zalithlaunch.event.single.MainBackgroundChangeEvent
 import com.movtery.zalithlauncher.event.single.PageOpacityChangeEvent
 import com.movtery.zalithlauncher.feature.discord.DiscordRichPresence
 import com.movtery.zalithlauncher.feature.update.UpdateUtils
@@ -101,6 +102,22 @@ class LauncherSettingsFragment() : AbstractSettingsFragment(R.layout.settings_fr
             binding.launcherThemeValue,
             R.array.launcher_theme_names, R.array.launcher_theme_values
         ).setRequiresReboot()
+
+        SwitchSettingsWrapper(context, AllSettings.fastLaunch, binding.fastLaunchLayout, binding.fastLaunch)
+        SwitchSettingsWrapper(context, AllSettings.sustainedPerformance,
+            binding.sustainedPerformanceLayout, binding.sustainedPerformance)
+
+        ListSettingsWrapper(
+            context,
+            AllSettings.launcherBackground,
+            binding.launcherBackgroundLayout,
+            binding.launcherBackgroundTitle,
+            binding.launcherBackgroundValue,
+            R.array.launcher_background_names,
+            R.array.launcher_background_values
+        ) {
+            EventBus.getDefault().post(MainBackgroundChangeEvent())
+        }
 
         BaseSettingsWrapper(
             context,

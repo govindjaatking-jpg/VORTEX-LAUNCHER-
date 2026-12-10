@@ -118,6 +118,20 @@ class LaunchGame {
             setGameProgress(true)
         }
 
+        private fun isFastLaunchReady(versionName: String): Boolean {
+            val folder = VersionsManager.getVersionPath(versionName)
+            val marker = File(folder, ".vortex-ready")
+            val json = File(folder, "$versionName.json")
+            val jar = File(folder, "$versionName.jar")
+            // Inherited versions may use their parent's client jar, which is checked
+            // by Tools.getVersionInfo/generateLaunchClassPath during startup.
+            val inherits = runCatching {
+                Tools.GLOBAL_GSON.fromJson(Tools.read(json.absolutePath), JMinecraftVersionList.Version::class.java).inheritsFrom
+            }.getOrNull()
+            val clientReady = jar.length() > 0 || !inherits.isNullOrBlank()
+            return marker.isFile && json.isFile && clientReady
+        }
+
         @Throws(Throwable::class)
         @JvmStatic
         fun runGame(activity: AppCompatActivity, minecraftVersion: Version, version: JMinecraftVersionList.Version) {

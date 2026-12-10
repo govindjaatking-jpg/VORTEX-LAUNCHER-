@@ -8,8 +8,6 @@ import android.app.NotificationManager;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
-import android.media.AudioAttributes;
-import android.media.MediaPlayer;
 import android.os.Build;
 import android.os.Bundle;
 import android.text.method.LinkMovementMethod;
@@ -128,15 +126,18 @@ public class LauncherActivity extends BaseActivity {
     private ProgressServiceKeeper mProgressServiceKeeper;
     private NotificationManager mNotificationManager;
     private Future<?> checkNotice;
-    private MediaPlayer introSound;
 
     /* Allows to switch from one button "type" to another */
     private final FragmentManager.FragmentLifecycleCallbacks mFragmentCallbackListener = new FragmentManager.FragmentLifecycleCallbacks() {
         @Override
         public void onFragmentResumed(@NonNull FragmentManager fm, @NonNull Fragment f) {
             if (f instanceof MainMenuFragment) {
+                binding.topLayout.setVisibility(View.GONE);
+                binding.shadowView.setVisibility(View.GONE);
                 mSettingsButtonWrapper.setButtonType(ButtonType.SETTINGS);
             } else {
+                binding.topLayout.setVisibility(View.VISIBLE);
+                binding.shadowView.setVisibility(View.VISIBLE);
                 mSettingsButtonWrapper.setButtonType(ButtonType.HOME);
             }
         }
@@ -364,7 +365,6 @@ public class LauncherActivity extends BaseActivity {
             if (AllSettings.getAnimation().getValue() && !AllSettings.getQuickLaunch().getValue()) {
                 playLaunchIntro();
             } else {
-                playIntroSound();
             }
         }
 
@@ -416,8 +416,6 @@ public class LauncherActivity extends BaseActivity {
         binding.containerFragment.setAlpha(0f);
         binding.containerFragment.setTranslationY(18f);
 
-        playIntroSound();
-
         binding.introLogo.animate()
                 .alpha(1f)
                 .scaleX(1f)
@@ -448,7 +446,7 @@ public class LauncherActivity extends BaseActivity {
                 .setInterpolator(new AccelerateDecelerateInterpolator())
                 .start();
 
-        // Reveal the launcher quickly; the soft chime can finish over the UI.
+        // Short, silent brand reveal; Quick Launch bypasses it entirely.
         binding.introOverlay.postDelayed(() -> {
             if (isFinishing() || isDestroyed()) return;
             binding.containerFragment.animate()
@@ -465,7 +463,7 @@ public class LauncherActivity extends BaseActivity {
                         if (!isFinishing() && !isDestroyed()) binding.introOverlay.setVisibility(View.GONE);
                     })
                     .start();
-        }, 1900);
+        }, 900);
         binding.introOverlay.postDelayed(() -> {
             if (isFinishing() || isDestroyed()) return;
             binding.introOverlay.animate().cancel();
@@ -474,166 +472,11 @@ public class LauncherActivity extends BaseActivity {
             binding.containerFragment.setTranslationY(0f);
             binding.introOverlay.setAlpha(0f);
             binding.introOverlay.setVisibility(View.GONE);
-        }, 2450);
-    }
-
-    private void playIntroSound() {
-        if (introSound != null) return;
-        try {
-            MediaPlayer player = new MediaPlayer();
-            introSound = player;
-            player.setAudioAttributes(new AudioAttributes.Builder()
-                    .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
-                    .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                    .build());
-            player.setDataSource(getAssets().openFd("vortex_intro.wav"));
-            player.setVolume(0.42f, 0.42f);
-            player.setOnPreparedListener(prepared -> {
-                if (!isFinishing() && !isDestroyed()) prepared.start();
-            });
-            player.setOnCompletionListener(completed -> {
-                if (introSound == completed) introSound = null;
-                completed.release();
-            });
-            player.setOnErrorListener((failed, what, extra) -> {
-                if (introSound == failed) introSound = null;
-                failed.release();
-                return true;
-            });
-            player.prepareAsync();
-        } catch (Exception e) {
-            releaseIntroSound();
-            Logging.w("LauncherIntro", "Unable to play the optional intro sound", e);
-        }
-    }
-
-    private void releaseIntroSound() {
-        MediaPlayer player = introSound;
-        introSound = null;
-        if (player != null) {
-            try {
-                player.release();
-            } catch (IllegalStateException ignored) {
-                // The player may already have been released by its completion callback.
-            }
-        }
-    }
-
-    private void processFragment() {
-        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
-            @Override
-            public void handleOnBackPressed() {
-                Fragment currentFragment = getCurrentFragment();
-                if (currentFragment instanceof BaseFragment && !((BaseFragment) currentFragment).onBackPressed()) {
-                    //Fragment那边拒绝了返回事件
-                    return;
-                }
-
-                //如果栈中只剩下1个或没有Fragment，则直接退出启动器
-                if (getSupportFragmentManager().getBackStackEntryCount() <= 1) {
-                    finish();
-                } else {
-                    getSupportFragmentManager().popBackStackImmediate();
-                }
-            }
-        });
-
-        FragmentManager fragmentManager = getSupportFragmentManager();
-        //如果栈中没有Fragment，那么就将主Fragment添加进来
-        if (fragmentManager.getBackStackEntryCount() < 1) {
-            fragmentManager.beginTransaction()
-                    .setReorderingAllowed(true)
-                    .addToBackStack(MainMenuFragment.TAG)
-                    .add(R.id.container_fragment, MainMenuFragment.class, null, MainMenuFragment.TAG).commit();
-        }
-    }
-
-    private void processViews() {
-        refreshBackground();
-        setPageOpacity(AllSettings.getPageOpacity().getValue());
-        mSettingsButtonWrapper = new SettingsButtonWrapper(binding.settingButton);
-        mSettingsButtonWrapper.setOnTypeChangeListener(type -> ViewAnimUtils.setViewAnim(binding.settingButton, Animations.Pulse));
-        binding.downloadButton.setOnClickListener(v -> {
-            Fragment fragment = getSupportFragmentManager().findFragmentById(binding.containerFragment.getId());
-            if (fragment != null && !(fragment instanceof DownloadFragment || fragment instanceof DownloadModFragment)) {
-                ViewAnimUtils.setViewAnim(binding.downloadButton, Animations.Pulse);
-                ZHTools.swapFragmentWithAnim(fragment, DownloadFragment.class, DownloadFragment.TAG, null);
-            }
-        });
-        binding.settingButton.setOnClickListener(v -> {
-            ViewAnimUtils.setViewAnim(binding.settingButton, Animations.Pulse);
-            Fragment fragment = getSupportFragmentManager().findFragmentById(binding.containerFragment.getId());
-            if (fragment instanceof MainMenuFragment) {
-                ZHTools.swapFragmentWithAnim(fragment, SettingsFragment.class, SettingsFragment.TAG, null);
-            } else {
-                // The setting button doubles as a home button now
-                Tools.backToMainMenu(this);
-            }
-        });
-        binding.appTitleText.setText(InfoDistributor.APP_NAME);
-        binding.appTitleText.setOnClickListener(v -> {
-            String shiftedString = StringUtils.shiftString(binding.appTitleText.getText().toString(), ShiftDirection.RIGHT, 1);
-            if (new Random().nextInt(100) < 20 && shiftedString.equals(InfoDistributor.APP_NAME)) {
-                ErrorActivity.showEasterEgg(this);
-                return;
-            }
-            binding.appTitleText.setText(shiftedString);
-        });
-
-        binding.progressLayout.observe(ProgressLayout.DOWNLOAD_MINECRAFT);
-        binding.progressLayout.observe(ProgressLayout.UNPACK_RUNTIME);
-        binding.progressLayout.observe(ProgressLayout.INSTALL_RESOURCE);
-        binding.progressLayout.observe(ProgressLayout.LOGIN_ACCOUNT);
-        binding.progressLayout.observe(ProgressLayout.DOWNLOAD_VERSION_LIST);
-        binding.progressLayout.observe(ProgressLayout.CHECKING_MODS);
-
-        binding.noticeGotButton.setOnClickListener(v -> {
-            setNotice(false);
-            AllSettings.getNoticeDefault().put(false).save();
-        });
-        new DraggableViewWrapper(binding.noticeLayout, new DraggableViewWrapper.AttributesFetcher() {
-            @NonNull
-            @Override
-            public DraggableViewWrapper.ScreenPixels getScreenPixels() {
-                return new DraggableViewWrapper.ScreenPixels(0, 0,
-                        currentDisplayMetrics.widthPixels - binding.noticeLayout.getWidth(),
-                        currentDisplayMetrics.heightPixels - binding.noticeLayout.getHeight());
-            }
-
-            @NonNull
-            @Override
-            public int[] get() {
-                return new int[]{(int) binding.noticeLayout.getX(), (int) binding.noticeLayout.getY()};
-            }
-
-            @Override
-            public void set(int x, int y) {
-                binding.noticeLayout.setX(x);
-                binding.noticeLayout.setY(y);
-            }
-        }).init();
-
-        //愚人节彩蛋
-        if (ZHTools.checkDate(4, 1)) binding.hair.setVisibility(View.VISIBLE);
-        else binding.hair.setVisibility(View.GONE);
-    }
-
-    @Override
-    protected void onResume() {
-        super.onResume();
-        setPageOpacity(AllSettings.getPageOpacity().getValue());
-        VersionsManager.INSTANCE.refresh("LauncherActivity:onResume", false);
-    }
-
-    @Override
-    protected void onStart() {
-        super.onStart();
-        getSupportFragmentManager().registerFragmentLifecycleCallbacks(mFragmentCallbackListener, true);
+        }, 1350);
     }
 
     @Override
     protected void onDestroy() {
-        releaseIntroSound();
         super.onDestroy();
         binding.progressLayout.cleanUpObservers();
         ProgressKeeper.removeTaskCountListener(binding.progressLayout);
