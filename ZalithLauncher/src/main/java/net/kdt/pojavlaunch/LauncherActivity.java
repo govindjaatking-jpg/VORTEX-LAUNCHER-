@@ -13,8 +13,6 @@ import android.os.Bundle;
 import android.text.method.LinkMovementMethod;
 import android.text.util.Linkify;
 import android.view.View;
-import android.view.animation.AccelerateDecelerateInterpolator;
-import android.view.animation.OvershootInterpolator;
 import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
@@ -361,12 +359,6 @@ public class LauncherActivity extends BaseActivity {
 
         processFragment();
         processViews();
-        if (savedInstanceState == null) {
-            if (AllSettings.getAnimation().getValue() && !AllSettings.getQuickLaunch().getValue()) {
-                playLaunchIntro();
-            } else {
-            }
-        }
 
         mRequestNotificationPermissionLauncher = registerForActivityResult(
                 new ActivityResultContracts.RequestPermission(),
@@ -400,79 +392,116 @@ public class LauncherActivity extends BaseActivity {
         }).execute();
     }
 
-    private void playLaunchIntro() {
-        binding.introOverlay.setVisibility(View.VISIBLE);
-        binding.introOverlay.setAlpha(1f);
-        binding.introLogo.setAlpha(0f);
-        binding.introLogo.setScaleX(0.72f);
-        binding.introLogo.setScaleY(0.72f);
-        binding.introLogo.setRotation(-8f);
-        binding.introWordmark.setAlpha(0f);
-        binding.introWordmark.setTranslationY(36f);
-        binding.introLine.setAlpha(0f);
-        binding.introLine.setScaleX(0f);
-        binding.introTagline.setAlpha(0f);
-        binding.introTagline.setTranslationY(12f);
-        binding.containerFragment.setAlpha(0f);
-        binding.containerFragment.setTranslationY(18f);
+    private void processFragment() {
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                Fragment currentFragment = getCurrentFragment();
+                if (currentFragment instanceof BaseFragment && !((BaseFragment) currentFragment).onBackPressed()) {
+                    //Fragment那边拒绝了返回事件
+                    return;
+                }
 
-        binding.introLogo.animate()
-                .alpha(1f)
-                .scaleX(1f)
-                .scaleY(1f)
-                .rotation(0f)
-                .setDuration(650)
-                .setInterpolator(new OvershootInterpolator(1.08f))
-                .start();
-        binding.introWordmark.animate()
-                .alpha(1f)
-                .translationY(0f)
-                .setStartDelay(250)
-                .setDuration(500)
-                .setInterpolator(new AccelerateDecelerateInterpolator())
-                .start();
-        binding.introLine.animate()
-                .alpha(1f)
-                .scaleX(1f)
-                .setStartDelay(550)
-                .setDuration(450)
-                .setInterpolator(new AccelerateDecelerateInterpolator())
-                .start();
-        binding.introTagline.animate()
-                .alpha(1f)
-                .translationY(0f)
-                .setStartDelay(800)
-                .setDuration(400)
-                .setInterpolator(new AccelerateDecelerateInterpolator())
-                .start();
+                //如果栈中只剩下1个或没有Fragment，则直接退出启动器
+                if (getSupportFragmentManager().getBackStackEntryCount() <= 1) {
+                    finish();
+                } else {
+                    getSupportFragmentManager().popBackStackImmediate();
+                }
+            }
+        });
 
-        // Short, silent brand reveal; Quick Launch bypasses it entirely.
-        binding.introOverlay.postDelayed(() -> {
-            if (isFinishing() || isDestroyed()) return;
-            binding.containerFragment.animate()
-                    .alpha(1f)
-                    .translationY(0f)
-                    .setDuration(420)
-                    .setInterpolator(new AccelerateDecelerateInterpolator())
-                    .start();
-            binding.introOverlay.animate()
-                    .alpha(0f)
-                    .setDuration(450)
-                    .setInterpolator(new AccelerateDecelerateInterpolator())
-                    .withEndAction(() -> {
-                        if (!isFinishing() && !isDestroyed()) binding.introOverlay.setVisibility(View.GONE);
-                    })
-                    .start();
-        }, 900);
-        binding.introOverlay.postDelayed(() -> {
-            if (isFinishing() || isDestroyed()) return;
-            binding.introOverlay.animate().cancel();
-            binding.containerFragment.animate().cancel();
-            binding.containerFragment.setAlpha(1f);
-            binding.containerFragment.setTranslationY(0f);
-            binding.introOverlay.setAlpha(0f);
-            binding.introOverlay.setVisibility(View.GONE);
-        }, 1350);
+        FragmentManager fragmentManager = getSupportFragmentManager();
+        //如果栈中没有Fragment，那么就将主Fragment添加进来
+        if (fragmentManager.getBackStackEntryCount() < 1) {
+            fragmentManager.beginTransaction()
+                    .setReorderingAllowed(true)
+                    .addToBackStack(MainMenuFragment.TAG)
+                    .add(R.id.container_fragment, MainMenuFragment.class, null, MainMenuFragment.TAG).commit();
+        }
+    }
+
+    private void processViews() {
+        refreshBackground();
+        setPageOpacity(AllSettings.getPageOpacity().getValue());
+        mSettingsButtonWrapper = new SettingsButtonWrapper(binding.settingButton);
+        mSettingsButtonWrapper.setOnTypeChangeListener(type -> ViewAnimUtils.setViewAnim(binding.settingButton, Animations.Pulse));
+        binding.downloadButton.setOnClickListener(v -> {
+            Fragment fragment = getSupportFragmentManager().findFragmentById(binding.containerFragment.getId());
+            if (fragment != null && !(fragment instanceof DownloadFragment || fragment instanceof DownloadModFragment)) {
+                ViewAnimUtils.setViewAnim(binding.downloadButton, Animations.Pulse);
+                ZHTools.swapFragmentWithAnim(fragment, DownloadFragment.class, DownloadFragment.TAG, null);
+            }
+        });
+        binding.settingButton.setOnClickListener(v -> {
+            ViewAnimUtils.setViewAnim(binding.settingButton, Animations.Pulse);
+            Fragment fragment = getSupportFragmentManager().findFragmentById(binding.containerFragment.getId());
+            if (fragment instanceof MainMenuFragment) {
+                ZHTools.swapFragmentWithAnim(fragment, SettingsFragment.class, SettingsFragment.TAG, null);
+            } else {
+                // The setting button doubles as a home button now
+                Tools.backToMainMenu(this);
+            }
+        });
+        binding.appTitleText.setText(InfoDistributor.APP_NAME);
+        binding.appTitleText.setOnClickListener(v -> {
+            String shiftedString = StringUtils.shiftString(binding.appTitleText.getText().toString(), ShiftDirection.RIGHT, 1);
+            if (new Random().nextInt(100) < 20 && shiftedString.equals(InfoDistributor.APP_NAME)) {
+                ErrorActivity.showEasterEgg(this);
+                return;
+            }
+            binding.appTitleText.setText(shiftedString);
+        });
+
+        binding.progressLayout.observe(ProgressLayout.DOWNLOAD_MINECRAFT);
+        binding.progressLayout.observe(ProgressLayout.UNPACK_RUNTIME);
+        binding.progressLayout.observe(ProgressLayout.INSTALL_RESOURCE);
+        binding.progressLayout.observe(ProgressLayout.LOGIN_ACCOUNT);
+        binding.progressLayout.observe(ProgressLayout.DOWNLOAD_VERSION_LIST);
+        binding.progressLayout.observe(ProgressLayout.CHECKING_MODS);
+
+        binding.noticeGotButton.setOnClickListener(v -> {
+            setNotice(false);
+            AllSettings.getNoticeDefault().put(false).save();
+        });
+        new DraggableViewWrapper(binding.noticeLayout, new DraggableViewWrapper.AttributesFetcher() {
+            @NonNull
+            @Override
+            public DraggableViewWrapper.ScreenPixels getScreenPixels() {
+                return new DraggableViewWrapper.ScreenPixels(0, 0,
+                        currentDisplayMetrics.widthPixels - binding.noticeLayout.getWidth(),
+                        currentDisplayMetrics.heightPixels - binding.noticeLayout.getHeight());
+            }
+
+            @NonNull
+            @Override
+            public int[] get() {
+                return new int[]{(int) binding.noticeLayout.getX(), (int) binding.noticeLayout.getY()};
+            }
+
+            @Override
+            public void set(int x, int y) {
+                binding.noticeLayout.setX(x);
+                binding.noticeLayout.setY(y);
+            }
+        }).init();
+
+        //愚人节彩蛋
+        if (ZHTools.checkDate(4, 1)) binding.hair.setVisibility(View.VISIBLE);
+        else binding.hair.setVisibility(View.GONE);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        setPageOpacity(AllSettings.getPageOpacity().getValue());
+        VersionsManager.INSTANCE.refresh("LauncherActivity:onResume", false);
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        getSupportFragmentManager().registerFragmentLifecycleCallbacks(mFragmentCallbackListener, true);
     }
 
     @Override
