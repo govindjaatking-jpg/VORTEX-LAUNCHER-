@@ -29,6 +29,8 @@ VORTEX LAUNCHER is a themed fork of [Zalith Launcher](https://github.com/ZalithL
 - Game menu and control-editor screens are inflated only when opened, keeping repeat launches lighter.
 - Sustained performance option and mobile-oriented Java 9+ GC defaults. Actual FPS and load times depend on the device, version, mods and graphics settings.
 
+VORTEX uses the existing Java Edition runtime and remains compatible with Fabric, Forge, NeoForge and Quilt jars. It does not include Horizon's native Rust engine, Vulkan renderer or `.hmod` runtime; the launch optimizations above are designed for this Java-based launcher.
+
 ## Features inherited from Zalith Launcher
 
 - Minecraft: Java Edition version management, Fabric/Forge/NeoForge/Quilt installation and launching

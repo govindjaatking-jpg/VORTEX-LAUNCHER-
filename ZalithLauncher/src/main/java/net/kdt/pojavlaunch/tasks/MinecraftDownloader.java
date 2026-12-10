@@ -67,7 +67,10 @@ public class MinecraftDownloader {
         // real mod compatibility check in the download listener.
         if (AllSettings.getQuickLaunch().getValue() && LaunchGame.isFastLaunchReady(realVersion)) {
             ProgressLayout.clearProgress(ProgressLayout.DOWNLOAD_MINECRAFT);
-            listener.onDownloadDone();
+            Task.runTask(() -> {
+                listener.onDownloadDone();
+                return null;
+            }).execute();
             return;
         }
 

@@ -50,8 +50,9 @@ public class ContextAwareDoneListener implements AsyncMinecraftDownloader.DoneLi
 
     @Override
     public void onDownloadDone() {
+        String modSignature = ModLaunchCache.signature(mVersion);
         if (AllSettings.getFastLaunch().getValue()) {
-            ModChecker.ModCheckResult cached = ModLaunchCache.get(mVersion);
+            ModChecker.ModCheckResult cached = ModLaunchCache.get(mVersion, modSignature);
             if (cached != null) {
                 mVersion.setModCheckResult(cached);
                 executeTask();
@@ -76,7 +77,7 @@ public class ContextAwareDoneListener implements AsyncMinecraftDownloader.DoneLi
                 } else {
                     ContextExecutor.executeTaskWithAllContext(context -> new ModChecker().check(context, modInfoList, modCheckResult -> {
                         mVersion.setModCheckResult(modCheckResult);
-                        if (successful && modCheckResult != null) ModLaunchCache.put(mVersion, modCheckResult);
+                        if (successful && modCheckResult != null) ModLaunchCache.put(mVersion, modCheckResult, modSignature);
                         executeTask();
                         return null;
                     }));

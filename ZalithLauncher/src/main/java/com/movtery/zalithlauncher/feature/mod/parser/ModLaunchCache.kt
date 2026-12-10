@@ -1,7 +1,9 @@
 package com.movtery.zalithlauncher.feature.mod.parser
 
+import com.movtery.zalithlauncher.BuildConfig
 import com.movtery.zalithlauncher.feature.log.Logging
 import com.movtery.zalithlauncher.feature.version.Version
+import com.movtery.zalithlauncher.task.Task
 import com.movtery.zalithlauncher.utils.path.PathManager
 import net.kdt.pojavlaunch.Tools
 import java.io.File
@@ -9,7 +11,6 @@ import java.security.MessageDigest
 
 /** Persistent launch-time cache for the small compatibility result, not mod contents. */
 object ModLaunchCache {
-    private const val CACHE_VERSION = 1
     private const val EMPTY_SIGNATURE = "empty"
 
     private data class Snapshot(
@@ -19,13 +20,16 @@ object ModLaunchCache {
     )
 
     @JvmStatic
-    fun get(version: Version): ModChecker.ModCheckResult? {
+    fun get(version: Version): ModChecker.ModCheckResult? = get(version, signature(version))
+
+    @JvmStatic
+    fun get(version: Version, signature: String): ModChecker.ModCheckResult? {
         val file = cacheFile(version)
         if (!file.isFile) return null
         return runCatching {
             val snapshot = Tools.GLOBAL_GSON.fromJson(Tools.read(file), Snapshot::class.java)
             snapshot?.takeIf {
-                it.cacheVersion == CACHE_VERSION && it.signature == signature(version)
+                it.cacheVersion == BuildConfig.VERSION_CODE && it.signature == signature
             }?.result
         }.getOrElse { e ->
             Logging.e("ModLaunchCache", "Unable to read launch cache", e)
@@ -34,15 +38,17 @@ object ModLaunchCache {
     }
 
     @JvmStatic
-    fun put(version: Version, result: ModChecker.ModCheckResult) {
-        runCatching {
-            val file = cacheFile(version)
-            file.parentFile?.mkdirs()
-            val snapshot = Snapshot(CACHE_VERSION, signature(version), result)
-            Tools.write(file.absolutePath, Tools.GLOBAL_GSON.toJson(snapshot))
-        }.onFailure { e ->
-            Logging.e("ModLaunchCache", "Unable to write launch cache", e)
-        }
+    fun put(version: Version, result: ModChecker.ModCheckResult, signature: String = signature(version)) {
+        Task.runTask {
+            runCatching {
+                val file = cacheFile(version)
+                file.parentFile?.mkdirs()
+                val snapshot = Snapshot(BuildConfig.VERSION_CODE, signature, result)
+                Tools.write(file.absolutePath, Tools.GLOBAL_GSON.toJson(snapshot))
+            }.onFailure { e ->
+                Logging.e("ModLaunchCache", "Unable to write launch cache", e)
+            }
+        }.execute()
     }
 
     @JvmStatic
