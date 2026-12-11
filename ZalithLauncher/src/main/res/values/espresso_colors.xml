@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="espresso_bg">#120D0A</color>
+    <color name="espresso_secondary">#211711</color>
+    <color name="espresso_card">#302117</color>
+    <color name="espresso_elevated">#493326</color>
+    <color name="espresso_accent">#A77B59</color>
+    <color name="espresso_accent_secondary">#805B43</color>
+    <color name="espresso_button">#654735</color>
+    <color name="espresso_text">#F4E8D9</color>
+    <color name="espresso_text_secondary">#B99A7D</color>
+    <color name="espresso_border">#493326</color>
+    <color name="espresso_highlight">#C58D62</color>
+    <color name="espresso_error">#DBA08E</color>
+    <color name="espresso_error_surface">#40251D</color>
+    <color name="espresso_ripple">#33C58D62</color>
+</resources>

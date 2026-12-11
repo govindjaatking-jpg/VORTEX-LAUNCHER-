@@ -66,8 +66,8 @@ class AboutFragment : FragmentWithAnim(R.layout.fragment_about) {
     }
 
     override fun slideIn(animPlayer: AnimPlayer) {
-        animPlayer.apply(AnimPlayer.Entry(binding.infoViewPager, Animations.BounceInDown))
-            .apply(AnimPlayer.Entry(binding.operateLayout, Animations.BounceInLeft))
+        animPlayer.apply(AnimPlayer.Entry(binding.infoViewPager, Animations.FadeIn))
+            .apply(AnimPlayer.Entry(binding.operateLayout, Animations.FadeIn))
     }
 
     override fun slideOut(animPlayer: AnimPlayer) {

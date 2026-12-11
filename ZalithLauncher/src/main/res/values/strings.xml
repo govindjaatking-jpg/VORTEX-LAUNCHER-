@@ -1,9 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Vortex Launcher -->
-    <string name="vortex_tagline" translatable="false">MINECRAFT, REIMAGINED</string>
-    <string name="vortex_command_center" translatable="false">COMMAND CENTER</string>
-    <string name="vortex_quick_tools" translatable="false">QUICK TOOLS</string>
+    <string name="vortex_quick_launch_title" translatable="false">Quick Launch</string>
+    <string name="vortex_quick_launch_summary" translatable="false">Reuse a valid Microsoft token and verified game files. Turn off for a fresh sign-in and full file check.</string>
+    <string name="vortex_fast_launch_title" translatable="false">Fast Launch</string>
+    <string name="vortex_fast_launch_summary" translatable="false">Reuse cached mod metadata and compatibility checks when files are unchanged. Turn off to scan mods every launch.</string>
+    <string name="vortex_preset_mojo" translatable="false">Mojo</string>
+    <string name="vortex_preset_velocity" translatable="false">Velocity</string>
+    <string name="vortex_preset_classic" translatable="false">Classic</string>
+    <string name="vortex_preset_applied" translatable="false">Control preset applied</string>
+    <string name="vortex_sustained_title" translatable="false">Sustained Performance</string>
+    <string name="vortex_sustained_summary" translatable="false">Request sustained GPU/CPU performance on supported devices to reduce FPS drops during long sessions.</string>
+    <string name="vortex_controls_title" translatable="false">Control Layout</string>
+    <string name="vortex_controls_summary" translatable="false">Choose a preset or open the control editor.</string>
+    <string name="vortex_controls_edit" translatable="false">Edit Control Layout</string>
+    <string name="vortex_select_skin" translatable="false">SELECT A VORTEX SKIN</string>
+    <string name="vortex_skin_verdant" translatable="false">Verdant</string>
+    <string name="vortex_skin_obsidian" translatable="false">Obsidian</string>
+    <string name="vortex_skin_ember" translatable="false">Ember</string>
+    <string name="vortex_skin_frost" translatable="false">Frost</string>
+    <string name="vortex_skin_amethyst" translatable="false">Amethyst</string>
+    <string name="vortex_skin_applied" translatable="false">%1$s skin applied</string>
+    <string name="vortex_discord_title">Discord Rich Presence</string>
+    <string name="vortex_discord_summary">Optional. Uses the installed Discord Android app to show the Minecraft version you are playing. No login or token is needed. Leave the Application ID empty to disable.</string>
+    <string name="vortex_discord_hint">Numeric Application ID</string>
+    <string name="vortex_discord_inactive">Not configured — Rich Presence is off</string>
+    <string name="vortex_discord_active">Configured — activates when Minecraft starts</string>
+    <string name="vortex_discord_invalid">Enter a valid numeric Discord Application ID, or leave it empty to disable.</string>
+    <string name="vortex_discord_unavailable">Discord is not installed or signed in. Game launching is unaffected.</string>
+    <string name="account_change_skin">Change Skin</string>
+    <string name="account_reset_skin">Reset Skin</string>
+    <string name="account_skin_imported">Player skin updated</string>
+    <string name="account_skin_reset">Player skin reset to default</string>
+    <string name="account_skin_invalid">Choose a valid Minecraft skin PNG (64x64, 128x128, 64x32 or 128x64).</string>
+    <string name="account_skin_no_account">Add or select an account first.</string>
+    <string name="account_skin_note">Updates the launcher profile and CustomSkinLoader local-skin cache. In-game display requires a compatible skin mod.</string>
     <string name="generic_open">Open</string>
     <string name="generic_close">Close</string>
     <string name="generic_return">Return</string>
@@ -654,10 +685,9 @@
     <string name="splash_screen_apply">Agree and Install</string>
     <!-- About -->
     <string name="about_tab">About %s</string>
-    <string name="about_dec1">%s is a Vortex-themed fork of Zalith Launcher, based on PojavLauncher, that allows Minecraft: Java Edition to run on Android devices.</string>
+    <string name="about_dec1">%s is a Minecraft launcher based on PojavLauncher that allows Minecraft: Java Edition to run on Android devices.</string>
     <string name="about_dec2">%s focuses on optimizing user experience, redesigning the application interface, and adding more practical features, aiming to lower the barriers to play and let more people enjoy the fun of Minecraft easily.</string>
     <string name="about_dec3">%s uses the GPL 3.0 open-source license, which is "viral." Any code that uses, modifies, or derives from GPL libraries or software must also adopt the GPL license for open sourcing. If you intend to distribute this software, please comply with the relevant provisions of the GPL 3.0 open-source license.</string>
-    <string name="about_vortex_desc">Vortex visual identity, midnight theme and launcher customization</string>
     <string name="about_contributors">Contributors and Acknowledgements:</string>
     <string name="about_sponsors">Acknowledgements to Sponsors:</string>
     <string name="about_sponsors_list">View Sponsors List</string>
@@ -697,4 +727,9 @@
     <!-- Sponsorship Related -->
     <string name="request_sponsorship_title">Support My Development</string>
     <string name="request_sponsorship_message">Most of the content in this software is developed and maintained by me alone. If you find this software helpful and are in a position to do so, I hope you will consider sponsoring me to give me more motivation to continue developing and improving it. Thank you for your support!</string>
+    <string name="vortex_preset_client">Mojo Touch + Client button</string>
+    <string name="vortex_client_help">Client sends Right Shift. Install a compatible client mod and bind its menu to Right Shift. Change this key in the control editor if needed. No client or cheats are bundled.</string>
+    <string name="vortex_replay_title">Replay Mod setup</string>
+    <string name="vortex_replay_help">Replay requires Replay Mod and a matching Minecraft/Fabric version. Install the matching JAR into the selected game directory’s mods folder with its required dependencies. Recording and Replay Viewer are controlled inside Minecraft; this launcher does not record replays itself.</string>
+    <string name="vortex_replay_download">Open official downloads</string>
 </resources>

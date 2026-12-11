@@ -11,8 +11,10 @@ import com.movtery.zalithlauncher.event.single.AccountUpdateEvent
 import com.movtery.zalithlauncher.feature.accounts.AccountType
 import com.movtery.zalithlauncher.feature.accounts.AccountUtils
 import com.movtery.zalithlauncher.feature.accounts.AccountsManager
+import com.movtery.zalithlauncher.feature.discord.DiscordRichPresence
 import com.movtery.zalithlauncher.feature.log.Logging
 import com.movtery.zalithlauncher.feature.version.Version
+import com.movtery.zalithlauncher.feature.version.VersionsManager
 import com.movtery.zalithlauncher.renderer.Renderers
 import com.movtery.zalithlauncher.setting.AllSettings
 import com.movtery.zalithlauncher.setting.AllStaticSettings
@@ -38,6 +40,7 @@ import net.kdt.pojavlaunch.tasks.MinecraftDownloader
 import net.kdt.pojavlaunch.utils.JREUtils
 import net.kdt.pojavlaunch.value.MinecraftAccount
 import org.greenrobot.eventbus.EventBus
+import java.io.File
 
 class LaunchGame {
     companion object {
@@ -50,6 +53,7 @@ class LaunchGame {
         @JvmStatic
         fun preLaunch(context: Context, version: Version) {
             val networkAvailable = NetworkUtils.isNetworkAvailable(context)
+            val account = AccountsManager.currentAccount
 
             fun launch(setOfflineAccount: Boolean = false) {
                 version.offlineAccountLogin = setOfflineAccount
@@ -82,13 +86,21 @@ class LaunchGame {
                 return
             }
 
-            if (AccountUtils.isNoLoginRequired(AccountsManager.currentAccount)) {
+            if (AccountUtils.isNoLoginRequired(account)) {
+                launch()
+                return
+            }
+
+            if (account != null && AccountUtils.isMicrosoftAccount(account) &&
+                AllSettings.quickLaunch.getValue() && account.hasValidAccessToken()
+            ) {
+                Logging.i("LaunchGame", "Quick Launch: reused valid Microsoft access token")
                 launch()
                 return
             }
 
             AccountsManager.performLogin(
-                context, AccountsManager.currentAccount!!,
+                context, account!!,
                 { _ ->
                     EventBus.getDefault().post(AccountUpdateEvent())
                     TaskExecutors.runInUIThread {
@@ -115,6 +127,27 @@ class LaunchGame {
                 }
             )
             setGameProgress(true)
+        }
+
+        @JvmStatic
+        fun isFastLaunchReady(versionName: String): Boolean {
+            val folder = VersionsManager.getVersionPath(versionName)
+            val marker = File(folder, ".vortex-ready")
+            val json = File(folder, "$versionName.json")
+            val jar = File(folder, "$versionName.jar")
+            // Inherited versions may use their parent's client jar, which is checked
+            // by Tools.getVersionInfo/generateLaunchClassPath during startup.
+            val inherits = runCatching {
+                Tools.GLOBAL_GSON.fromJson(Tools.read(json.absolutePath), JMinecraftVersionList.Version::class.java).inheritsFrom
+            }.getOrNull()
+            val clientJar = if (jar.length() > 0) jar else
+                inherits?.takeIf { it.isNotBlank() }?.let {
+                    File(VersionsManager.getVersionPath(it), "$it.jar")
+                }
+            val clientReady = clientJar != null && clientJar.length() > 0
+            return marker.isFile && json.isFile && clientReady &&
+                marker.lastModified() >= json.lastModified() &&
+                marker.lastModified() >= (clientJar?.lastModified() ?: 0L)
         }
 
         @Throws(Throwable::class)
@@ -157,10 +190,18 @@ class LaunchGame {
 
             JREUtils.redirectAndPrintJRELog()
 
-            launch(activity, account, minecraftVersion, javaRuntime, customArgs)
-
-            //Note that we actually stall in the above function, even if the game crashes. But let's be safe.
-            GameService.setActive(false)
+            DiscordRichPresence.start(
+                activity,
+                "Minecraft ${minecraftVersion.getVersionName()}",
+                "via VORTEX LAUNCHER"
+            )
+            try {
+                launch(activity, account, minecraftVersion, javaRuntime, customArgs)
+            } finally {
+                // launchWithUtils blocks for the game session; stop RPC on normal exit or a Java crash.
+                DiscordRichPresence.stop()
+                GameService.setActive(false)
+            }
         }
 
         private fun getRuntime(activity: Activity, version: Version, targetJavaVersion: Int): String {

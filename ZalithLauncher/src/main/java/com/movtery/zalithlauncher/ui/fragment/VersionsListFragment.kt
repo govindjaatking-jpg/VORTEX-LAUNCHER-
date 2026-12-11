@@ -336,9 +336,9 @@ class VersionsListFragment : FragmentWithAnim(R.layout.fragment_versions_list) {
 
     override fun slideIn(animPlayer: AnimPlayer) {
         binding.apply {
-            animPlayer.apply(AnimPlayer.Entry(versionsListLayout, Animations.BounceInUp))
-                .apply(AnimPlayer.Entry(versionTopBar, Animations.BounceInDown))
-                .apply(AnimPlayer.Entry(operateLayout, Animations.BounceInLeft))
+            animPlayer.apply(AnimPlayer.Entry(versionsListLayout, Animations.FadeIn))
+                .apply(AnimPlayer.Entry(versionTopBar, Animations.FadeIn))
+                .apply(AnimPlayer.Entry(operateLayout, Animations.FadeIn))
         }
     }
 

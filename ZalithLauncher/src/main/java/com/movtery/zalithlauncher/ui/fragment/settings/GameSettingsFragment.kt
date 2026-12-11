@@ -51,6 +51,20 @@ class GameSettingsFragment : AbstractSettingsFragment(R.layout.settings_fragment
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val context = requireContext()
+        binding.replaySetup.setOnClickListener {
+            androidx.appcompat.app.AlertDialog.Builder(context)
+                .setTitle(R.string.vortex_replay_title)
+                .setMessage(R.string.vortex_replay_help)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(R.string.vortex_replay_download) { _, _ ->
+                    runCatching {
+                        startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW,
+                            Uri.parse("https://www.replaymod.com/download/")))
+                    }.onFailure {
+                        android.widget.Toast.makeText(context, "No browser available", android.widget.Toast.LENGTH_SHORT).show()
+                    }
+                }.show()
+        }
 
         SwitchSettingsWrapper(
             context,
@@ -218,7 +232,7 @@ class GameSettingsFragment : AbstractSettingsFragment(R.layout.settings_fragment
     }
 
     override fun slideIn(animPlayer: AnimPlayer) {
-        animPlayer.apply(AnimPlayer.Entry(binding.root, Animations.BounceInDown))
+        animPlayer.apply(AnimPlayer.Entry(binding.root, Animations.FadeIn))
     }
 
     private fun updateMemoryInfo(context: Context, seekValue: Long) {

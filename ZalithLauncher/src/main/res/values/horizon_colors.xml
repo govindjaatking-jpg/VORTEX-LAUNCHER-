@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Keep the settings component resource names but share VORTEX's main palette. -->
+<resources>
+    <color name="horizon_bg">@color/background_app</color>
+    <color name="horizon_card">@color/dialog_background</color>
+    <color name="horizon_pill">@color/button_background</color>
+    <color name="horizon_active">@color/button_background_selected</color>
+    <color name="horizon_accent">@color/settings_category</color>
+    <color name="horizon_text">@color/primary_text</color>
+    <color name="horizon_text_muted">@color/espresso_text_secondary</color>
+    <color name="horizon_divider">@color/espresso_border</color>
+</resources>

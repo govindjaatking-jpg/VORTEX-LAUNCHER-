@@ -40,6 +40,9 @@ class DownloadFragment : FragmentWithAnim(R.layout.fragment_download) {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         initViewPager()
+        arguments?.getInt("download_page", 0)?.let { page ->
+            binding.downloadViewpager.setCurrentItem(page, false)
+        }
 
         binding.classifyTab.observeIndexChange { _, toIndex, reselect, fromUser ->
             if (reselect) return@observeIndexChange
@@ -68,7 +71,7 @@ class DownloadFragment : FragmentWithAnim(R.layout.fragment_download) {
     }
 
     override fun slideIn(animPlayer: AnimPlayer) {
-        animPlayer.apply(AnimPlayer.Entry(binding.classifyLayout, Animations.BounceInRight))
+        animPlayer.apply(AnimPlayer.Entry(binding.classifyLayout, Animations.FadeIn))
     }
 
     override fun slideOut(animPlayer: AnimPlayer) {

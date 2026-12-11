@@ -2,7 +2,7 @@ package com.movtery.zalithlauncher.ui.dialog
 
 import android.annotation.SuppressLint
 import android.content.Context
-import android.graphics.Color
+import com.movtery.zalithlauncher.R
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -80,7 +80,7 @@ class TipDialog private constructor(
             //如果开启了警告模式，那么就为标题添加一个红色的警告图标
             if (warning) {
                 warningIcon.visibility = View.VISIBLE
-                warningIcon.drawable.setTint(Color.RED)
+                warningIcon.drawable.setTint(warningIcon.context.getColor(R.color.espresso_error))
             }
         }
     }
