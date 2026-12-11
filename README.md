@@ -13,8 +13,8 @@ VORTEX LAUNCHER is a themed fork of [Zalith Launcher](https://github.com/ZalithL
 
 ## Interface and launch improvements
 
-- Zalith-based navigation with original VORTEX logo and cyan-violet light/dark colors
-- Horizon-inspired settings: two-column category cards, dark violet surfaces and readable rows
+- Zalith-based navigation with original VORTEX logo and consistent navy/blue colors
+- Horizon-inspired settings organization: two-column category cards using the same VORTEX navy/blue palette
 - Classic Mojo/Pojav-style in-game cog menu and control editor, with add/load/save/export controls
 - Mojo Touch, VORTEX Velocity and Classic control presets
 - Skin import and Discord Rich Presence remain available
@@ -24,7 +24,7 @@ VORTEX LAUNCHER is a themed fork of [Zalith Launcher](https://github.com/ZalithL
 - Default transition duration reduced to 280 ms; existing animation preferences are preserved
 - Quick Launch reuses a still-valid Microsoft access token and successfully downloaded game files; Fast Launch reuses cached mod metadata and compatibility results. Disable either for a fresh check of that step.
 - Game menu and control-editor screens are inflated only when opened, keeping repeat launches lighter.
-- Sustained performance option and mobile-oriented Java 9+ GC defaults. Actual FPS and load times depend on the device, version, mods and graphics settings.
+- Sustained performance option; the bundled JVM selects its own supported garbage collector. Actual FPS and load times depend on the device, version, mods and graphics settings.
 
 VORTEX uses the existing Java Edition runtime and remains compatible with Fabric, Forge, NeoForge and Quilt jars. It does not include Horizon's native Rust engine, Vulkan renderer or `.hmod` runtime; the launch optimizations above are designed for this Java-based launcher.
 
@@ -52,3 +52,9 @@ The APK is written under `ZalithLauncher/build/outputs/apk/`. A CurseForge API k
 VORTEX LAUNCHER is a community modification of Zalith Launcher. The original Zalith Launcher, PojavLauncher and all upstream contributors retain their credit and rights. Minecraft is a trademark of Mojang Studios; VORTEX is not affiliated with or endorsed by Mojang or Microsoft.
 
 This project is licensed under [GPL v3](LICENSE). If you distribute a modified build, please comply with the GPL and preserve the upstream attribution and license notices.
+
+### 1.2.1 startup correction
+
+Removed injected experimental G1 flags that can abort VM startup before Minecraft loads, and bounded initial heap by maximum heap. This fixes a code-level startup risk, not a confirmed diagnosis of every device crash. CI and source regression checks pass; real-device gameplay still needs testing.
+
+The default home wallpaper is an original generated anime-style scene; user backgrounds take priority. VORTEX Client mod installation, location HUD and aim-assist are not implemented or bundled in this release.
