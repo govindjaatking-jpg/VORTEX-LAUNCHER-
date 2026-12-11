@@ -13,8 +13,8 @@ VORTEX LAUNCHER is a themed fork of [Zalith Launcher](https://github.com/ZalithL
 
 ## Interface and launch improvements
 
-- Zalith-based navigation with original VORTEX logo and consistent navy/blue colors
-- Horizon-inspired settings organization: two-column category cards using the same VORTEX navy/blue palette
+- Zalith-based navigation with original VORTEX logo and a consistent Dark Mocha / Espresso palette
+- Horizon-inspired settings organization: two-column category cards using the same VORTEX Espresso palette
 - Classic Mojo/Pojav-style in-game cog menu and control editor, with add/load/save/export controls
 - Mojo Touch, VORTEX Velocity and Classic control presets
 - Skin import and Discord Rich Presence remain available
@@ -58,3 +58,9 @@ This project is licensed under [GPL v3](LICENSE). If you distribute a modified b
 Removed injected experimental G1 flags that can abort VM startup before Minecraft loads, and bounded initial heap by maximum heap. This fixes a code-level startup risk, not a confirmed diagnosis of every device crash. CI and source regression checks pass; real-device gameplay still needs testing.
 
 The default home wallpaper is an original generated anime-style scene; user backgrounds take priority. VORTEX Client mod installation, location HUD and aim-assist are not implemented or bundled in this release.
+
+### 1.2.2 Espresso presentation
+
+The launcher uses one shared Espresso palette in default and night resource configurations: deep brown backgrounds, cream text, muted bronze highlights, 14dp rounded shared surfaces, and restrained fade entrances. Settings, dialogs, popups, error views, file/control managers and launcher menus share these tokens. The default home background is a subtle espresso gradient; user-selected backgrounds still take precedence. Existing layout, navigation, launch paths, control bindings and animation preferences are preserved. Game pixels, color-picker spectra, skin previews, third-party content artwork and user-edited control colors are intentionally not recolored.
+
+Run `python3 -m unittest discover -s tests -v` for resource XML, shared palette, hard-coded layout color, text contrast and JVM-default regression checks. CI verifies Android builds, not real-device visual appearance or gameplay.
