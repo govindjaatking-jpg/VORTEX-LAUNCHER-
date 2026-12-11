@@ -12,6 +12,10 @@
         android:layout_marginHorizontal="@dimen/_12sdp"
         android:orientation="vertical"
         android:paddingVertical="@dimen/_12sdp">
+        <Button android:id="@+id/replay_setup" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="@string/vortex_replay_title"
+            android:textColor="@color/horizon_text" android:backgroundTint="@color/horizon_active" />
+
 
         <androidx.appcompat.widget.LinearLayoutCompat
             android:id="@+id/version_category"

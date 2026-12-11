@@ -68,8 +68,8 @@ object BackgroundManager {
             return
         }
 
-        Glide.with(context).load(backgroundImage)
-            .override(backgroundView.width, backgroundView.height)
+        Glide.with(backgroundView).load(backgroundImage)
+            .signature(com.bumptech.glide.signature.ObjectKey("${backgroundImage.absolutePath}:${backgroundImage.lastModified()}:${backgroundImage.length()}"))
             .centerCrop()
             .into(CallbackDrawableImageViewTarget(backgroundView, callback))
     }
@@ -104,10 +104,10 @@ object BackgroundManager {
         }
 
         runCatching {
-            properties.store(
-                FileWriter(FILE_BACKGROUND_PROPERTIES),
-                "${InfoDistributor.APP_NAME} Background Properties File"
-            )
+            FILE_BACKGROUND_PROPERTIES.parentFile?.mkdirs()
+            FileWriter(FILE_BACKGROUND_PROPERTIES).use { writer ->
+                properties.store(writer, "${InfoDistributor.APP_NAME} Background Properties File")
+            }
         }.getOrElse { e -> Logging.e("saveProperties", Tools.printToString(e)) }
     }
 

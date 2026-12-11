@@ -253,16 +253,20 @@ class ControlSettingsFragment() : AbstractSettingsFragment(R.layout.settings_fra
     private fun showControlPresetDialog() {
         val context = requireContext()
         val labels = arrayOf(
+            context.getString(R.string.vortex_preset_client),
             context.getString(R.string.vortex_preset_mojo),
             context.getString(R.string.vortex_preset_velocity),
             context.getString(R.string.vortex_preset_classic)
         )
-        val files = arrayOf("mojo_controls.json", "vortex_controls.json", "default.json")
+        val files = arrayOf("mojo_client_controls.json", "mojo_controls.json", "vortex_controls.json", "default.json")
         val selected = files.indexOf(File(AllSettings.defaultCtrl.getValue()).name)
         AlertDialog.Builder(context, R.style.CustomAlertDialogTheme)
             .setTitle(R.string.vortex_controls_title)
             .setSingleChoiceItems(labels, selected) { dialog, which ->
                 dialog.dismiss()
+                if (which == 0) AlertDialog.Builder(context)
+                    .setMessage(R.string.vortex_client_help)
+                    .setPositiveButton(android.R.string.ok, null).show()
                 try {
                     Tools.copyAssetFile(context, files[which], PathManager.DIR_CTRLMAP_PATH, false)
                     val preset = File(PathManager.DIR_CTRLMAP_PATH, files[which])
@@ -279,6 +283,7 @@ class ControlSettingsFragment() : AbstractSettingsFragment(R.layout.settings_fra
     }
 
     private fun controlPresetLabel(fileName: String): String = when (fileName) {
+        "mojo_client_controls.json" -> getString(R.string.vortex_preset_client)
         "mojo_controls.json" -> getString(R.string.vortex_preset_mojo)
         "vortex_controls.json" -> getString(R.string.vortex_preset_velocity)
         "default.json" -> getString(R.string.vortex_preset_classic)

@@ -173,7 +173,7 @@ class AllSettings {
         val fastLaunch = BooleanSettingUnit("fastLaunch", true)
 
         @JvmStatic
-        val animationSpeed = IntSettingUnit("animationSpeed", 600)
+        val animationSpeed = IntSettingUnit("animationSpeed", 280)
 
         @JvmStatic
         val pageOpacity = IntSettingUnit("pageOpacity", 100)

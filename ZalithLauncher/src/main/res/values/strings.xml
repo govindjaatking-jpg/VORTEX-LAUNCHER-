@@ -727,4 +727,9 @@
     <!-- Sponsorship Related -->
     <string name="request_sponsorship_title">Support My Development</string>
     <string name="request_sponsorship_message">Most of the content in this software is developed and maintained by me alone. If you find this software helpful and are in a position to do so, I hope you will consider sponsoring me to give me more motivation to continue developing and improving it. Thank you for your support!</string>
+    <string name="vortex_preset_client">Mojo Touch + Client button</string>
+    <string name="vortex_client_help">Client sends Right Shift. Install a compatible client mod and bind its menu to Right Shift. Change this key in the control editor if needed. No client or cheats are bundled.</string>
+    <string name="vortex_replay_title">Replay Mod setup</string>
+    <string name="vortex_replay_help">Replay requires Replay Mod and a matching Minecraft/Fabric version. Install the matching JAR into the selected game directory’s mods folder with its required dependencies. Recording and Replay Viewer are controlled inside Minecraft; this launcher does not record replays itself.</string>
+    <string name="vortex_replay_download">Open official downloads</string>
 </resources>
