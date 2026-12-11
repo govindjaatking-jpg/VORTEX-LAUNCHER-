@@ -13,11 +13,15 @@ VORTEX LAUNCHER is a themed fork of [Zalith Launcher](https://github.com/ZalithL
 
 ## Interface and launch improvements
 
-- Original Zalith main screens, navigation, backgrounds and themes
+- Zalith-based navigation with original VORTEX logo and cyan-violet light/dark colors
 - Horizon-inspired settings: two-column category cards, dark violet surfaces and readable rows
 - Classic Mojo/Pojav-style in-game cog menu and control editor, with add/load/save/export controls
 - Mojo Touch, VORTEX Velocity and Classic control presets
 - Skin import and Discord Rich Presence remain available
+- Background image requests wait for view sizing and invalidate cache after file changes
+- Optional Mojo Touch + Client preset sends Right Shift; requires a compatible installed client with that menu binding (no client bundled)
+- Replay Mod setup opens official downloads with compatibility instructions; automatic installation and replay recording are not implemented in the launcher
+- Default transition duration reduced to 280 ms; existing animation preferences are preserved
 - Quick Launch reuses a still-valid Microsoft access token and successfully downloaded game files; Fast Launch reuses cached mod metadata and compatibility results. Disable either for a fresh check of that step.
 - Game menu and control-editor screens are inflated only when opened, keeping repeat launches lighter.
 - Sustained performance option and mobile-oriented Java 9+ GC defaults. Actual FPS and load times depend on the device, version, mods and graphics settings.

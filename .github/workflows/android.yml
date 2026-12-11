@@ -95,27 +95,3 @@ jobs:
         with:
           name: ZalithLauncher(Debug) ${{ matrix.arch }}
           path: ZalithLauncher/build/outputs/apk/debug/*
-
-  PublishVortex:
-    if: github.event_name == 'workflow_dispatch' && github.ref_name == 'arena/02505024-vortex-launcher'
-    needs: BuildDebug
-    runs-on: ubuntu-22.04
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: ZalithLauncher(Debug) arm64
-          path: apk
-      - name: Verify and publish test APK
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          set -euo pipefail
-          APK=$(find apk -name '*.apk' -print -quit)
-          test -n "$APK"
-          unzip -t "$APK" | tail -1
-          sha256sum "$APK"
-          cp "$APK" VORTEX-1.2.0-arm64.apk
-          gh release create vortex-1.2.0-arm64-debug VORTEX-1.2.0-arm64.apk --target "$GITHUB_SHA" --prerelease --title 'VORTEX 1.2 — Cyan Violet' --notes 'Zalith-based navigation with VORTEX branding, cyan-violet theme, Horizon-inspired settings, background loading/cache fixes, faster default transitions, and an optional Mojo Touch + Client preset (Right Shift). Replay setup opens official downloads; compatible Replay Mod/Fabric installation is required. No client mod bundled. Existing quick-launch optimizations retained. Device testing still required.'
