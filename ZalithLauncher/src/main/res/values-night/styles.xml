@@ -10,17 +10,94 @@
         <item name="android:scrollbarThumbHorizontal">@color/background_menu_element</item>
         <item name="android:scrollbarThumbVertical">@color/background_menu_element</item>
         <item name="android:textSize">@dimen/_12ssp</item>
+            <item name="colorPrimary">@color/espresso_secondary</item>
+        <item name="colorPrimaryDark">@color/espresso_bg</item>
+        <item name="colorAccent">@color/espresso_highlight</item>
+        <item name="colorControlNormal">@color/espresso_text_secondary</item>
+        <item name="colorControlActivated">@color/espresso_highlight</item>
+        <item name="colorControlHighlight">@color/espresso_ripple</item>
+        <item name="colorButtonNormal">@color/espresso_button</item>
+        <item name="android:colorAccent">@color/espresso_highlight</item>
+        <item name="android:colorBackground">@color/espresso_bg</item>
+        <item name="android:textColorPrimary">@color/espresso_text_states</item>
+        <item name="android:textColorSecondary">@color/espresso_text_secondary</item>
+        <item name="android:textColorTertiary">@color/espresso_text_secondary</item>
+        <item name="android:textColorHint">@color/espresso_text_secondary</item>
+        <item name="android:textColorLink">@color/espresso_highlight</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowBackground">@color/espresso_bg</item>
+        <item name="popupMenuStyle">@style/EspressoPopupMenu</item>
+        <item name="android:popupBackground">@drawable/espresso_popup</item>
+        <item name="alertDialogTheme">@style/CustomAlertDialogTheme</item>
+        <item name="buttonStyle">@style/EspressoButton</item>
+        <item name="android:buttonStyle">@style/EspressoButton</item>
+        <item name="android:colorControlNormal">@color/espresso_text_secondary</item>
+        <item name="android:colorControlActivated">@color/espresso_highlight</item>
+        <item name="android:colorControlHighlight">@color/espresso_ripple</item>
+        <item name="android:colorButtonNormal">@color/espresso_button</item>
     </style>
 
     <style name="CustomDialogStyle" parent="Theme.AppCompat.Dialog">
         <item name="android:windowBackground">@drawable/dialog_background</item>
         <item name="android:scrollbarThumbHorizontal">@color/background_menu_element</item>
         <item name="android:scrollbarThumbVertical">@color/background_menu_element</item>
+            <item name="colorPrimary">@color/espresso_secondary</item>
+        <item name="colorPrimaryDark">@color/espresso_bg</item>
+        <item name="colorAccent">@color/espresso_highlight</item>
+        <item name="colorControlNormal">@color/espresso_text_secondary</item>
+        <item name="colorControlActivated">@color/espresso_highlight</item>
+        <item name="colorControlHighlight">@color/espresso_ripple</item>
+        <item name="colorButtonNormal">@color/espresso_button</item>
+        <item name="android:colorAccent">@color/espresso_highlight</item>
+        <item name="android:colorBackground">@color/espresso_bg</item>
+        <item name="android:textColorPrimary">@color/espresso_text_states</item>
+        <item name="android:textColorSecondary">@color/espresso_text_secondary</item>
+        <item name="android:textColorTertiary">@color/espresso_text_secondary</item>
+        <item name="android:textColorHint">@color/espresso_text_secondary</item>
+        <item name="android:textColorLink">@color/espresso_highlight</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="popupMenuStyle">@style/EspressoPopupMenu</item>
+        <item name="android:popupBackground">@drawable/espresso_popup</item>
+        <item name="buttonStyle">@style/EspressoButton</item>
+        <item name="android:buttonStyle">@style/EspressoButton</item>
+        <item name="android:colorControlNormal">@color/espresso_text_secondary</item>
+        <item name="android:colorControlActivated">@color/espresso_highlight</item>
+        <item name="android:colorControlHighlight">@color/espresso_ripple</item>
+        <item name="android:colorButtonNormal">@color/espresso_button</item>
     </style>
 
     <style name="CustomAlertDialogTheme" parent="Theme.AppCompat.Dialog.Alert">
         <item name="android:windowBackground">@drawable/dialog_background</item>
         <item name="android:scrollbarThumbHorizontal">@color/background_menu_element</item>
         <item name="android:scrollbarThumbVertical">@color/background_menu_element</item>
+            <item name="colorPrimary">@color/espresso_secondary</item>
+        <item name="colorPrimaryDark">@color/espresso_bg</item>
+        <item name="colorAccent">@color/espresso_highlight</item>
+        <item name="colorControlNormal">@color/espresso_text_secondary</item>
+        <item name="colorControlActivated">@color/espresso_highlight</item>
+        <item name="colorControlHighlight">@color/espresso_ripple</item>
+        <item name="colorButtonNormal">@color/espresso_button</item>
+        <item name="android:colorAccent">@color/espresso_highlight</item>
+        <item name="android:colorBackground">@color/espresso_bg</item>
+        <item name="android:textColorPrimary">@color/espresso_text_states</item>
+        <item name="android:textColorSecondary">@color/espresso_text_secondary</item>
+        <item name="android:textColorTertiary">@color/espresso_text_secondary</item>
+        <item name="android:textColorHint">@color/espresso_text_secondary</item>
+        <item name="android:textColorLink">@color/espresso_highlight</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="popupMenuStyle">@style/EspressoPopupMenu</item>
+        <item name="android:popupBackground">@drawable/espresso_popup</item>
+        <item name="buttonStyle">@style/EspressoButton</item>
+        <item name="android:buttonStyle">@style/EspressoButton</item>
+        <item name="android:colorControlNormal">@color/espresso_text_secondary</item>
+        <item name="android:colorControlActivated">@color/espresso_highlight</item>
+        <item name="android:colorControlHighlight">@color/espresso_ripple</item>
+        <item name="android:colorButtonNormal">@color/espresso_button</item>
     </style>
 </resources>

@@ -61,7 +61,7 @@ object BackgroundManager {
     ) {
         backgroundView.setImageDrawable(
             ContextCompat.getDrawable(context, if (backgroundType == BackgroundType.MAIN_MENU)
-                R.drawable.vortex_night_background else R.color.background_app)
+                R.drawable.espresso_background else R.color.background_app)
         )
 
         val backgroundImage = getBackgroundImage(backgroundType) ?: run {

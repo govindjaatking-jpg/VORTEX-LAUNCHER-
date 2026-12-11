@@ -1,42 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black_or_white">#F2F7FF</color>
-
-    <color name="background_app">#080F20</color>
-    <color name="background_app_error">#DDBDBD</color>
-    <color name="background_overlay">#15263F</color>
-    <color name="background_status_bar">#080F20</color>
-    <color name="background_menu_top">#0E1B31</color>
-    <color name="background_menu_top_error">#9C2D2D</color>
-    <color name="background_menu_element">#197ED5</color>
-    <color name="background_ripple_effect">#568ABB</color>
-
-    <color name="button_background">#172B46</color>
-    <color name="button_background_selected">#265A88</color>
-    <color name="dialog_background">#102039</color>
-
-    <color name="menu_bar">#15263F</color>
-    <color name="menu_bar_text">#EBF4F3</color>
-    <color name="menu_overlay">#E6101E34</color>
-    <color name="menu_progress">#339BEB</color>
-
-    <color name="background_item">#CF152840</color>
-    <color name="background_item_selected">#D8254668</color>
-    <color name="background_item_disabled">#D9FFDADA</color>
-    <color name="background_sponsor_intermediate">#CCFFCB8B</color>
-    <color name="background_sponsor_advanced">#CCFDA28A</color>
-
-    <color name="edit_box_fill">#1B304B</color>
-    <color name="edit_box_fill_selected">#294B72</color>
-
-    <color name="mod_category_fill">#801B304B</color>
-    <color name="text_background_fill">#C0152840</color>
-
-    <color name="settings_category">#65BEFF</color>
-
-    <color name="favorite_color">#FA7C7C</color>
-
-    <color name="icon_color">#F2F7FF</color>
-
-    <color name="primary_text">#F2F7FF</color>
+    <color name="black_or_white">@color/espresso_text</color>
+    <color name="background_app">@color/espresso_bg</color>
+    <color name="background_app_error">@color/espresso_error_surface</color>
+    <color name="background_overlay">@color/espresso_secondary</color>
+    <color name="background_status_bar">@color/espresso_bg</color>
+    <color name="background_menu_top">@color/espresso_secondary</color>
+    <color name="background_menu_top_error">@color/espresso_error_surface</color>
+    <color name="background_menu_element">@color/espresso_button</color>
+    <color name="background_ripple_effect">@color/espresso_ripple</color>
+    <color name="button_background">@color/espresso_button</color>
+    <color name="button_background_selected">@color/espresso_accent_secondary</color>
+    <color name="dialog_background">@color/espresso_card</color>
+    <color name="menu_bar">@color/espresso_secondary</color>
+    <color name="menu_bar_text">@color/espresso_text</color>
+    <color name="menu_overlay">@color/espresso_card</color>
+    <color name="menu_progress">@color/espresso_accent</color>
+    <color name="background_item">@color/espresso_secondary</color>
+    <color name="background_item_selected">@color/espresso_elevated</color>
+    <color name="background_item_disabled">@color/espresso_secondary</color>
+    <color name="background_sponsor_intermediate">@color/espresso_button</color>
+    <color name="background_sponsor_advanced">@color/espresso_accent_secondary</color>
+    <color name="edit_box_fill">@color/espresso_secondary</color>
+    <color name="edit_box_fill_selected">@color/espresso_elevated</color>
+    <color name="mod_category_fill">@color/espresso_elevated</color>
+    <color name="text_background_fill">@color/espresso_secondary</color>
+    <color name="settings_category">@color/espresso_highlight</color>
+    <color name="favorite_color">@color/espresso_highlight</color>
+    <color name="icon_color">@color/espresso_text</color>
+    <color name="primary_text">@color/espresso_text</color>
 </resources>

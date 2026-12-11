@@ -335,8 +335,8 @@ class ModsFragment : FragmentWithAnim(R.layout.fragment_mods) {
 
     override fun slideIn(animPlayer: AnimPlayer) {
         binding.apply {
-            animPlayer.apply(AnimPlayer.Entry(modsLayout, Animations.BounceInDown))
-                .apply(AnimPlayer.Entry(operateLayout, Animations.BounceInLeft))
+            animPlayer.apply(AnimPlayer.Entry(modsLayout, Animations.FadeIn))
+                .apply(AnimPlayer.Entry(operateLayout, Animations.FadeIn))
         }
     }
 

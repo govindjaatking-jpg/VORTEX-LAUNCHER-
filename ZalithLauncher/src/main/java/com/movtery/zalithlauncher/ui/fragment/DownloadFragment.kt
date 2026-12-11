@@ -71,7 +71,7 @@ class DownloadFragment : FragmentWithAnim(R.layout.fragment_download) {
     }
 
     override fun slideIn(animPlayer: AnimPlayer) {
-        animPlayer.apply(AnimPlayer.Entry(binding.classifyLayout, Animations.BounceInRight))
+        animPlayer.apply(AnimPlayer.Entry(binding.classifyLayout, Animations.FadeIn))
     }
 
     override fun slideOut(animPlayer: AnimPlayer) {

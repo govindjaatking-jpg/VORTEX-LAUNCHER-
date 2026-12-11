@@ -341,8 +341,8 @@ class InstallGameFragment : FragmentWithAnim(R.layout.fragment_install_game), Vi
     }
 
     override fun slideIn(animPlayer: AnimPlayer) {
-        animPlayer.apply(AnimPlayer.Entry(binding.nameLayout, Animations.BounceInDown))
-            .apply(AnimPlayer.Entry(binding.addonsLayout, Animations.BounceInUp))
+        animPlayer.apply(AnimPlayer.Entry(binding.nameLayout, Animations.FadeIn))
+            .apply(AnimPlayer.Entry(binding.addonsLayout, Animations.FadeIn))
     }
 
     override fun slideOut(animPlayer: AnimPlayer) {

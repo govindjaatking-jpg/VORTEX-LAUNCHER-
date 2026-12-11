@@ -251,8 +251,8 @@ abstract class ModListFragment : FragmentWithAnim(R.layout.fragment_mod_download
 
     override fun slideIn(animPlayer: AnimPlayer) {
         binding.apply {
-            animPlayer.apply(AnimPlayer.Entry(modsLayout, Animations.BounceInDown))
-                .apply(AnimPlayer.Entry(operateLayout, Animations.BounceInLeft))
+            animPlayer.apply(AnimPlayer.Entry(modsLayout, Animations.FadeIn))
+                .apply(AnimPlayer.Entry(operateLayout, Animations.FadeIn))
                 .apply(AnimPlayer.Entry(icon, Animations.Wobble))
                 .apply(AnimPlayer.Entry(title, Animations.FadeInLeft))
                 .apply(AnimPlayer.Entry(description, Animations.FadeInLeft))

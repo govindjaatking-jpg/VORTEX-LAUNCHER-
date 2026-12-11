@@ -6,11 +6,11 @@
     android:insetRight="@dimen/abc_button_inset_horizontal_material"
     android:insetBottom="@dimen/abc_button_inset_vertical_material">
     <shape android:shape="rectangle">
-        <corners android:radius="@dimen/_6sdp" />
-        <solid android:color="@color/button_background" />
+        <corners android:radius="14dp" />
+        <solid android:color="@color/espresso_elevated" />
         <stroke
             android:width="@dimen/_1sdp"
-            android:color="@color/button_background_selected"/>
+            android:color="@color/espresso_highlight"/>
         <padding
             android:bottom="@dimen/abc_button_padding_vertical_material"
             android:left="@dimen/abc_button_padding_horizontal_material"

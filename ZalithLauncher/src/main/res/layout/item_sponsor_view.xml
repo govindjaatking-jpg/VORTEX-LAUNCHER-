@@ -18,7 +18,7 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:strokeColor="@android:color/white"
+        app:strokeColor="@color/espresso_text"
         app:strokeWidth="@dimen/_1sdp"
         app:shapeAppearanceOverlay="@style/RoundImageView"
         tools:ignore="ContentDescription" />

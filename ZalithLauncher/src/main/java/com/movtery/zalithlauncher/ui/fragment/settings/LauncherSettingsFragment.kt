@@ -238,7 +238,7 @@ class LauncherSettingsFragment() : AbstractSettingsFragment(R.layout.settings_fr
     }
 
     override fun slideIn(animPlayer: AnimPlayer) {
-        animPlayer.apply(AnimPlayer.Entry(binding.root, Animations.BounceInDown))
+        animPlayer.apply(AnimPlayer.Entry(binding.root, Animations.FadeIn))
     }
 
     private fun setupNotificationRequestPreference(notificationPermissionRequest: SwitchSettingsWrapper) {

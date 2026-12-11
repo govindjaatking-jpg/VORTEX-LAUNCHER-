@@ -425,7 +425,7 @@ class AccountFragment : FragmentWithAnim(R.layout.fragment_account), View.OnClic
                                 val adjustedEndIndex = startIndex + styledText.length
 
                                 val spannableString = SpannableString(plainText)
-                                spannableString.spanText(startIndex, adjustedEndIndex, ForegroundColorSpan(Color.RED))
+                                spannableString.spanText(startIndex, adjustedEndIndex, ForegroundColorSpan(requireContext().getColor(R.color.espresso_error)))
                                 spannableString.spanText(startIndex, adjustedEndIndex, StyleSpan(Typeface.BOLD))
 
                                 messageText.text = spannableString
@@ -666,9 +666,9 @@ class AccountFragment : FragmentWithAnim(R.layout.fragment_account), View.OnClic
 
     override fun slideIn(animPlayer: AnimPlayer) {
         binding.apply {
-            animPlayer.apply(AnimPlayer.Entry(operationLayout, Animations.BounceInLeft))
-                .apply(AnimPlayer.Entry(accountTypeLayout, Animations.BounceInDown))
-                .apply(AnimPlayer.Entry(accountsRecycler, Animations.BounceInUp))
+            animPlayer.apply(AnimPlayer.Entry(operationLayout, Animations.FadeIn))
+                .apply(AnimPlayer.Entry(accountTypeLayout, Animations.FadeIn))
+                .apply(AnimPlayer.Entry(accountsRecycler, Animations.FadeIn))
         }
     }
 

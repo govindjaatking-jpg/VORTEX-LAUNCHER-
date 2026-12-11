@@ -77,8 +77,8 @@ class SettingsFragment : FragmentWithAnim(R.layout.fragment_settings) {
     }
 
     override fun slideIn(animPlayer: AnimPlayer) {
-        animPlayer.apply(AnimPlayer.Entry(binding.settingsLayout, Animations.BounceInRight))
-            .apply(AnimPlayer.Entry(binding.settingsViewpager, Animations.BounceInDown))
+        animPlayer.apply(AnimPlayer.Entry(binding.settingsLayout, Animations.FadeIn))
+            .apply(AnimPlayer.Entry(binding.settingsViewpager, Animations.FadeIn))
     }
 
     override fun slideOut(animPlayer: AnimPlayer) {

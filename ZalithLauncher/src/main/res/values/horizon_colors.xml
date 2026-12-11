@@ -7,6 +7,6 @@
     <color name="horizon_active">@color/button_background_selected</color>
     <color name="horizon_accent">@color/settings_category</color>
     <color name="horizon_text">@color/primary_text</color>
-    <color name="horizon_text_muted">#A4B9D2</color>
-    <color name="horizon_divider">#294361</color>
+    <color name="horizon_text_muted">@color/espresso_text_secondary</color>
+    <color name="horizon_divider">@color/espresso_border</color>
 </resources>
