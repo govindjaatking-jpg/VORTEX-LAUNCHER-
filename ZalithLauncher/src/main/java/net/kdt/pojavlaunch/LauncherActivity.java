@@ -130,12 +130,8 @@ public class LauncherActivity extends BaseActivity {
         @Override
         public void onFragmentResumed(@NonNull FragmentManager fm, @NonNull Fragment f) {
             if (f instanceof MainMenuFragment) {
-                binding.topLayout.setVisibility(View.GONE);
-                binding.shadowView.setVisibility(View.GONE);
                 mSettingsButtonWrapper.setButtonType(ButtonType.SETTINGS);
             } else {
-                binding.topLayout.setVisibility(View.VISIBLE);
-                binding.shadowView.setVisibility(View.VISIBLE);
                 mSettingsButtonWrapper.setButtonType(ButtonType.HOME);
             }
         }
@@ -619,10 +615,11 @@ public class LauncherActivity extends BaseActivity {
                 return;
             }
         }
-        binding.topLayout.setBackgroundResource(R.drawable.vortex_top_bar);
+        binding.topLayout.setBackgroundColor(backgroundMenuTop);
         binding.appTitleText.setTextColor(ContextCompat.getColor(this, R.color.menu_bar_text));
-        binding.downloadButton.setImageTintList(ContextCompat.getColorStateList(this, R.color.vortex_accent_secondary));
-        binding.settingButton.setImageTintList(ContextCompat.getColorStateList(this, R.color.icon_color));
+        ColorStateList colorStateList = ColorStateList.valueOf(0xFFFFFFFF);
+        binding.downloadButton.setImageTintList(colorStateList);
+        binding.settingButton.setImageTintList(colorStateList);
     }
 
     @SuppressWarnings("SameParameterValue")

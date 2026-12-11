@@ -1,253 +1,359 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/fragment_menu_main" android:layout_width="match_parent" android:layout_height="match_parent"
-    android:background="@android:color/transparent" tools:ignore="ContentDescription">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/fragment_menu_main"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
+    android:background="@android:color/transparent"
+    android:gravity="top"
+    android:orientation="vertical"
+    tools:ignore="ContentDescription">
 
-    <ScrollView android:id="@+id/launcher_menu" android:layout_width="match_parent" android:layout_height="0dp"
-        android:clipToPadding="false" android:fillViewport="true" android:overScrollMode="never"
-        android:paddingHorizontal="@dimen/_16sdp" android:paddingBottom="@dimen/_16sdp"
-        app:layout_constraintBottom_toTopOf="@id/play_layout" app:layout_constraintTop_toTopOf="parent">
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/launcher_menu"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/play_layout"
+        app:layout_constraintHorizontal_weight="6.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
 
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:orientation="vertical">
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
 
-            <!-- Brand header -->
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:gravity="center_vertical" android:orientation="horizontal" android:paddingVertical="@dimen/_12sdp">
-                <ImageView android:id="@+id/vortex_logo" android:layout_width="@dimen/_46sdp"
-                    android:layout_height="@dimen/_46sdp" android:src="@drawable/ic_vortex_mark" />
-                <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/_10sdp" android:orientation="vertical">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                        android:letterSpacing="0.025" android:text="@string/vortex_app_name"
-                        android:textColor="@color/primary_text" android:textSize="@dimen/_17ssp" android:textStyle="bold" />
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_2sdp" android:letterSpacing="0.16"
-                        android:text="@string/vortex_tagline" android:textColor="@color/vortex_accent"
-                        android:textSize="@dimen/_8ssp" android:textStyle="bold" />
-                </LinearLayout>
-                <TextView android:id="@+id/vortex_system_online" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:background="@drawable/vortex_status_chip" android:letterSpacing="0.08"
-                    android:paddingHorizontal="@dimen/_8sdp" android:paddingVertical="@dimen/_5sdp"
-                    android:text="@string/vortex_ready" android:textColor="@color/vortex_accent"
-                    android:textSize="@dimen/_7ssp" android:textStyle="bold" />
-            </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
 
-            <!-- Java Edition hero. Original VORTEX artwork with a readability scrim. -->
-            <FrameLayout android:layout_width="match_parent" android:layout_height="@dimen/_174sdp"
-                android:background="@drawable/vortex_version_card" android:clipToOutline="true">
-                <ImageView android:layout_width="match_parent" android:layout_height="match_parent"
-                    android:contentDescription="@string/vortex_java_edition" android:scaleType="centerCrop"
-                    android:src="@drawable/vortex_java_banner" />
-                <View android:layout_width="match_parent" android:layout_height="match_parent"
-                    android:background="@drawable/vortex_banner_scrim" />
-                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:layout_gravity="center_vertical" android:layout_margin="@dimen/_16sdp" android:orientation="vertical">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                        android:letterSpacing="0.24" android:text="@string/vortex_java_edition"
-                        android:textColor="#FFFFFFFF" android:textSize="@dimen/_10ssp" android:textStyle="bold" />
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_2sdp" android:text="@string/vortex_java_subtitle"
-                        android:textColor="@color/vortex_accent" android:textSize="@dimen/_24ssp" android:textStyle="bold" />
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_8sdp" android:text="@string/vortex_launch_hint"
-                        android:textColor="#FFD3DDCF" android:textSize="@dimen/_10ssp" />
-                </LinearLayout>
-            </FrameLayout>
+                <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+                    android:id="@+id/about_button"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_12sdp"
+                    android:layout_marginStart="@dimen/_12sdp"
+                    android:layout_marginEnd="@dimen/_8sdp"
+                    android:translationZ="4dp"
+                    android:background="@drawable/background_item"
+                    android:paddingHorizontal="@dimen/_8sdp"
+                    android:paddingVertical="@dimen/_12sdp"
+                    app:ripple_for_relative="true">
 
-            <include android:id="@+id/account_home" layout="@layout/view_account_compact"
-                android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_12sdp" />
+                    <ImageView
+                        android:id="@+id/about_icon"
+                        android:layout_width="@dimen/_24sdp"
+                        android:layout_height="@dimen/_24sdp"
+                        android:layout_marginStart="@dimen/_8sdp"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:scaleX="0.93"
+                        android:scaleY="0.93"
+                        android:src="@drawable/ic_about"/>
 
-            <!-- Quick tools -->
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_18sdp" android:letterSpacing="0.14"
-                android:text="@string/vortex_quick_tools" android:textColor="@color/vortex_text_muted"
-                android:textSize="@dimen/_9ssp" android:textStyle="bold" />
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_8sdp" android:baselineAligned="false" android:orientation="horizontal">
-                <LinearLayout android:id="@+id/quick_runtime_button" android:layout_width="0dp" android:layout_weight="1"
-                    android:layout_height="@dimen/_84sdp" android:layout_marginEnd="@dimen/_4sdp"
-                    android:background="@drawable/vortex_action_tile" android:gravity="center" android:orientation="vertical"
-                    android:padding="@dimen/_4sdp">
-                    <ImageView android:layout_width="@dimen/_26sdp" android:layout_height="@dimen/_26sdp"
-                        android:src="@drawable/ic_vortex_add" app:tint="@color/vortex_accent" />
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_6sdp" android:ellipsize="end" android:gravity="center"
-                        android:maxLines="2" android:text="@string/vortex_add_runtime"
-                        android:textColor="@color/primary_text" android:textSize="@dimen/_9ssp" android:textStyle="bold" />
-                </LinearLayout>
-                <LinearLayout android:id="@+id/quick_mods_button" android:layout_width="0dp" android:layout_weight="1"
-                    android:layout_height="@dimen/_84sdp" android:layout_marginHorizontal="@dimen/_4sdp"
-                    android:background="@drawable/vortex_action_tile" android:gravity="center" android:orientation="vertical"
-                    android:padding="@dimen/_4sdp">
-                    <ImageView android:layout_width="@dimen/_26sdp" android:layout_height="@dimen/_26sdp"
-                        android:src="@drawable/ic_vortex_jar" app:tint="@color/vortex_accent" />
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_6sdp" android:ellipsize="end" android:gravity="center"
-                        android:maxLines="2" android:text="@string/vortex_manage_mods"
-                        android:textColor="@color/primary_text" android:textSize="@dimen/_9ssp" android:textStyle="bold" />
-                </LinearLayout>
-                <LinearLayout android:id="@+id/quick_files_button" android:layout_width="0dp" android:layout_weight="1"
-                    android:layout_height="@dimen/_84sdp" android:layout_marginHorizontal="@dimen/_4sdp"
-                    android:background="@drawable/vortex_action_tile" android:gravity="center" android:orientation="vertical"
-                    android:padding="@dimen/_4sdp">
-                    <ImageView android:layout_width="@dimen/_26sdp" android:layout_height="@dimen/_26sdp"
-                        android:src="@drawable/ic_vortex_files" app:tint="@color/vortex_accent" />
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_6sdp" android:ellipsize="end" android:gravity="center"
-                        android:maxLines="2" android:text="@string/vortex_manage_files"
-                        android:textColor="@color/primary_text" android:textSize="@dimen/_9ssp" android:textStyle="bold" />
-                </LinearLayout>
-                <LinearLayout android:id="@+id/quick_settings_button" android:layout_width="0dp" android:layout_weight="1"
-                    android:layout_height="@dimen/_84sdp" android:layout_marginStart="@dimen/_4sdp"
-                    android:background="@drawable/vortex_action_tile" android:gravity="center" android:orientation="vertical"
-                    android:padding="@dimen/_4sdp">
-                    <ImageView android:layout_width="@dimen/_26sdp" android:layout_height="@dimen/_26sdp"
-                        android:src="@drawable/ic_vortex_settings" app:tint="@color/vortex_accent" />
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_6sdp" android:ellipsize="end" android:gravity="center"
-                        android:maxLines="2" android:text="@string/vortex_nav_settings"
-                        android:textColor="@color/primary_text" android:textSize="@dimen/_9ssp" android:textStyle="bold" />
-                </LinearLayout>
-            </LinearLayout>
+                    <TextView
+                        android:id="@+id/about_text"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_16sdp"
+                        android:layout_marginEnd="@dimen/_8sdp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:layout_toEndOf="@id/about_icon"
+                        android:textSize="@dimen/_12sdp"
+                        android:textColor="@color/primary_text"/>
 
-            <!-- Real news from the official Java launcher feed -->
-            <LinearLayout android:id="@+id/news_card" android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_16sdp" android:background="@drawable/vortex_news_card"
-                android:orientation="vertical" android:padding="@dimen/_14sdp">
-                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:gravity="center_vertical" android:orientation="horizontal">
-                    <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
-                        android:letterSpacing="0.14" android:text="@string/vortex_news"
-                        android:textColor="@color/vortex_accent" android:textSize="@dimen/_9ssp" android:textStyle="bold" />
-                    <TextView android:id="@+id/news_open" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                        android:padding="@dimen/_6sdp" android:text="@string/vortex_view_all"
-                        android:textColor="@color/vortex_text_muted" android:textSize="@dimen/_8ssp" android:textStyle="bold" />
-                </LinearLayout>
-                <TextView android:id="@+id/news_title" android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/_8sdp" android:ellipsize="end" android:maxLines="2"
-                    android:text="@string/vortex_news_loading" android:textColor="@color/primary_text"
-                    android:textSize="@dimen/_13ssp" android:textStyle="bold" />
-                <TextView android:id="@+id/news_summary" android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/_4sdp" android:ellipsize="end" android:maxLines="2"
-                    android:textColor="@color/vortex_text_muted" android:textSize="@dimen/_10ssp" />
-                <TextView android:id="@+id/news_date" android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/_8sdp" android:textColor="@color/vortex_accent_secondary"
-                    android:textSize="@dimen/_8ssp" />
-            </LinearLayout>
+                </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
 
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_12sdp" android:orientation="horizontal">
-                <com.movtery.zalithlauncher.ui.view.AnimButton android:id="@+id/install_jar_button"
-                    android:layout_width="0dp" android:layout_weight="1" android:layout_height="@dimen/_44sdp"
-                    android:layout_marginEnd="@dimen/_6sdp" android:text="@string/vortex_import_mod"
-                    android:textColor="@color/primary_text" android:textSize="@dimen/_10ssp"
-                    app:buttonDrawable="@drawable/vortex_action_tile" />
-                <com.movtery.zalithlauncher.ui.view.AnimButton android:id="@+id/share_logs_button"
-                    android:layout_width="0dp" android:layout_weight="1" android:layout_height="@dimen/_44sdp"
-                    android:layout_marginStart="@dimen/_6sdp" android:text="@string/vortex_share_logs"
-                    android:textColor="@color/primary_text" android:textSize="@dimen/_10ssp"
-                    app:buttonDrawable="@drawable/vortex_action_tile" />
-            </LinearLayout>
-            <TextView android:id="@+id/about_text" android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_12sdp" android:gravity="center" android:padding="@dimen/_8sdp"
-                android:text="@string/vortex_app_name" android:textColor="@color/vortex_text_muted"
-                android:textSize="@dimen/_8ssp" />
-        </LinearLayout>
-    </ScrollView>
+                <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+                    android:id="@+id/custom_control_button"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_12sdp"
+                    android:layout_marginStart="@dimen/_12sdp"
+                    android:layout_marginEnd="@dimen/_8sdp"
+                    android:translationZ="4dp"
+                    android:background="@drawable/background_item"
+                    android:paddingHorizontal="@dimen/_8sdp"
+                    android:paddingVertical="@dimen/_12sdp"
+                    app:ripple_for_relative="true">
 
-    <!-- Version / loader / launch dock -->
-    <LinearLayout android:id="@+id/play_layout" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:background="@drawable/vortex_top_bar" android:elevation="@dimen/_8sdp"
-        android:orientation="vertical" android:paddingHorizontal="@dimen/_12sdp" android:paddingTop="@dimen/_8sdp"
-        app:layout_constraintBottom_toBottomOf="parent">
-        <LinearLayout android:id="@+id/play_buttons_layout" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:gravity="center_vertical" android:orientation="horizontal">
-            <LinearLayout android:id="@+id/version" android:layout_width="0dp" android:layout_height="@dimen/_58sdp"
-                android:layout_weight="1" android:background="@drawable/vortex_version_card"
-                android:gravity="center_vertical" android:orientation="horizontal" android:padding="@dimen/_8sdp">
-                <ImageView android:id="@+id/version_icon" android:layout_width="@dimen/_38sdp"
-                    android:layout_height="@dimen/_38sdp" android:scaleType="fitCenter" android:src="@drawable/ic_minecraft" />
-                <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/_8sdp" android:orientation="vertical">
-                    <TextView android:id="@+id/version_name" android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:ellipsize="end" android:maxLines="1" android:text="@string/version_no_versions"
-                        android:textColor="@color/primary_text" android:textSize="@dimen/_13ssp" android:textStyle="bold" />
-                    <TextView android:id="@+id/loader_status" android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_2sdp" android:ellipsize="end" android:maxLines="1"
-                        android:text="@string/vortex_vanilla" android:textColor="@color/vortex_accent"
-                        android:textSize="@dimen/_9ssp" android:textStyle="bold" />
-                    <TextView android:id="@+id/version_info" android:layout_width="match_parent" android:layout_height="wrap_content"
-                        android:ellipsize="end" android:maxLines="1" android:textColor="@color/vortex_text_muted"
-                        android:textSize="@dimen/_8ssp" android:visibility="gone" />
-                </LinearLayout>
-            </LinearLayout>
-            <ImageButton android:id="@+id/manager_profile_button" android:layout_width="@dimen/_50sdp"
-                android:layout_height="@dimen/_50sdp" android:layout_marginStart="@dimen/_6sdp"
-                android:background="@drawable/vortex_action_tile" android:contentDescription="@string/version_manager_title"
-                android:padding="@dimen/_13sdp" android:scaleType="fitCenter"
-                android:src="@drawable/ic_vortex_settings" app:tint="@color/primary_text" />
-            <com.movtery.zalithlauncher.ui.view.AnimButton android:id="@+id/play_button"
-                android:layout_width="@dimen/_150sdp" android:layout_height="@dimen/_58sdp"
-                android:layout_marginStart="@dimen/_6sdp" android:contentDescription="@string/main_launch"
-                android:text="@string/vortex_launch_game" android:textColor="@color/vortex_launch_text"
-                android:textSize="@dimen/_12ssp" android:textStyle="bold"
-                app:buttonDrawable="@drawable/vortex_launch_button_selector" />
-        </LinearLayout>
+                    <ImageView
+                        android:id="@+id/custom_control_icon"
+                        android:layout_width="@dimen/_24sdp"
+                        android:layout_height="@dimen/_24sdp"
+                        android:layout_marginStart="@dimen/_8sdp"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:src="@drawable/ic_menu_custom_controls"/>
 
-        <!-- Six real destinations, sized for a 360dp phone. -->
-        <LinearLayout android:id="@+id/bottom_navigation" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_6sdp" android:orientation="horizontal">
-            <LinearLayout android:id="@+id/nav_home" android:layout_width="0dp" android:layout_weight="1"
-                android:layout_height="@dimen/_56sdp" android:background="@drawable/vortex_nav_item_selected"
-                android:clickable="true" android:focusable="true" android:gravity="center" android:orientation="vertical">
-                <ImageView android:layout_width="@dimen/_20sdp" android:layout_height="@dimen/_20sdp"
-                    android:src="@drawable/ic_vortex_home" app:tint="@color/vortex_accent" />
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/vortex_home"
-                    android:textColor="@color/vortex_accent" android:textSize="@dimen/_8ssp" />
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_16sdp"
+                        android:layout_marginEnd="@dimen/_8sdp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:layout_toEndOf="@id/custom_control_icon"
+                        android:text="@string/custom_control_title"
+                        android:textSize="@dimen/_12sdp"
+                        android:textColor="@color/primary_text"/>
+
+                </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+
+                <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+                    android:id="@+id/open_main_dir_button"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_12sdp"
+                    android:layout_marginStart="@dimen/_12sdp"
+                    android:layout_marginEnd="@dimen/_8sdp"
+                    android:translationZ="4dp"
+                    android:background="@drawable/background_item"
+                    android:paddingHorizontal="@dimen/_8sdp"
+                    android:paddingVertical="@dimen/_12sdp"
+                    app:ripple_for_relative="true">
+
+                    <ImageView
+                        android:id="@+id/open_main_dir_icon"
+                        android:layout_width="@dimen/_24sdp"
+                        android:layout_height="@dimen/_24sdp"
+                        android:layout_marginStart="@dimen/_8sdp"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:src="@drawable/ic_folder"/>
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_16sdp"
+                        android:layout_marginEnd="@dimen/_8sdp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:layout_toEndOf="@id/open_main_dir_icon"
+                        android:text="@string/main_open_main_dir"
+                        android:textSize="@dimen/_12sdp"
+                        android:textColor="@color/primary_text"/>
+
+                </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+
+                <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+                    android:id="@+id/install_jar_button"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_12sdp"
+                    android:layout_marginStart="@dimen/_12sdp"
+                    android:layout_marginEnd="@dimen/_8sdp"
+                    android:translationZ="4dp"
+                    android:background="@drawable/background_item"
+                    android:paddingHorizontal="@dimen/_8sdp"
+                    android:paddingVertical="@dimen/_12sdp"
+                    app:ripple_for_relative="true">
+
+                    <ImageView
+                        android:id="@+id/install_jar_icon"
+                        android:layout_width="@dimen/_24sdp"
+                        android:layout_height="@dimen/_24sdp"
+                        android:layout_marginStart="@dimen/_8sdp"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:src="@drawable/ic_java"/>
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_16sdp"
+                        android:layout_marginEnd="@dimen/_8sdp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:layout_toEndOf="@id/install_jar_icon"
+                        android:text="@string/main_install_jar_file"
+                        android:textSize="@dimen/_12sdp"
+                        android:textColor="@color/primary_text"/>
+
+                </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+
+                <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+                    android:id="@+id/share_logs_button"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_12sdp"
+                    android:layout_marginStart="@dimen/_12sdp"
+                    android:layout_marginEnd="@dimen/_8sdp"
+                    android:layout_marginBottom="@dimen/_12sdp"
+                    android:translationZ="4dp"
+                    android:background="@drawable/background_item"
+                    android:paddingHorizontal="@dimen/_8sdp"
+                    android:paddingVertical="@dimen/_12sdp"
+                    app:ripple_for_relative="true">
+
+                    <ImageView
+                        android:id="@+id/share_logs_icon"
+                        android:layout_width="@dimen/_24sdp"
+                        android:layout_height="@dimen/_24sdp"
+                        android:layout_marginStart="@dimen/_8sdp"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:src="@drawable/ic_share"/>
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_16sdp"
+                        android:layout_marginEnd="@dimen/_8sdp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:layout_toEndOf="@id/share_logs_icon"
+                        android:text="@string/main_share_logs"
+                        android:textSize="@dimen/_12sdp"
+                        android:textColor="@color/primary_text"/>
+
+                </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
             </LinearLayout>
-            <LinearLayout android:id="@+id/nav_minecraft" android:layout_width="0dp" android:layout_weight="1"
-                android:layout_height="@dimen/_56sdp" android:background="@drawable/vortex_nav_item"
-                android:clickable="true" android:focusable="true" android:gravity="center" android:orientation="vertical">
-                <ImageView android:layout_width="@dimen/_20sdp" android:layout_height="@dimen/_20sdp"
-                    android:src="@drawable/ic_vortex_versions" app:tint="@color/vortex_text_muted" />
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/vortex_nav_minecraft"
-                    android:textColor="@color/vortex_text_muted" android:textSize="@dimen/_7ssp" />
-            </LinearLayout>
-            <LinearLayout android:id="@+id/nav_mods" android:layout_width="0dp" android:layout_weight="1"
-                android:layout_height="@dimen/_56sdp" android:background="@drawable/vortex_nav_item"
-                android:clickable="true" android:focusable="true" android:gravity="center" android:orientation="vertical">
-                <ImageView android:layout_width="@dimen/_20sdp" android:layout_height="@dimen/_20sdp"
-                    android:src="@drawable/ic_vortex_jar" app:tint="@color/vortex_text_muted" />
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/vortex_nav_mods"
-                    android:textColor="@color/vortex_text_muted" android:textSize="@dimen/_8ssp" />
-            </LinearLayout>
-            <LinearLayout android:id="@+id/nav_textures" android:layout_width="0dp" android:layout_weight="1"
-                android:layout_height="@dimen/_56sdp" android:background="@drawable/vortex_nav_item"
-                android:clickable="true" android:focusable="true" android:gravity="center" android:orientation="vertical">
-                <ImageView android:layout_width="@dimen/_20sdp" android:layout_height="@dimen/_20sdp"
-                    android:src="@drawable/ic_vortex_textures" app:tint="@color/vortex_text_muted" />
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/vortex_nav_textures"
-                    android:textColor="@color/vortex_text_muted" android:textSize="@dimen/_7ssp" />
-            </LinearLayout>
-            <LinearLayout android:id="@+id/nav_settings" android:layout_width="0dp" android:layout_weight="1"
-                android:layout_height="@dimen/_56sdp" android:background="@drawable/vortex_nav_item"
-                android:clickable="true" android:focusable="true" android:gravity="center" android:orientation="vertical">
-                <ImageView android:layout_width="@dimen/_20sdp" android:layout_height="@dimen/_20sdp"
-                    android:src="@drawable/ic_vortex_settings" app:tint="@color/vortex_text_muted" />
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/vortex_nav_settings"
-                    android:textColor="@color/vortex_text_muted" android:textSize="@dimen/_7ssp" />
-            </LinearLayout>
-            <LinearLayout android:id="@+id/nav_about" android:layout_width="0dp" android:layout_weight="1"
-                android:layout_height="@dimen/_56sdp" android:background="@drawable/vortex_nav_item"
-                android:clickable="true" android:focusable="true" android:gravity="center" android:orientation="vertical">
-                <ImageView android:layout_width="@dimen/_20sdp" android:layout_height="@dimen/_20sdp"
-                    android:src="@drawable/ic_vortex_info" app:tint="@color/vortex_text_muted" />
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/vortex_nav_about"
-                    android:textColor="@color/vortex_text_muted" android:textSize="@dimen/_8ssp" />
-            </LinearLayout>
-        </LinearLayout>
-    </LinearLayout>
+        </ScrollView>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/play_layout"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_weight="3"
+        app:layout_constraintStart_toEndOf="@+id/launcher_menu"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <View
+            android:id="@+id/shadowView"
+            android:layout_width="@dimen/_4sdp"
+            android:layout_height="match_parent"
+            android:background="@drawable/shadow_gradient_right"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="@id/play_layout"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/play_main_layout"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:background="@color/menu_overlay"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/shadowView">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/play_buttons_layout"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+                    android:id="@+id/version"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/_38sdp"
+                    android:layout_marginBottom="@dimen/_8sdp"
+                    app:layout_constraintBottom_toTopOf="@+id/play_button"
+                    app:layout_constraintEnd_toStartOf="@+id/manager_profile_button"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent">
+
+                    <ImageView
+                        android:id="@+id/version_icon"
+                        android:layout_width="@dimen/_36sdp"
+                        android:layout_height="@dimen/_36sdp"
+                        android:layout_marginStart="@dimen/_12sdp"
+                        android:layout_centerVertical="true"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_minecraft"/>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="@dimen/_8sdp"
+                        android:layout_centerVertical="true"
+                        android:layout_alignParentEnd="true"
+                        android:layout_toEndOf="@id/version_icon"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/version_name"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="start"
+                            android:singleLine="true"
+                            android:focusable="true"
+                            android:focusableInTouchMode="true"
+                            android:ellipsize="marquee"
+                            android:scrollHorizontally="true"
+                            android:marqueeRepeatLimit="marquee_forever"
+                            android:text="@string/version_no_versions" />
+
+                        <TextView
+                            android:id="@+id/version_info"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="start"
+                            android:singleLine="true"
+                            android:focusable="true"
+                            android:focusableInTouchMode="true"
+                            android:ellipsize="marquee"
+                            android:scrollHorizontally="true"
+                            android:marqueeRepeatLimit="marquee_forever"
+                            android:visibility="gone" />
+
+                    </LinearLayout>
+
+                </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+
+                <ImageButton
+                    android:id="@+id/manager_profile_button"
+                    android:layout_width="@dimen/_38sdp"
+                    android:layout_height="0dp"
+                    android:layout_marginEnd="@dimen/_8sdp"
+                    android:layout_marginBottom="@dimen/_8sdp"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_setting"
+                    app:layout_constraintBottom_toTopOf="@+id/play_button"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/version" />
+
+                <com.movtery.zalithlauncher.ui.view.AnimButton
+                    android:id="@+id/play_button"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/_8sdp"
+                    android:layout_marginBottom="@dimen/_8sdp"
+                    android:text="@string/main_launch"
+                    android:textAllCaps="true"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    tools:ignore="MissingConstraints" />
+
+                <include
+                    android:id="@+id/view_account"
+                    layout="@layout/view_account"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintBottom_toTopOf="@id/version"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
 </androidx.constraintlayout.widget.ConstraintLayout>
+

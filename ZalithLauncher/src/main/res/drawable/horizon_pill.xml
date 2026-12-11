@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Horizon pill surface for icons and inactive navigation items. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners android:radius="@dimen/_24sdp" />
+    <solid android:color="@color/horizon_pill" />
+</shape>

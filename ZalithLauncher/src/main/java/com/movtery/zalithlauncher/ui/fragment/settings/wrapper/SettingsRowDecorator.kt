@@ -7,7 +7,7 @@ import android.widget.RelativeLayout
 import android.widget.TextView
 import com.movtery.zalithlauncher.R
 
-/** Adds a consistent, Mojo-style icon rail to the settings rows without changing their behavior. */
+/** Adds a consistent, Horizon-style icon rail to the settings rows without changing their behavior. */
 internal object SettingsRowDecorator {
     private const val DECORATED_TAG = "vortex_settings_icon"
 
@@ -27,12 +27,12 @@ internal object SettingsRowDecorator {
                 addRule(RelativeLayout.ALIGN_PARENT_START)
                 addRule(RelativeLayout.CENTER_VERTICAL)
             }
-            setBackgroundResource(R.drawable.vortex_nav_icon)
+            setBackgroundResource(R.drawable.horizon_pill)
             setPadding((8 * density).toInt(), (8 * density).toInt(), (8 * density).toInt(), (8 * density).toInt())
             scaleType = ImageView.ScaleType.FIT_CENTER
             setImageResource(iconRes)
             imageTintList = android.content.res.ColorStateList.valueOf(
-                context.getColor(if ((idName.hashCode() and 1) == 0) R.color.vortex_accent else R.color.vortex_accent_secondary)
+                context.getColor(R.color.horizon_accent)
             )
         }
         row.addView(icon)
@@ -49,7 +49,7 @@ internal object SettingsRowDecorator {
             if (!isText && !isSeekBar) continue
             val params = child.layoutParams as RelativeLayout.LayoutParams
             params.removeRule(RelativeLayout.ALIGN_PARENT_START)
-            params.addRule(RelativeLayout.RIGHT_OF, icon.id)
+            params.addRule(RelativeLayout.END_OF, icon.id)
             params.marginStart = (10 * density).toInt()
             child.layoutParams = params
         }

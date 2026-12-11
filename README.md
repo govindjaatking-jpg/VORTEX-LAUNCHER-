@@ -1,8 +1,4 @@
 <div align="center">
-    <img width="420" src="ZalithLauncher/src/main/res/drawable/vortex_java_banner.jpg" alt="VORTEX LAUNCHER — Minecraft, reimagined">
-</div>
-
-<div align="center">
 
 **Minecraft: Java Edition on Android — MINECRAFT, REIMAGINED.**
 
@@ -13,18 +9,15 @@
 
 ## What is VORTEX LAUNCHER?
 
-VORTEX LAUNCHER is a themed fork of [Zalith Launcher](https://github.com/ZalithLauncher/ZalithLauncher), which is itself based on [PojavLauncher](https://github.com/PojavLauncherTeam/PojavLauncher). It keeps the existing launcher and game-management backend while adding an original, portrait-first mobile interface.
+VORTEX LAUNCHER is a themed fork of [Zalith Launcher](https://github.com/ZalithLauncher/ZalithLauncher), which is itself based on [PojavLauncher](https://github.com/PojavLauncherTeam/PojavLauncher). It keeps the existing launcher and game-management backend with a clean Zalith-style main interface.
 
-## VORTEX Neon
+## Interface and launch improvements
 
-- OLED-black surfaces, electric-lime accents and high-contrast readable text
-- Portrait-first Home with a Java Edition banner, player status, Quick Tools and official Minecraft news
-- Six working destinations: Home, Minecraft, Mods, Textures, Settings and About
-- Version/Fabric launch dock with the existing Java Edition launch pipeline
-- Immediate Home opening with no intro sound or animation
-- Original faceted V branding, adaptive icon and scalable wordmark
-- Mojo Touch, VORTEX Velocity and Classic control presets, plus the existing control editor
-- Light, dark and system themes; VORTEX Landscape, Carbon Grid, Pure Black and custom image backgrounds
+- Original Zalith main screens, navigation, backgrounds and themes
+- Horizon-inspired settings: two-column category cards, dark violet surfaces and readable rows
+- Classic Mojo/Pojav-style in-game cog menu and control editor, with add/load/save/export controls
+- Mojo Touch, VORTEX Velocity and Classic control presets
+- Skin import and Discord Rich Presence remain available
 - Quick Launch reuses a still-valid Microsoft access token and successfully downloaded game files; Fast Launch reuses cached mod metadata and compatibility results. Disable either for a fresh check of that step.
 - Game menu and control-editor screens are inflated only when opened, keeping repeat launches lighter.
 - Sustained performance option and mobile-oriented Java 9+ GC defaults. Actual FPS and load times depend on the device, version, mods and graphics settings.

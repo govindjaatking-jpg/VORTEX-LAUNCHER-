@@ -34,7 +34,7 @@
                 <ImageView
                     android:id="@+id/title"
                     android:layout_width="0dp"
-                    android:layout_height="@dimen/_60sdp"
+                    android:layout_height="@dimen/_28sdp"
                     android:layout_marginTop="@dimen/_16sdp"
                     android:src="@drawable/app_name_title"
                     android:scaleType="centerInside"
@@ -45,7 +45,6 @@
 
                 <TextView
                     android:id="@+id/dec1"
-                    android:textColor="@color/primary_text"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="@dimen/_8sdp"
@@ -58,7 +57,6 @@
 
                 <TextView
                     android:id="@+id/dec2"
-                    android:textColor="@color/primary_text"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="@dimen/_8sdp"
@@ -71,7 +69,6 @@
 
                 <TextView
                     android:id="@+id/dec3"
-                    android:textColor="@color/primary_text"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="@dimen/_8sdp"
@@ -144,7 +141,6 @@
 
                 <TextView
                     android:id="@+id/about_title"
-                    android:textColor="@color/primary_text"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="@dimen/_8sdp"

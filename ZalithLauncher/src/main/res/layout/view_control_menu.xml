@@ -1,195 +1,160 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/vortex_panel_start"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
-    android:padding="@dimen/_10sdp"
+    android:background="@drawable/background_card"
+    android:padding="@dimen/_8sdp"
     tools:ignore="UseSwitchCompatOrMaterialXml">
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:letterSpacing="0.14"
-        android:paddingHorizontal="@dimen/_4sdp"
-        android:paddingVertical="@dimen/_8sdp"
-        android:text="@string/option_edit_controls"
-        android:textColor="@color/primary_text"
-        android:textSize="@dimen/_12ssp"
-        android:textStyle="bold" />
+        style="@style/TextAppearance.Material3.TitleMedium"
+        android:gravity="center_horizontal"
+        android:text="@string/option_edit_controls"/>
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1">
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_8sdp">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- Compact original VORTEX action deck: icon + short label, one action per tile. -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:letterSpacing="0.12"
-                android:paddingHorizontal="@dimen/_4sdp"
-                android:paddingVertical="@dimen/_4sdp"
-                android:text="@string/option_edit_controls"
-                android:textColor="@color/vortex_text_muted"
-                android:textSize="@dimen/_8ssp" />
+                android:textStyle="bold"
+                android:textColor="@color/black_or_white"
+                android:text="@string/option_edit_controls"/>
 
-            <LinearLayout
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_1sdp"
+                android:background="@color/text_background_fill"/>
+
+            <com.movtery.zalithlauncher.ui.view.AnimTextView
+                android:id="@+id/add_button"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal">
+                android:layout_marginTop="@dimen/_8sdp"
+                android:background="@drawable/background_item"
+                android:text="@string/customctrl_addbutton"
+                android:gravity="center_horizontal"
+                android:paddingVertical="@dimen/_12sdp"
+                android:paddingHorizontal="@dimen/_8sdp"
+                app:ripple_for_text="true"/>
 
-                <com.movtery.zalithlauncher.ui.view.AnimTextView
-                    android:id="@+id/add_button"
-                    android:layout_width="0dp"
-                    android:layout_height="@dimen/_76sdp"
-                    android:layout_marginEnd="@dimen/_4sdp"
-                    android:layout_weight="1"
-                    android:background="@drawable/vortex_action_tile"
-                    android:drawablePadding="@dimen/_4sdp"
-                    android:drawableTop="@drawable/ic_vortex_add"
-                    android:gravity="center"
-                    android:padding="@dimen/_4sdp"
-                    android:text="@string/customctrl_addbutton"
-                    android:textColor="@color/primary_text"
-                    android:textSize="@dimen/_8ssp"
-                    app:drawableTint="@color/vortex_accent"
-                    app:ripple_for_text="true" />
+            <com.movtery.zalithlauncher.ui.view.AnimTextView
+                android:id="@+id/add_drawer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:background="@drawable/background_item"
+                android:text="@string/customctrl_addbutton_drawer"
+                android:gravity="center_horizontal"
+                android:paddingVertical="@dimen/_12sdp"
+                android:paddingHorizontal="@dimen/_8sdp"
+                app:ripple_for_text="true"/>
 
-                <com.movtery.zalithlauncher.ui.view.AnimTextView
-                    android:id="@+id/add_drawer"
-                    android:layout_width="0dp"
-                    android:layout_height="@dimen/_76sdp"
-                    android:layout_marginHorizontal="@dimen/_4sdp"
-                    android:layout_weight="1"
-                    android:background="@drawable/vortex_action_tile"
-                    android:drawablePadding="@dimen/_4sdp"
-                    android:drawableTop="@drawable/ic_vortex_drawer"
-                    android:gravity="center"
-                    android:padding="@dimen/_4sdp"
-                    android:text="@string/customctrl_addbutton_drawer"
-                    android:textColor="@color/primary_text"
-                    android:textSize="@dimen/_8ssp"
-                    app:drawableTint="@color/vortex_accent_secondary"
-                    app:ripple_for_text="true" />
-
-                <com.movtery.zalithlauncher.ui.view.AnimTextView
-                    android:id="@+id/add_joystick"
-                    android:layout_width="0dp"
-                    android:layout_height="@dimen/_76sdp"
-                    android:layout_marginStart="@dimen/_4sdp"
-                    android:layout_weight="1"
-                    android:background="@drawable/vortex_action_tile"
-                    android:drawablePadding="@dimen/_4sdp"
-                    android:drawableTop="@drawable/ic_vortex_joystick"
-                    android:gravity="center"
-                    android:padding="@dimen/_4sdp"
-                    android:text="@string/customctrl_addbutton_joystick"
-                    android:textColor="@color/primary_text"
-                    android:textSize="@dimen/_8ssp"
-                    app:drawableTint="@color/vortex_accent"
-                    app:ripple_for_text="true" />
-            </LinearLayout>
+            <com.movtery.zalithlauncher.ui.view.AnimTextView
+                android:id="@+id/add_joystick"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:background="@drawable/background_item"
+                android:text="@string/customctrl_addbutton_joystick"
+                android:gravity="center_horizontal"
+                android:paddingVertical="@dimen/_12sdp"
+                android:paddingHorizontal="@dimen/_8sdp"
+                app:ripple_for_text="true"/>
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_6sdp"
-                android:letterSpacing="0.12"
-                android:paddingHorizontal="@dimen/_4sdp"
-                android:paddingVertical="@dimen/_4sdp"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:textStyle="bold"
+                android:textColor="@color/black_or_white"
+                android:text="@string/generic_save"/>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_1sdp"
+                android:background="@color/text_background_fill"/>
+
+            <com.movtery.zalithlauncher.ui.view.AnimTextView
+                android:id="@+id/load"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:background="@drawable/background_item"
+                android:text="@string/generic_load"
+                android:gravity="center_horizontal"
+                android:paddingVertical="@dimen/_12sdp"
+                android:paddingHorizontal="@dimen/_8sdp"
+                app:ripple_for_text="true"/>
+
+            <com.movtery.zalithlauncher.ui.view.AnimTextView
+                android:id="@+id/save"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:background="@drawable/background_item"
                 android:text="@string/generic_save"
-                android:textColor="@color/vortex_text_muted"
-                android:textSize="@dimen/_8ssp" />
+                android:gravity="center_horizontal"
+                android:paddingVertical="@dimen/_12sdp"
+                android:paddingHorizontal="@dimen/_8sdp"
+                app:ripple_for_text="true"/>
 
-            <LinearLayout
+            <com.movtery.zalithlauncher.ui.view.AnimTextView
+                android:id="@+id/save_and_exit"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal">
+                android:layout_marginTop="@dimen/_8sdp"
+                android:background="@drawable/background_item"
+                android:text="@string/global_save_and_exit"
+                android:gravity="center_horizontal"
+                android:paddingVertical="@dimen/_12sdp"
+                android:paddingHorizontal="@dimen/_8sdp"
+                app:ripple_for_text="true"/>
 
-                <com.movtery.zalithlauncher.ui.view.AnimTextView
-                    android:id="@+id/load"
-                    android:layout_width="0dp"
-                    android:layout_height="@dimen/_70sdp"
-                    android:layout_marginEnd="@dimen/_4sdp"
-                    android:layout_weight="1"
-                    android:background="@drawable/vortex_action_tile"
-                    android:drawablePadding="@dimen/_4sdp"
-                    android:drawableTop="@drawable/ic_vortex_load"
-                    android:gravity="center"
-                    android:padding="@dimen/_4sdp"
-                    android:text="@string/generic_load"
-                    android:textColor="@color/primary_text"
-                    android:textSize="@dimen/_8ssp"
-                    app:drawableTint="@color/vortex_accent"
-                    app:ripple_for_text="true" />
+            <com.movtery.zalithlauncher.ui.view.AnimTextView
+                android:id="@+id/save_and_export"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:background="@drawable/background_item"
+                android:text="@string/customctrl_export"
+                android:gravity="center_horizontal"
+                android:paddingVertical="@dimen/_12sdp"
+                android:paddingHorizontal="@dimen/_8sdp"
+                app:ripple_for_text="true"/>
 
-                <com.movtery.zalithlauncher.ui.view.AnimTextView
-                    android:id="@+id/save"
-                    android:layout_width="0dp"
-                    android:layout_height="@dimen/_70sdp"
-                    android:layout_marginHorizontal="@dimen/_4sdp"
-                    android:layout_weight="1"
-                    android:background="@drawable/vortex_action_tile"
-                    android:drawablePadding="@dimen/_4sdp"
-                    android:drawableTop="@drawable/ic_vortex_save"
-                    android:gravity="center"
-                    android:padding="@dimen/_4sdp"
-                    android:text="@string/generic_save"
-                    android:textColor="@color/primary_text"
-                    android:textSize="@dimen/_8ssp"
-                    app:drawableTint="@color/vortex_accent_secondary"
-                    app:ripple_for_text="true" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:textStyle="bold"
+                android:textColor="@color/black_or_white"
+                android:text="@string/pedit_control"/>
 
-                <com.movtery.zalithlauncher.ui.view.AnimTextView
-                    android:id="@+id/save_and_exit"
-                    android:layout_width="0dp"
-                    android:layout_height="@dimen/_70sdp"
-                    android:layout_marginHorizontal="@dimen/_4sdp"
-                    android:layout_weight="1"
-                    android:background="@drawable/vortex_action_tile"
-                    android:drawablePadding="@dimen/_4sdp"
-                    android:drawableTop="@drawable/ic_vortex_export"
-                    android:gravity="center"
-                    android:padding="@dimen/_4sdp"
-                    android:text="@string/global_save_and_exit"
-                    android:textColor="@color/primary_text"
-                    android:textSize="@dimen/_8ssp"
-                    app:drawableTint="@color/vortex_accent"
-                    app:ripple_for_text="true" />
-
-                <com.movtery.zalithlauncher.ui.view.AnimTextView
-                    android:id="@+id/save_and_export"
-                    android:layout_width="0dp"
-                    android:layout_height="@dimen/_70sdp"
-                    android:layout_marginStart="@dimen/_4sdp"
-                    android:layout_weight="1"
-                    android:background="@drawable/vortex_action_tile"
-                    android:drawablePadding="@dimen/_4sdp"
-                    android:drawableTop="@drawable/ic_vortex_export"
-                    android:gravity="center"
-                    android:padding="@dimen/_4sdp"
-                    android:text="@string/customctrl_export"
-                    android:textColor="@color/primary_text"
-                    android:textSize="@dimen/_8ssp"
-                    app:drawableTint="@color/vortex_accent_secondary"
-                    app:ripple_for_text="true" />
-            </LinearLayout>
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_1sdp"
+                android:background="@color/text_background_fill"/>
 
             <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
                 android:id="@+id/snapping_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
-                android:background="@drawable/vortex_action_tile"
-                android:padding="@dimen/_10sdp"
+                android:background="@drawable/background_item"
+                android:padding="@dimen/_8sdp"
                 app:ripple_for_relative="true">
 
                 <TextView
@@ -199,10 +164,9 @@
                     android:layout_centerVertical="true"
                     android:layout_alignParentStart="true"
                     android:layout_marginEnd="@dimen/_8sdp"
-                    android:layout_toStartOf="@id/snapping"
+                    android:layout_toStartOf="@+id/snapping"
                     android:text="@string/controls_settings_button_snapping"
-                    android:textColor="@color/primary_text"
-                    android:textSize="@dimen/_10ssp" />
+                    android:textColor="@color/black_or_white" />
 
                 <Switch
                     android:id="@+id/snapping"
@@ -217,98 +181,94 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
-                android:background="@drawable/vortex_action_tile"
-                android:orientation="vertical"
-                android:padding="@dimen/_8sdp">
+                android:orientation="vertical">
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/controls_settings_button_snapping_distance"
-                    android:textColor="@color/vortex_text_muted"
-                    android:textSize="@dimen/_8ssp" />
+                    android:text="@string/controls_settings_button_snapping_distance"/>
 
-                <LinearLayout
+                <RelativeLayout
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
+                    android:layout_height="wrap_content">
 
-                    <com.movtery.zalithlauncher.ui.view.AnimTextView
+                    <TextView
                         android:id="@+id/snapping_distance_remove"
-                        android:layout_width="@dimen/_32sdp"
-                        android:layout_height="@dimen/_32sdp"
-                        android:background="@drawable/vortex_action_tile_selected"
-                        android:gravity="center"
-                        android:text="−"
-                        android:textColor="@color/vortex_accent_secondary"
-                        android:textSize="@dimen/_16ssp"
+                        android:layout_width="@dimen/_16sdp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_8sdp"
+                        android:layout_marginEnd="@dimen/_4sdp"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:gravity="center_horizontal"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:text="-"
+                        android:textSize="@dimen/_16sdp"
                         tools:ignore="HardcodedText" />
 
                     <SeekBar
                         android:id="@+id/snapping_distance"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginHorizontal="@dimen/_6sdp"
-                        android:layout_weight="1"
-                        android:max="30" />
+                        android:layout_marginTop="@dimen/_8sdp"
+                        android:layout_centerVertical="true"
+                        android:layout_toEndOf="@id/snapping_distance_remove"
+                        android:layout_toStartOf="@id/snapping_distance_add"
+                        android:max="30"/>
 
-                    <com.movtery.zalithlauncher.ui.view.AnimTextView
+                    <TextView
                         android:id="@+id/snapping_distance_add"
-                        android:layout_width="@dimen/_32sdp"
-                        android:layout_height="@dimen/_32sdp"
-                        android:background="@drawable/vortex_action_tile_selected"
-                        android:gravity="center"
+                        android:layout_width="@dimen/_16sdp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="@dimen/_4sdp"
+                        android:layout_centerVertical="true"
+                        android:layout_toStartOf="@id/snapping_distance_value"
+                        android:gravity="center_horizontal"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
                         android:text="+"
-                        android:textColor="@color/vortex_accent_secondary"
-                        android:textSize="@dimen/_16ssp"
+                        android:textSize="@dimen/_16sdp"
                         tools:ignore="HardcodedText" />
 
                     <TextView
                         android:id="@+id/snapping_distance_value"
-                        android:layout_width="@dimen/_48sdp"
-                        android:layout_height="@dimen/_32sdp"
-                        android:layout_marginStart="@dimen/_6sdp"
-                        android:background="@drawable/vortex_action_tile_selected"
-                        android:gravity="center"
-                        android:textColor="@color/primary_text"
-                        android:textSize="@dimen/_9ssp"
-                        tools:text="0" />
-                </LinearLayout>
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="@dimen/_8sdp"
+                        android:layout_centerVertical="true"
+                        android:layout_alignParentEnd="true"
+                        android:background="@drawable/background_text"
+                        tools:text="0"/>
+
+                </RelativeLayout>
+
             </LinearLayout>
 
             <com.movtery.zalithlauncher.ui.view.AnimTextView
                 android:id="@+id/select_default"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/_58sdp"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
-                android:background="@drawable/vortex_action_tile"
-                android:drawablePadding="@dimen/_8sdp"
-                android:drawableStart="@drawable/ic_vortex_default"
-                android:gravity="center_vertical"
-                android:paddingHorizontal="@dimen/_10sdp"
+                android:background="@drawable/background_item"
                 android:text="@string/customctrl_selectdefault"
-                android:textColor="@color/primary_text"
-                android:textSize="@dimen/_10ssp"
-                app:drawableTint="@color/vortex_accent_secondary"
-                app:ripple_for_text="true" />
+                android:gravity="center_horizontal"
+                android:paddingVertical="@dimen/_12sdp"
+                android:paddingHorizontal="@dimen/_8sdp"
+                app:ripple_for_text="true"/>
 
             <com.movtery.zalithlauncher.ui.view.AnimTextView
                 android:id="@+id/exit"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/_58sdp"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
-                android:layout_marginBottom="@dimen/_4sdp"
-                android:background="@drawable/vortex_action_tile_selected"
-                android:drawablePadding="@dimen/_8sdp"
-                android:drawableStart="@drawable/ic_vortex_exit"
-                android:gravity="center_vertical"
-                android:paddingHorizontal="@dimen/_10sdp"
+                android:background="@drawable/background_item"
                 android:text="@string/customctrl_editor_exit"
-                android:textColor="@color/primary_text"
-                android:textSize="@dimen/_10ssp"
-                app:drawableTint="@color/vortex_accent"
-                app:ripple_for_text="true" />
+                android:gravity="center_horizontal"
+                android:paddingVertical="@dimen/_12sdp"
+                android:paddingHorizontal="@dimen/_8sdp"
+                app:ripple_for_text="true"/>
+
         </LinearLayout>
+
     </ScrollView>
+
 </LinearLayout>

@@ -1,33 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Vortex Launcher -->
-    <string name="vortex_tagline" translatable="false">MINECRAFT, REIMAGINED.</string>
-    <string name="vortex_app_name" translatable="false">VORTEX LAUNCHER</string>
-    <string name="vortex_manage" translatable="false">MANAGE</string>
-    <string name="vortex_home" translatable="false">Home</string>
-    <string name="vortex_nav_minecraft" translatable="false">Minecraft</string>
-    <string name="vortex_nav_mods" translatable="false">Mods</string>
-    <string name="vortex_nav_textures" translatable="false">Textures</string>
-    <string name="vortex_nav_settings" translatable="false">Settings</string>
-    <string name="vortex_nav_about" translatable="false">About</string>
-    <string name="vortex_java_edition" translatable="false">MINECRAFT</string>
-    <string name="vortex_java_subtitle" translatable="false">JAVA EDITION</string>
-    <string name="vortex_ready" translatable="false">READY TO PLAY</string>
-    <string name="vortex_setup_required" translatable="false">SETUP REQUIRED</string>
-    <string name="vortex_launch_game" translatable="false">LAUNCH GAME</string>
-    <string name="vortex_launch_hint" translatable="false">Your next world is one tap away.</string>
-    <string name="vortex_add_runtime" translatable="false">Add Runtime</string>
-    <string name="vortex_manage_mods" translatable="false">Manage Mods</string>
-    <string name="vortex_manage_files" translatable="false">Manage Files</string>
-    <string name="vortex_news" translatable="false">MINECRAFT NEWS</string>
-    <string name="vortex_news_loading" translatable="false">Loading the latest from Minecraft…</string>
-    <string name="vortex_news_unavailable" translatable="false">News is unavailable right now. Tap to retry.</string>
-    <string name="vortex_view_all" translatable="false">VIEW ALL</string>
-    <string name="vortex_import_mod" translatable="false">Import Mod</string>
-    <string name="vortex_share_logs" translatable="false">Share Logs</string>
-    <string name="vortex_more_tools" translatable="false">MORE TOOLS</string>
-    <string name="vortex_vanilla" translatable="false">VANILLA</string>
-    <string name="vortex_fabric" translatable="false">FABRIC</string>
     <string name="vortex_quick_launch_title" translatable="false">Quick Launch</string>
     <string name="vortex_quick_launch_summary" translatable="false">Reuse a valid Microsoft token and verified game files. Turn off for a fresh sign-in and full file check.</string>
     <string name="vortex_fast_launch_title" translatable="false">Fast Launch</string>
@@ -38,26 +11,9 @@
     <string name="vortex_preset_applied" translatable="false">Control preset applied</string>
     <string name="vortex_sustained_title" translatable="false">Sustained Performance</string>
     <string name="vortex_sustained_summary" translatable="false">Request sustained GPU/CPU performance on supported devices to reduce FPS drops during long sessions.</string>
-    <string name="vortex_background_title" translatable="false">Launcher Background</string>
-    <string name="vortex_background_summary" translatable="false">Choose a built-in VORTEX wallpaper or add your own image.</string>
-    <string name="vortex_background_vortex" translatable="false">VORTEX Landscape</string>
-    <string name="vortex_background_grid" translatable="false">Carbon Grid</string>
-    <string name="vortex_background_solid" translatable="false">Pure Black</string>
     <string name="vortex_controls_title" translatable="false">Control Layout</string>
     <string name="vortex_controls_summary" translatable="false">Choose a preset or open the control editor.</string>
-    <string name="vortex_controls_presets" translatable="false">Mojo / Velocity / Default</string>
     <string name="vortex_controls_edit" translatable="false">Edit Control Layout</string>
-    <string name="vortex_mojo_layout" translatable="false">Mojo Touch</string>
-    <string name="vortex_velocity_layout" translatable="false">VORTEX Velocity</string>
-    <string name="vortex_default_layout" translatable="false">Classic Controls</string>
-    <string name="vortex_command_center" translatable="false">COMMAND CENTER</string>
-    <string name="vortex_quick_tools" translatable="false">QUICK TOOLS</string>
-    <string name="vortex_quick_versions" translatable="false">VERSIONS</string>
-    <string name="vortex_player_profile" translatable="false">PLAYER PROFILE</string>
-    <string name="vortex_system_online" translatable="false">SYSTEM ONLINE</string>
-    <string name="vortex_hero_desc" translatable="false">One command deck for versions, mod loaders, controls and every world you are about to enter.</string>
-    <string name="vortex_skin_pack_desc" translatable="false">Five original identities. Select a skin or import your own PNG.</string>
-    <string name="vortex_open_skin_pack" translatable="false">OPEN SKIN PACK</string>
     <string name="vortex_select_skin" translatable="false">SELECT A VORTEX SKIN</string>
     <string name="vortex_skin_verdant" translatable="false">Verdant</string>
     <string name="vortex_skin_obsidian" translatable="false">Obsidian</string>
@@ -729,13 +685,10 @@
     <string name="splash_screen_apply">Agree and Install</string>
     <!-- About -->
     <string name="about_tab">About %s</string>
-    <string name="about_dec1">%s is an independent Minecraft: Java Edition launcher built for a focused, premium Android experience.</string>
+    <string name="about_dec1">%s is a Minecraft launcher based on PojavLauncher that allows Minecraft: Java Edition to run on Android devices.</string>
     <string name="about_dec2">%s focuses on optimizing user experience, redesigning the application interface, and adding more practical features, aiming to lower the barriers to play and let more people enjoy the fun of Minecraft easily.</string>
     <string name="about_dec3">%s uses the GPL 3.0 open-source license, which is "viral." Any code that uses, modifies, or derives from GPL libraries or software must also adopt the GPL license for open sourcing. If you intend to distribute this software, please comply with the relevant provisions of the GPL 3.0 open-source license.</string>
-    <string name="about_vortex_desc">Original VORTEX visual identity, flat geometric artwork and a focused landscape interface.</string>
-    <string name="about_vortex_skins_desc">Five built-in player identities plus local PNG import and CustomSkinLoader synchronization.</string>
-    <string name="about_vortex_discord_desc">Optional Discord Rich Presence shows the Minecraft version you are playing when configured.</string>
-    <string name="about_contributors">Built for VORTEX players:</string>
+    <string name="about_contributors">Contributors and Acknowledgements:</string>
     <string name="about_sponsors">Acknowledgements to Sponsors:</string>
     <string name="about_sponsors_list">View Sponsors List</string>
     <string name="about_sponsors_desc">The following are all the sponsors who support the development, thank you very much!</string>

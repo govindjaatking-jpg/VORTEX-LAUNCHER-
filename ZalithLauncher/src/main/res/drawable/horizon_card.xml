@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Horizon settings card: rounded dark violet-black surface. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners android:radius="@dimen/_16sdp" />
+    <solid android:color="@color/horizon_card" />
+</shape>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Horizon Launcher settings palette: Material You dark violet-black. -->
+<resources>
+    <color name="horizon_bg">#0D0C14</color>
+    <color name="horizon_card">#171622</color>
+    <color name="horizon_pill">#252336</color>
+    <color name="horizon_active">#5B4898</color>
+    <color name="horizon_accent">#9A7BFF</color>
+    <color name="horizon_text">#FFFFFF</color>
+    <color name="horizon_text_muted">#A5A3B8</color>
+    <color name="horizon_divider">#2B2937</color>
+</resources>

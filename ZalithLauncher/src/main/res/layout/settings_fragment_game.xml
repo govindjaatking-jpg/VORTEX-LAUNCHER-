@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:background="@color/horizon_bg"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -16,7 +17,7 @@
             android:id="@+id/version_category"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/background_card"
+            android:background="@drawable/horizon_card"
             android:orientation="vertical"
             android:paddingHorizontal="@dimen/_2sdp"
             android:paddingVertical="@dimen/_12sdp">
@@ -27,7 +28,7 @@
                 android:layout_marginHorizontal="@dimen/_12sdp"
                 android:text="@string/setting_category_version"
                 android:letterSpacing="0.12"
-                android:textColor="@color/settings_category"
+                android:textColor="@color/horizon_accent"
                 android:textSize="@dimen/_10ssp"
                 android:textStyle="bold" />
 
@@ -46,12 +47,13 @@
                     android:layout_marginEnd="@dimen/_8sdp"
                     android:layout_toStartOf="@+id/version_isolation"
                     android:text="@string/setting_version_isolation_title"
-                    android:textColor="@color/black_or_white" />
+                    android:textColor="@color/horizon_text" />
 
                 <TextView
                     android:id="@+id/version_isolation_summary"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:textColor="@color/horizon_text_muted"
                     android:layout_below="@+id/version_isolation_title"
                     android:layout_alignParentStart="true"
                     android:layout_marginEnd="@dimen/_8sdp"
@@ -80,12 +82,13 @@
                     android:layout_alignParentStart="true"
                     android:layout_alignParentEnd="true"
                     android:text="@string/setting_version_custom_info_title"
-                    android:textColor="@color/black_or_white" />
+                    android:textColor="@color/horizon_text" />
 
                 <TextView
                     android:id="@+id/versionCustomInfo_summary"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:textColor="@color/horizon_text_muted"
                     android:layout_below="@+id/versionCustomInfo_title"
                     android:layout_alignParentStart="true"
                     android:layout_alignParentEnd="true"
@@ -108,7 +111,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_12sdp"
-            android:background="@drawable/background_card"
+            android:background="@drawable/horizon_card"
             android:orientation="vertical"
             android:paddingHorizontal="@dimen/_2sdp"
             android:paddingVertical="@dimen/_12sdp">
@@ -119,7 +122,7 @@
                 android:layout_marginHorizontal="@dimen/_12sdp"
                 android:text="@string/setting_category_language"
                 android:letterSpacing="0.12"
-                android:textColor="@color/settings_category"
+                android:textColor="@color/horizon_accent"
                 android:textSize="@dimen/_10ssp"
                 android:textStyle="bold" />
 
@@ -138,12 +141,13 @@
                     android:layout_marginEnd="@dimen/_8sdp"
                     android:layout_toStartOf="@+id/autoSetGameLanguage"
                     android:text="@string/setting_set_game_language_title"
-                    android:textColor="@color/black_or_white" />
+                    android:textColor="@color/horizon_text" />
 
                 <TextView
                     android:id="@+id/autoSetGameLanguage_summary"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:textColor="@color/horizon_text_muted"
                     android:layout_below="@+id/autoSetGameLanguage_title"
                     android:layout_alignParentStart="true"
                     android:layout_marginEnd="@dimen/_8sdp"
@@ -174,12 +178,13 @@
                     android:layout_marginEnd="@dimen/_8sdp"
                     android:layout_toStartOf="@+id/gameLanguageOverridden"
                     android:text="@string/setting_set_game_language_overridden_title"
-                    android:textColor="@color/black_or_white" />
+                    android:textColor="@color/horizon_text" />
 
                 <TextView
                     android:id="@+id/gameLanguageOverridden_summary"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:textColor="@color/horizon_text_muted"
                     android:layout_below="@+id/gameLanguageOverridden_title"
                     android:layout_alignParentStart="true"
                     android:layout_marginEnd="@dimen/_8sdp"
@@ -208,7 +213,7 @@
                     android:layout_alignParentStart="true"
                     android:layout_alignParentEnd="true"
                     android:text="@string/setting_set_game_language_list"
-                    android:textColor="@color/black_or_white" />
+                    android:textColor="@color/horizon_text" />
 
                 <TextView
                     android:id="@+id/setGameLanguage_value"
@@ -227,7 +232,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_12sdp"
-            android:background="@drawable/background_card"
+            android:background="@drawable/horizon_card"
             android:orientation="vertical"
             android:paddingHorizontal="@dimen/_2sdp"
             android:paddingVertical="@dimen/_12sdp">
@@ -238,7 +243,7 @@
                 android:layout_marginHorizontal="@dimen/_12sdp"
                 android:text="@string/setting_category_java_tweaks"
                 android:letterSpacing="0.12"
-                android:textColor="@color/settings_category"
+                android:textColor="@color/horizon_accent"
                 android:textSize="@dimen/_10ssp"
                 android:textStyle="bold" />
 
@@ -256,12 +261,13 @@
                     android:layout_alignParentStart="true"
                     android:layout_alignParentEnd="true"
                     android:text="@string/setting_java_multirt_title"
-                    android:textColor="@color/black_or_white" />
+                    android:textColor="@color/horizon_text" />
 
                 <TextView
                     android:id="@+id/install_jre_summary"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:textColor="@color/horizon_text_muted"
                     android:layout_below="@+id/install_jre_title"
                     android:layout_alignParentStart="true"
                     android:layout_alignParentEnd="true"
@@ -282,12 +288,13 @@
                     android:layout_alignParentStart="true"
                     android:layout_alignParentEnd="true"
                     android:text="@string/setting_java_select_runtime_title"
-                    android:textColor="@color/black_or_white" />
+                    android:textColor="@color/horizon_text" />
 
                 <TextView
                     android:id="@+id/selectRuntimeMode_summary"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:textColor="@color/horizon_text_muted"
                     android:layout_below="@+id/selectRuntimeMode_title"
                     android:layout_alignParentStart="true"
                     android:layout_alignParentEnd="true"
@@ -317,12 +324,13 @@
                     android:layout_alignParentStart="true"
                     android:layout_alignParentEnd="true"
                     android:text="@string/setting_java_args_title"
-                    android:textColor="@color/black_or_white" />
+                    android:textColor="@color/horizon_text" />
 
                 <TextView
                     android:id="@+id/javaArgs_summary"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:textColor="@color/horizon_text_muted"
                     android:layout_below="@+id/javaArgs_title"
                     android:layout_alignParentStart="true"
                     android:layout_alignParentEnd="true"
@@ -353,12 +361,13 @@
                     android:layout_marginHorizontal="@dimen/_12sdp"
                     android:layout_marginTop="@dimen/_12sdp"
                     android:text="@string/setting_java_memory_title"
-                    android:textColor="@color/black_or_white" />
+                    android:textColor="@color/horizon_text" />
 
                 <TextView
                     android:id="@+id/allocation_summary"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:textColor="@color/horizon_text_muted"
                     android:layout_below="@+id/allocation_title"
                     android:layout_alignParentStart="true"
                     android:layout_alignParentEnd="true"
@@ -410,12 +419,13 @@
                     android:layout_marginEnd="@dimen/_8sdp"
                     android:layout_toStartOf="@+id/java_sandbox"
                     android:text="@string/setting_java_sandbox_title"
-                    android:textColor="@color/black_or_white" />
+                    android:textColor="@color/horizon_text" />
 
                 <TextView
                     android:id="@+id/java_sandbox_summary"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:textColor="@color/horizon_text_muted"
                     android:layout_below="@+id/java_sandbox_title"
                     android:layout_alignParentStart="true"
                     android:layout_marginEnd="@dimen/_8sdp"
@@ -437,7 +447,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_12sdp"
-            android:background="@drawable/background_card"
+            android:background="@drawable/horizon_card"
             android:orientation="vertical"
             android:paddingHorizontal="@dimen/_2sdp"
             android:paddingVertical="@dimen/_12sdp">
@@ -448,7 +458,7 @@
                 android:layout_marginHorizontal="@dimen/_12sdp"
                 android:text="@string/setting_category_game_menu"
                 android:letterSpacing="0.12"
-                android:textColor="@color/settings_category"
+                android:textColor="@color/horizon_accent"
                 android:textSize="@dimen/_10ssp"
                 android:textStyle="bold" />
 
@@ -467,12 +477,13 @@
                     android:layout_marginEnd="@dimen/_8sdp"
                     android:layout_toStartOf="@+id/gameMenuShowMemory"
                     android:text="@string/setting_game_menu_show_memory_title"
-                    android:textColor="@color/black_or_white" />
+                    android:textColor="@color/horizon_text" />
 
                 <TextView
                     android:id="@+id/gameMenuShowMemory_summary"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:textColor="@color/horizon_text_muted"
                     android:layout_below="@+id/gameMenuShowMemory_title"
                     android:layout_alignParentStart="true"
                     android:layout_marginEnd="@dimen/_8sdp"
@@ -502,12 +513,13 @@
                     android:layout_marginEnd="@dimen/_8sdp"
                     android:layout_toStartOf="@+id/gameMenuShowFPS"
                     android:text="@string/setting_game_menu_show_fps_title"
-                    android:textColor="@color/black_or_white" />
+                    android:textColor="@color/horizon_text" />
 
                 <TextView
                     android:id="@+id/gameMenuShowFPS_summary"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:textColor="@color/horizon_text_muted"
                     android:layout_below="@+id/gameMenuShowFPS_title"
                     android:layout_alignParentStart="true"
                     android:layout_marginEnd="@dimen/_8sdp"
@@ -536,12 +548,13 @@
                     android:layout_alignParentStart="true"
                     android:layout_alignParentEnd="true"
                     android:text="@string/setting_game_menu_memory_text_title"
-                    android:textColor="@color/black_or_white" />
+                    android:textColor="@color/horizon_text" />
 
                 <TextView
                     android:id="@+id/gameMenuMemoryText_summary"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:textColor="@color/horizon_text_muted"
                     android:layout_below="@+id/gameMenuMemoryText_title"
                     android:layout_alignParentStart="true"
                     android:layout_alignParentEnd="true"
@@ -571,7 +584,7 @@
                     android:layout_alignParentStart="true"
                     android:layout_alignParentEnd="true"
                     android:text="@string/setting_game_menu_location_title"
-                    android:textColor="@color/black_or_white" />
+                    android:textColor="@color/horizon_text" />
 
                 <TextView
                     android:id="@+id/gameMenuLocation_value"
@@ -598,12 +611,13 @@
                     android:layout_marginHorizontal="@dimen/_12sdp"
                     android:layout_marginTop="@dimen/_12sdp"
                     android:text="@string/setting_game_menu_info_refresh_rate_title"
-                    android:textColor="@color/black_or_white" />
+                    android:textColor="@color/horizon_text" />
 
                 <TextView
                     android:id="@+id/gameMenuInfoRefreshRate_summary"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:textColor="@color/horizon_text_muted"
                     android:layout_below="@+id/gameMenuInfoRefreshRate_title"
                     android:layout_alignParentStart="true"
                     android:layout_alignParentEnd="true"
@@ -647,12 +661,13 @@
                     android:layout_marginHorizontal="@dimen/_12sdp"
                     android:layout_marginTop="@dimen/_12sdp"
                     android:text="@string/setting_game_menu_alpha_title"
-                    android:textColor="@color/black_or_white" />
+                    android:textColor="@color/horizon_text" />
 
                 <TextView
                     android:id="@+id/gameMenuAlpha_summary"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:textColor="@color/horizon_text_muted"
                     android:layout_below="@+id/gameMenuAlpha_title"
                     android:layout_alignParentStart="true"
                     android:layout_alignParentEnd="true"

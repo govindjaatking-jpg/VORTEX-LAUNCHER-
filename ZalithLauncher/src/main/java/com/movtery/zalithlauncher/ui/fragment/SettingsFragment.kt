@@ -40,10 +40,10 @@ class SettingsFragment : FragmentWithAnim(R.layout.fragment_settings) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         initViewPager()
 
-        binding.settingsTab.observeIndexChange { _, toIndex, reselect, fromUser ->
-            if (reselect) return@observeIndexChange
-            if (fromUser) binding.settingsViewpager.setCurrentItem(toIndex, false)
+        categoryViews().forEachIndexed { index, category ->
+            category.setOnClickListener { binding.settingsViewpager.setCurrentItem(index, false) }
         }
+        onFragmentSelect(binding.settingsViewpager.currentItem)
     }
 
     override fun onResume() {
@@ -67,8 +67,13 @@ class SettingsFragment : FragmentWithAnim(R.layout.fragment_settings) {
         }
     }
 
+    private fun categoryViews(): List<View> = listOf(
+        binding.categoryVideo, binding.categoryControl, binding.categoryGame,
+        binding.categoryLauncher, binding.categoryExperimental
+    )
+
     private fun onFragmentSelect(position: Int) {
-        binding.settingsTab.onPageSelected(position)
+        categoryViews().forEachIndexed { index, view -> view.isSelected = index == position }
     }
 
     override fun slideIn(animPlayer: AnimPlayer) {

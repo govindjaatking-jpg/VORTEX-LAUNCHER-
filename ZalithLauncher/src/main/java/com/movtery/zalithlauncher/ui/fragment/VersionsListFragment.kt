@@ -137,11 +137,7 @@ class VersionsListFragment : FragmentWithAnim(R.layout.fragment_versions_list) {
                 layoutAnimation = LayoutAnimationController(
                     AnimationUtils.loadAnimation(view.context, R.anim.fade_downwards)
                 )
-                layoutManager = LinearLayoutManager(
-                    requireContext(),
-                    if (resources.getBoolean(R.bool.portrait_layout)) LinearLayoutManager.HORIZONTAL else LinearLayoutManager.VERTICAL,
-                    false
-                )
+                layoutManager = LinearLayoutManager(requireContext())
                 this.adapter = profilePathAdapter
             }
 

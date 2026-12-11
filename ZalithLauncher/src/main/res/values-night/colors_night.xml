@@ -1,59 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- VORTEX Night: OLED black, electric lime, high-contrast text. -->
-    <color name="black_or_white">#F2F7EF</color>
-    <color name="background_app">#050706</color>
-    <color name="background_app_error">#2A1114</color>
-    <color name="background_overlay">#0C110D</color>
-    <color name="background_status_bar">#050706</color>
-    <color name="background_menu_top">#F2050706</color>
-    <color name="background_menu_top_error">#5A211B</color>
-    <color name="background_menu_element">#9BFF3D</color>
-    <color name="background_ripple_effect">#9BFF3D</color>
-    <color name="button_background">#111812</color>
-    <color name="button_background_selected">#22321A</color>
-    <color name="dialog_background">#0C110D</color>
-    <color name="menu_bar">#F2050706</color>
-    <color name="menu_bar_text">#F2F7EF</color>
-    <color name="menu_overlay">#F2050706</color>
-    <color name="menu_progress">#9BFF3D</color>
-    <color name="background_item">#101611</color>
-    <color name="background_item_selected">#22321A</color>
-    <color name="background_item_disabled">#0A0E0B</color>
-    <color name="background_sponsor_intermediate">#142016</color>
-    <color name="background_sponsor_advanced">#22321A</color>
-    <color name="edit_box_fill">#101611</color>
-    <color name="edit_box_fill_selected">#22321A</color>
-    <color name="mod_category_fill">#142016</color>
-    <color name="text_background_fill">#101A12</color>
-    <color name="settings_category">#9BFF3D</color>
-    <color name="favorite_color">#9BFF3D</color>
-    <color name="icon_color">#F2F7EF</color>
-    <color name="primary_text">#F2F7EF</color>
-    <color name="vortex_accent">#9BFF3D</color>
-    <color name="vortex_accent_secondary">#66E38A</color>
-    <color name="vortex_text_muted">#A8B5A7</color>
-    <color name="vortex_icon_surface">#111812</color>
-    <color name="vortex_panel_start">#F00D130E</color>
-    <color name="vortex_panel_end">#F00D130E</color>
-    <color name="vortex_stroke">#FF29372A</color>
-    <color name="vortex_stroke_accent">#FF9BFF3D</color>
-    <color name="vortex_launch_text">#081205</color>
-    <color name="vortex_rail_surface">#F2050706</color>
-    <color name="vortex_bg_start">#050706</color>
-    <color name="vortex_bg_center">#0B140D</color>
-    <color name="vortex_bg_end">#071009</color>
-    <color name="vortex_glow_violet">#9BFF3D</color>
-    <color name="vortex_glow_cyan">#66E38A</color>
-    <color name="vortex_sky_top">#050706</color>
-    <color name="vortex_sky_horizon">#0D1A10</color>
-    <color name="vortex_hill_far">#102518</color>
-    <color name="vortex_hill_near">#0A1C11</color>
-    <color name="vortex_grass_top">#16361C</color>
-    <color name="vortex_grass_mid">#0F2814</color>
-    <color name="vortex_dirt">#151B15</color>
-    <color name="vortex_stone">#1B261D</color>
-    <color name="vortex_cloud">#263728</color>
-    <color name="vortex_sun">#274A1D</color>
-    <color name="vortex_top_scrim">#CC050706</color>
+    <color name="black_or_white">#FFFFFF</color>
+
+    <color name="background_app">#181818</color>
+    <color name="background_app_error">#431A1A</color>
+    <color name="background_overlay">#464646</color>
+    <color name="background_status_bar">#242424</color>
+    <color name="background_menu_top">#232323</color>
+    <color name="background_menu_top_error">#E62E0909</color>
+    <color name="background_menu_element">#1F7281</color>
+    <color name="background_ripple_effect">#DCDCDC</color>
+
+    <color name="button_background">#3C3C3C</color>
+    <color name="button_background_selected">#5B5B5B</color>
+    <color name="dialog_background">#232323</color>
+
+    <color name="menu_bar">#555555</color>
+    <color name="menu_overlay">#BE232323</color>
+    <color name="menu_progress">#888888</color>
+
+    <color name="background_item">#BF2E2E2E</color>
+    <color name="background_item_selected">#D8373737</color>
+    <color name="background_item_disabled">#D8452828</color>
+    <color name="background_sponsor_intermediate">#80BD6C2D</color>
+    <color name="background_sponsor_advanced">#80B83C1F</color>
+
+    <color name="edit_box_fill">#4C4C4C</color>
+    <color name="edit_box_fill_selected">#636363</color>
+
+    <color name="mod_category_fill">#804C4C4C</color>
+    <color name="text_background_fill">#B3434343</color>
+
+    <color name="settings_category">#31E2D4</color>
+
+    <color name="icon_color">#FFFFFF</color>
+
+    <color name="primary_text">#FFFFFF</color>
 </resources>
