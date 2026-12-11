@@ -2,7 +2,7 @@ package com.movtery.zalithlauncher.ui.dialog
 
 import android.annotation.SuppressLint
 import android.content.Context
-import android.graphics.Color
+import com.movtery.zalithlauncher.R
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
