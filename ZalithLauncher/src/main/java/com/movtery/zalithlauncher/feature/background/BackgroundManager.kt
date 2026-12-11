@@ -60,7 +60,8 @@ object BackgroundManager {
         callback: CallbackDrawableImageViewTarget.Callback? = null
     ) {
         backgroundView.setImageDrawable(
-            ContextCompat.getDrawable(context, R.color.background_app)
+            ContextCompat.getDrawable(context, if (backgroundType == BackgroundType.MAIN_MENU)
+                R.drawable.vortex_night_background else R.color.background_app)
         )
 
         val backgroundImage = getBackgroundImage(backgroundType) ?: run {
