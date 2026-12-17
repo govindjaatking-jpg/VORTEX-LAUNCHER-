@@ -38,6 +38,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Test and apply VORTEX development overlay
+        run: |
+          python3 -m unittest discover -s vortex/native-runtime/tests -v
+          python3 vortex/native-runtime/apply_overlay.py native-source --check
+          python3 vortex/native-runtime/apply_overlay.py native-source
       - uses: actions/setup-java@v4
         with:
           distribution: temurin

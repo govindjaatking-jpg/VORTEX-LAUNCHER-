@@ -18,3 +18,16 @@ Run **VORTEX native engine validation** manually and select an ABI. It compiles 
 There is deliberately no fake “Rust mode” button or link presented as engine integration.
 
 References: https://github.com/starling-client/starling ; pinned upstream license copies in `upstream-notices/`. Upstream supports build targets ARM64, ARMv7, x86 and x86_64; its architecture notes say 32-bit x86 requires imported prepared resources and hardware support varies.
+
+## Development overlay (not release-ready)
+
+`python3 native-runtime/apply_overlay.py /path/to/pinned-checkout --check` checks without changing files; omit `--check` to apply. This requires the exact pinned Git revision and pristine target files, and validates all replacements before writing anything. A SHA-256 change report is written into the source checkout.
+
+- App identity: `io.github.govindjaatking.vortex.nativeclient` (with the upstream `.preview` suffix in validation builds).
+- Display name: `VORTEX Native (based on Starling)`.
+- Shared folder: `VortexNativePreview`, `VortexNativeDev`, or `VortexNative`, distinct from upstream folders. Java class names, JNI entry points and native library names are deliberately not renamed.
+- Espresso tokens applied to LIGHT, DARK, BLOCKS_LIGHT and BLOCKS_DARK in the Rust shared-theme crate. This is not a claim that every hard-coded game screen has been restyled.
+
+Run `python3 -m unittest discover -s native-runtime/tests -v`. The overlay tests are also run before native compilation in CI. The APK packager derives Android setup colors from this same Rust palette. Package identity changes still need an installed-device lifecycle/provider/file-access test.
+
+The overlay DOES NOT yet replace upstream artwork, login/update endpoints or hosted mod services. Do not package/distribute it as VORTEX yet. Build validation remains library-only, and no binaries are published by this workflow.
