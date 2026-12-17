@@ -1,0 +1,68 @@
+name: VORTEX native engine validation
+on:
+  workflow_dispatch:
+    inputs:
+      abi:
+        description: Architecture to compile (not a compatibility guarantee)
+        type: choice
+        options: [arm64-v8a, armeabi-v7a, x86, x86_64]
+        default: arm64-v8a
+permissions:
+  contents: read
+jobs:
+  native-library:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: vortex
+      - name: Read pinned upstream revision
+        id: upstream
+        run: |
+          python3 - <<'PY'
+          import json, os
+          p = json.load(open('vortex/native-runtime/upstream.json'))
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write('commit=' + p['commit'] + '\n')
+          PY
+      - uses: actions/checkout@v4
+        with:
+          repository: starling-client/starling
+          ref: ${{ steps.upstream.outputs.commit }}
+          path: native-source
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Install Android toolchain
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "build-tools;35.0.0" "platforms;android-36" "ndk;28.2.13676358"
+      - name: Install upstream-pinned Rust and cargo-ndk
+        working-directory: native-source
+        env:
+          ABI: ${{ inputs.abi }}
+        run: |
+          case "$ABI" in
+            arm64-v8a) target=aarch64-linux-android ;;
+            armeabi-v7a) target=armv7-linux-androideabi ;;
+            x86) target=i686-linux-android ;;
+            x86_64) target=x86_64-linux-android ;;
+            *) exit 1 ;;
+          esac
+          bash tools/ci/rustup_install.sh --profile minimal --component rust-src --target "$target"
+          cargo install cargo-ndk --version 3.5.4 --locked
+      - name: Compile native library only — no APK publication
+        working-directory: native-source
+        env:
+          ABI: ${{ inputs.abi }}
+          CARGO_BUILD_JOBS: '2'
+        run: python3 packaging/android/build_apk.py --abi "$ABI" --profile quick --preview --library-only
+      - name: Record scope
+        if: always()
+        run: |
+          echo 'Native compilation experiment only. No VORTEX APK, runtime integration, device compatibility or gameplay validation is implied. Distribution remains blocked on licensing, own identity/services and source publication review.' >> "$GITHUB_STEP_SUMMARY"
