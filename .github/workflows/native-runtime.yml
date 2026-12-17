@@ -5,6 +5,10 @@ on:
     paths: [native-runtime/**, .github/workflows/native-runtime.yml]
   workflow_dispatch:
     inputs:
+      publish_offline_preview:
+        description: Publish explicitly limited offline preview with complete corresponding source
+        type: boolean
+        default: false
       abi:
         description: Architecture to compile (not a compatibility guarantee)
         type: choice
@@ -43,6 +47,7 @@ jobs:
           python3 -m unittest discover -s vortex/native-runtime/tests -v
           python3 vortex/native-runtime/apply_overlay.py native-source --check
           python3 vortex/native-runtime/apply_overlay.py native-source
+          python3 vortex/native-runtime/offline_preview.py native-source
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -70,7 +75,7 @@ jobs:
           ABI: ${{ inputs.abi || 'arm64-v8a' }}
           CARGO_BUILD_JOBS: '2'
         run: python3 packaging/android/build_apk.py --abi "$ABI" --profile quick --preview --library-only
-      - name: Package development APK (not distributed)
+      - name: Package offline preview APK
         working-directory: native-source
         env:
           ABI: ${{ inputs.abi || 'arm64-v8a' }}
@@ -86,7 +91,7 @@ jobs:
           "$TOOLS/apksigner" verify --verbose "$APK"
           "$TOOLS/aapt2" dump badging "$APK" > /tmp/vortex-native-badging.txt
           grep "package: name='io.github.govindjaatking.vortex.nativeclient.preview'" /tmp/vortex-native-badging.txt
-          grep "application-label:'VORTEX Native (based on Starling) Preview'" /tmp/vortex-native-badging.txt
+          grep "application-label:'VORTEX Offline (based on Starling) Preview'" /tmp/vortex-native-badging.txt
           python3 - "$APK" "$ABI" <<'PYCODE'
           import sys, zipfile
           with zipfile.ZipFile(sys.argv[1]) as z:
@@ -94,9 +99,45 @@ jobs:
               assert f'lib/{sys.argv[2]}/libhorizon_android.so' in z.namelist()
               assert 'classes.dex' in z.namelist()
           PYCODE
+          if grep -q 'android.permission.INTERNET' /tmp/vortex-native-badging.txt; then
+            echo 'Offline network permission gate failed'; exit 1
+          fi
+          unzip -l "$APK" | grep 'assets/vortex-notices/LICENSE'
+          mkdir -p deliverables
+          cp "$APK" deliverables/VORTEX-Native-Offline-ARM64.apk
+          cp vortex/native-runtime/OFFLINE-PREVIEW.md deliverables/README.md
+          python3 vortex/native-runtime/package_source.py native-source vortex/native-runtime deliverables/VORTEX-Native-Offline-Source.tar.gz
+          (cd deliverables && sha256sum *.apk *.tar.gz > SHA256SUMS.txt)
           sha256sum "$APK" >> "$GITHUB_STEP_SUMMARY"
           cat /tmp/vortex-native-badging.txt >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: inputs.publish_offline_preview && inputs.abi == 'arm64-v8a'
+        with:
+          name: vortex-native-offline-deliverables
+          path: deliverables/
+          if-no-files-found: error
       - name: Record scope
         if: always()
         run: |
-          echo 'Internal native APK packaging experiment only. No downloadable APK, device compatibility or gameplay validation is implied. Distribution remains blocked on licensing, own identity/services and source publication review.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Offline preview only: runtime internet permission absent. Requires compatible resources prepared from an owned copy. No sign-in/download/multiplayer; device/gameplay testing pending. Full source accompanies publication.' >> "$GITHUB_STEP_SUMMARY"
+
+  publish-offline:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_offline_preview && inputs.abi == 'arm64-v8a'
+    needs: native-library
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: vortex-native-offline-deliverables
+          path: deliverables
+      - name: Publish APK and complete corresponding source together
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          cd deliverables
+          sha256sum -c SHA256SUMS.txt
+          gh release create "vortex-native-offline-${GITHUB_RUN_ID}" *.apk *.tar.gz SHA256SUMS.txt README.md --target "$GITHUB_SHA" --prerelease --title 'VORTEX Native — Offline Test Preview' --notes-file README.md
