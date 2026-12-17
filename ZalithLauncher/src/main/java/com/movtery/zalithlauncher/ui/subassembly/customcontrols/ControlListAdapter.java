@@ -116,7 +116,7 @@ public class ControlListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
             binding.name.setText(text);
 
             //设置文本字体
-            binding.name.setTextColor(Color.rgb(255, 60, 60));
+            binding.name.setTextColor(binding.name.getContext().getColor(R.color.espresso_error));
             binding.name.setTypeface(null, Typeface.BOLD);
             binding.name.setTextSize(14);
         }
@@ -161,7 +161,7 @@ public class ControlListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
 
             //设置高亮
             int color = controlItemBean.isHighlighted ?
-                    Color.rgb(69, 179, 162) :
+                    binding.title.getContext().getColor(R.color.espresso_highlight) :
                     binding.title.getResources().getColor(R.color.primary_text, binding.title.getContext().getTheme());
             binding.title.setTextColor(color);
 

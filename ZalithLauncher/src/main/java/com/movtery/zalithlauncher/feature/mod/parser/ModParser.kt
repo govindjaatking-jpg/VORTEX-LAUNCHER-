@@ -8,6 +8,7 @@ import com.google.gson.reflect.TypeToken
 import com.moandjiezana.toml.Toml
 import com.movtery.zalithlauncher.feature.log.Logging
 import com.movtery.zalithlauncher.feature.version.Version
+import com.movtery.zalithlauncher.setting.AllSettings
 import com.movtery.zalithlauncher.task.Task
 import com.movtery.zalithlauncher.utils.file.FileTools
 import com.movtery.zalithlauncher.utils.path.PathManager
@@ -20,6 +21,7 @@ import java.io.File
 import java.io.FileInputStream
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.ConcurrentLinkedQueue
+import java.util.concurrent.atomic.AtomicBoolean
 import java.util.jar.JarInputStream
 import kotlin.jvm.Throws
 
@@ -36,7 +38,7 @@ class ModParser {
                     return
                 }
             }
-            parserListener.onParseEnded(emptyList())
+            parserListener.onParseEnded(emptyList(), true)
         }
     }
 
@@ -51,6 +53,7 @@ class ModParser {
         val infoCacheFile = File(PathManager.DIR_ADDONS_INFO_CACHE, cacheFileName)
         val modInfoQueue = ConcurrentLinkedQueue<ModInfo>()
         val newCacheMap = ConcurrentHashMap<String, ModInfoCache>()
+        val parseSucceeded = AtomicBoolean(true)
 
         Task.runTask {
             if (modsFolder.isDirectory) {
@@ -69,7 +72,7 @@ class ModParser {
                         val deferredList = batch.map { file ->
                             async(Dispatchers.IO) {
                                 semaphore.withPermit {
-                                    parseModFile(file, files.size, existingCache, newCacheMap, modInfoQueue, listener)
+                                    parseModFile(file, files.size, existingCache, newCacheMap, modInfoQueue, listener, parseSucceeded)
                                 }
                             }
                         }
@@ -79,10 +82,11 @@ class ModParser {
                 }
             }
         }.onThrowable { e ->
+            parseSucceeded.set(false)
             Logging.e("ModParser", "An exception occurred while parsing all mods!", e)
         }.finallyTask {
             persistCache(gson, infoCacheFile, newCacheMap.values.toList())
-            listener.onParseEnded(modInfoQueue.toList())
+            listener.onParseEnded(modInfoQueue.toList(), parseSucceeded.get())
         }.execute()
     }
 
@@ -92,26 +96,51 @@ class ModParser {
         existingCache: Map<String, ModInfoCache>,
         newCache: MutableMap<String, ModInfoCache>,
         modQueue: ConcurrentLinkedQueue<ModInfo>,
-        listener: ModParserListener
+        listener: ModParserListener,
+        parseSucceeded: AtomicBoolean
     ) {
-        val fileHash = FileTools.calculateFileHash(modFile)
+        val fastLaunch = AllSettings.fastLaunch.getValue()
+        val metadataCached = if (fastLaunch) {
+            existingCache[modFile.name]?.takeIf {
+                it.fileSize == modFile.length() && it.fileModified == modFile.lastModified()
+            }
+        } else null
 
+        metadataCached?.let { cached ->
+            val modInfo = cached.modInfo.apply { file = modFile }
+            modQueue.add(modInfo)
+            listener.onProgress(modInfo, totalCount)
+            newCache[cached.fileHash] = cached
+            return
+        }
+
+        val fileHash = FileTools.calculateFileHash(modFile)
         existingCache[fileHash]?.let { cached ->
             val modInfo = cached.modInfo.apply { file = modFile }
             modQueue.add(modInfo)
             listener.onProgress(modInfo, totalCount)
-            newCache[fileHash] = cached
+            newCache[fileHash] = cached.copy(
+                fileName = modFile.name,
+                fileSize = modFile.length(),
+                fileModified = modFile.lastModified()
+            )
             return
         }
 
-        parseModContents(modFile)?.let { modInfo ->
+        parseModContents(modFile, parseSucceeded)?.let { modInfo ->
             modQueue.add(modInfo)
             listener.onProgress(modInfo, totalCount)
-            newCache[fileHash] = ModInfoCache(fileHash, modInfo)
+            newCache[fileHash] = ModInfoCache(
+                fileHash,
+                modInfo,
+                modFile.name,
+                modFile.length(),
+                modFile.lastModified()
+            )
         }
     }
 
-    private fun parseModContents(modFile: File): ModInfo? {
+    private fun parseModContents(modFile: File, parseSucceeded: AtomicBoolean): ModInfo? {
         return try {
             JarInputStream(FileInputStream(modFile)).use { jarStream ->
                 locateModDescriptor(jarStream)?.let { entry ->
@@ -119,6 +148,7 @@ class ModParser {
                 }
             }
         } catch (e: Exception) {
+            parseSucceeded.set(false)
             Logging.e("ModParser", "Error parsing ${modFile.name}", e)
             null
         }
@@ -244,7 +274,9 @@ class ModParser {
                 gson.fromJson<List<ModInfoCache>>(
                     Tools.read(it),
                     object : TypeToken<List<ModInfoCache>>() {}.type
-                )?.associateBy { it.fileHash }
+                )?.flatMap { cache ->
+                    listOfNotNull(cache.fileHash, cache.fileName.takeIf { it.isNotBlank() }).distinct().map { it to cache }
+                }?.toMap()
             }.getOrElse { e ->
                 Logging.e("ModParser", "Cache load failed: ${it.absolutePath}", e)
                 emptyMap()

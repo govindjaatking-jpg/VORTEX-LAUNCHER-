@@ -1,37 +1,41 @@
 <div align="center">
-    <img width="420" src="ZalithLauncher/src/main/res/drawable/app_name_title.png" alt="Vortex Launcher">
-</div>
 
-<div align="center">
+**Minecraft: Java Edition on Android — MINECRAFT, REIMAGINED.**
 
-**Minecraft: Java Edition on Android — with a darker, sharper Vortex identity.**
-
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-8B5CF6.svg)](LICENSE)
-[![Platform](https://img.shields.io/badge/Platform-Android%208%2B-22D3EE.svg)]()
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-9BFF3D.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/Platform-Android%208%2B-9BFF3D.svg)]()
 
 </div>
 
-## What is Vortex Launcher?
+## What is VORTEX LAUNCHER?
 
-Vortex Launcher is a themed fork of [Zalith Launcher](https://github.com/ZalithLauncher/ZalithLauncher), which is itself based on [PojavLauncher](https://github.com/PojavLauncherTeam/PojavLauncher). It keeps the launcher and game-management features intact while giving the app its own visual identity.
+VORTEX LAUNCHER is a themed fork of [Zalith Launcher](https://github.com/ZalithLauncher/ZalithLauncher), which is itself based on [PojavLauncher](https://github.com/PojavLauncherTeam/PojavLauncher). It keeps the existing launcher and game-management backend with a clean Zalith-style main interface.
 
-## Vortex theme
+## Interface and launch improvements
 
-- Midnight navy wallpaper with animated violet and cyan light trails
-- Porcelain light surfaces and deep glass-style dark surfaces
-- Violet–cyan gradient launch button and navigation accents
-- Custom Vortex logo, launcher icon, splash screen and About wordmark
-- Refined rounded cards, version selector, account panel, dialogs and settings accents
-- Existing custom-background support is preserved
+- Zalith-based navigation with original VORTEX logo and a consistent Dark Mocha / Espresso palette
+- Horizon-inspired settings organization: two-column category cards using the same VORTEX Espresso palette
+- Classic Mojo/Pojav-style in-game cog menu and control editor, with add/load/save/export controls
+- Mojo Touch, VORTEX Velocity and Classic control presets
+- Skin import and Discord Rich Presence remain available
+- Background image requests wait for view sizing and invalidate cache after file changes
+- Optional Mojo Touch + Client preset sends Right Shift; requires a compatible installed client with that menu binding (no client bundled)
+- Replay Mod setup opens official downloads with compatibility instructions; automatic installation and replay recording are not implemented in the launcher
+- Default transition duration reduced to 280 ms; existing animation preferences are preserved
+- Quick Launch reuses a still-valid Microsoft access token and successfully downloaded game files; Fast Launch reuses cached mod metadata and compatibility results. Disable either for a fresh check of that step.
+- Game menu and control-editor screens are inflated only when opened, keeping repeat launches lighter.
+- Sustained performance option; the bundled JVM selects its own supported garbage collector. Actual FPS and load times depend on the device, version, mods and graphics settings.
+
+VORTEX uses the existing Java Edition runtime and remains compatible with Fabric, Forge, NeoForge and Quilt jars. It does not include Horizon's native Rust engine, Vulkan renderer or `.hmod` runtime; the launch optimizations above are designed for this Java-based launcher.
 
 ## Features inherited from Zalith Launcher
 
-- Minecraft: Java Edition version management and launching
-- ModLoader installation, mods, modpacks, resource packs, saves and shaders
-- Microsoft, LittleSkin and local accounts
-- Custom control layouts, renderer options and game settings
+- Minecraft: Java Edition version management, Fabric/Forge/NeoForge/Quilt installation and launching
+- Mods, modpacks, resource packs, saves, shaders and screenshots
+- Microsoft, LittleSkin and offline/local accounts
+- Runtime import/selection, renderer options and game settings
 - Built-in file manager and configurable game directories
-- Light and dark themes with adjustable page opacity
+- Adjustable page opacity and existing custom-background support
 
 ## Build
 
@@ -45,6 +49,18 @@ The APK is written under `ZalithLauncher/build/outputs/apk/`. A CurseForge API k
 
 ## Credits and license
 
-Vortex Launcher is a community modification of Zalith Launcher. The original Zalith Launcher, PojavLauncher and all upstream contributors retain their credit and rights.
+VORTEX LAUNCHER is a community modification of Zalith Launcher. The original Zalith Launcher, PojavLauncher and all upstream contributors retain their credit and rights. Minecraft is a trademark of Mojang Studios; VORTEX is not affiliated with or endorsed by Mojang or Microsoft.
 
 This project is licensed under [GPL v3](LICENSE). If you distribute a modified build, please comply with the GPL and preserve the upstream attribution and license notices.
+
+### 1.2.1 startup correction
+
+Removed injected experimental G1 flags that can abort VM startup before Minecraft loads, and bounded initial heap by maximum heap. This fixes a code-level startup risk, not a confirmed diagnosis of every device crash. CI and source regression checks pass; real-device gameplay still needs testing.
+
+The default home wallpaper is an original generated anime-style scene; user backgrounds take priority. VORTEX Client mod installation, location HUD and aim-assist are not implemented or bundled in this release.
+
+### 1.2.2 Espresso presentation
+
+The launcher uses one shared Espresso palette in default and night resource configurations: deep brown backgrounds, cream text, muted bronze highlights, 14dp rounded shared surfaces, and restrained fade entrances. Settings, dialogs, popups, error views, file/control managers and launcher menus share these tokens. The default home background is a subtle espresso gradient; user-selected backgrounds still take precedence. Existing layout, navigation, launch paths, control bindings and animation preferences are preserved. Game pixels, color-picker spectra, skin previews, third-party content artwork and user-edited control colors are intentionally not recolored.
+
+Run `python3 -m unittest discover -s tests -v` for resource XML, shared palette, hard-coded layout color, text contrast and JVM-default regression checks. CI verifies Android builds, not real-device visual appearance or gameplay.

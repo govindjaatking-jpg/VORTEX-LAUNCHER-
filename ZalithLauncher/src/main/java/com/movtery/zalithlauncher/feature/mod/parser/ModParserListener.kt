@@ -14,6 +14,7 @@ interface ModParserListener {
     /**
      * 解析完成后通过这个函数将解析的结果进行回调
      * @param modInfoList 所有模组信息列表
+     * @param successful 是否完成了解析；false 时结果不可用于启动缓存
      */
-    fun onParseEnded(modInfoList: List<ModInfo>)
+    fun onParseEnded(modInfoList: List<ModInfo>, successful: Boolean)
 }

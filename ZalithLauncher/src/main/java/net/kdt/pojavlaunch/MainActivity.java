@@ -147,11 +147,6 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
         // 防止系统息屏
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
 
-        ControlLayout controlLayout = binding.mainControlLayout;
-        mControlSettingsBinding = ViewControlMenuBinding.inflate(getLayoutInflater());
-        new ControlMenu(this, this, mControlSettingsBinding, controlLayout, false);
-        mControlSettingsBinding.saveAndExport.setVisibility(View.GONE);
-
         binding.mainControlLayout.setModifiable(false);
 
         //Now, attach to the service. The game will only start when this happens, to make sure that we know the right state.
@@ -202,14 +197,6 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
             windowWidth = Tools.getDisplayFriendlyRes(currentDisplayMetrics.widthPixels, 1f);
             windowHeight = Tools.getDisplayFriendlyRes(currentDisplayMetrics.heightPixels, 1f);
 
-            // Menu
-            mGameMenuBinding = ViewGameMenuBinding.inflate(getLayoutInflater());
-            mMenuSettingsInitListener = new MenuSettingsInitListener(mGameMenuBinding);
-
-            binding.mainNavigationView.removeAllViews();
-            binding.mainNavigationView.addView(mGameMenuBinding.getRoot());
-
-            binding.mainDrawerOptions.addDrawerListener(mMenuSettingsInitListener);
             binding.mainDrawerOptions.closeDrawers();
 
             binding.mainGameRenderView.setSurfaceReadyListener(() -> {
@@ -313,7 +300,7 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        mMenuSettingsInitListener.closeSpinner();
+        if (mMenuSettingsInitListener != null) mMenuSettingsInitListener.closeSpinner();
         CallbackBridge.removeGrabListener(binding.mainTouchpad);
         CallbackBridge.removeGrabListener(binding.mainGameRenderView);
         getWindow().getDecorView().getViewTreeObserver().removeOnGlobalLayoutListener(this);
@@ -475,8 +462,25 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
         });
     }
 
+    private void ensureGameMenu() {
+        if (mGameMenuBinding != null) return;
+        mGameMenuBinding = ViewGameMenuBinding.inflate(getLayoutInflater());
+        mMenuSettingsInitListener = new MenuSettingsInitListener(mGameMenuBinding);
+        binding.mainNavigationView.removeAllViews();
+        binding.mainNavigationView.addView(mGameMenuBinding.getRoot());
+        binding.mainDrawerOptions.addDrawerListener(mMenuSettingsInitListener);
+    }
+
+    private void ensureControlMenu() {
+        if (mControlSettingsBinding != null) return;
+        mControlSettingsBinding = ViewControlMenuBinding.inflate(getLayoutInflater());
+        new ControlMenu(this, this, mControlSettingsBinding, binding.mainControlLayout, false);
+        mControlSettingsBinding.saveAndExport.setVisibility(View.GONE);
+    }
+
     @Override
     public void onClickedMenu() {
+        ensureGameMenu();
         DrawerLayout drawerLayout = binding.mainDrawerOptions;
         View navigationView = binding.mainNavigationView;
 
@@ -498,6 +502,7 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
         } catch (IOException e) {
             Tools.showError(this,e);
         }
+        ensureGameMenu();
         binding.mainNavigationView.removeAllViews();
         binding.mainNavigationView.addView(mGameMenuBinding.getRoot());
         isInEditor = false;
@@ -667,6 +672,7 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
         }
 
         private void openCustomControls() {
+            ensureControlMenu();
             MainActivity.binding.mainControlLayout.setModifiable(true);
             MainActivity.binding.mainNavigationView.removeAllViews();
             MainActivity.binding.mainNavigationView.addView(mControlSettingsBinding.getRoot());

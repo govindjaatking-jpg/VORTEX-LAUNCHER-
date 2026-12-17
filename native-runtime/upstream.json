@@ -1,0 +1,14 @@
+{
+  "repository": "starling-client/starling",
+  "commit": "f7104d9e49374e834aa0ff3b76a2b6f8a8ae1e75",
+  "license": "PolyForm Shield 1.0.0 with Starling Additional Terms 1.0; historical and imported code have separate licenses",
+  "minimum_android_api": 26,
+  "ndk": "28.2.13676358",
+  "build_tools": "35.0.0",
+  "compile_platform": 36,
+  "jdk": "25",
+  "rust": "1.99.1",
+  "abis": ["arm64-v8a", "armeabi-v7a", "x86", "x86_64"],
+  "stage": "native-library-build-validation",
+  "integrated_into_launcher": false
+}

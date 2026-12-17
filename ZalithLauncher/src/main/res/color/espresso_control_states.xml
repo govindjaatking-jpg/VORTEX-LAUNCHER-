@@ -1,0 +1,6 @@
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="false" android:color="@color/espresso_accent_secondary" />
+    <item android:state_checked="true" android:color="@color/espresso_highlight" />
+    <item android:state_selected="true" android:color="@color/espresso_highlight" />
+    <item  android:color="@color/espresso_text_secondary" />
+</selector>

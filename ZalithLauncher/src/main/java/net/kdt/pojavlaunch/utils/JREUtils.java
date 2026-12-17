@@ -362,6 +362,7 @@ public final class JREUtils {
 
     private static void launchJavaVM(
             final AppCompatActivity activity,
+            final Runtime runtime,
             String runtimeHome,
             Version gameVersion,
             final List<String> JVMArgs,
@@ -385,9 +386,13 @@ public final class JREUtils {
 
         userArgs.add("-javaagent:" + LibPath.MIO_LIB_PATCHER.getAbsolutePath());
 
-        //Add automatically generated args
-        userArgs.add("-Xms" + AllSettings.getRamAllocation().getValue().getValue() + "M");
-        userArgs.add("-Xmx" + AllSettings.getRamAllocation().getValue().getValue() + "M");
+        // Let the bundled JVM choose a supported collector. Injecting experimental
+        // G1 flags can abort the VM before Minecraft produces a crash report.
+        // User-selected GC options are left intact.
+        final int maxHeapMb = Math.max(1, AllSettings.getRamAllocation().getValue().getValue());
+        final int initialHeapMb = Math.min(maxHeapMb, Math.max(64, maxHeapMb / 2));
+        userArgs.add("-Xms" + initialHeapMb + "M");
+        userArgs.add("-Xmx" + maxHeapMb + "M");
         if (Renderers.INSTANCE.isCurrentRendererValid()) userArgs.add("-Dorg.lwjgl.opengl.libname=" + loadGraphicsLibrary());
 
         // Force LWJGL to use the Freetype library intended for it, instead of using the one
@@ -440,7 +445,7 @@ public final class JREUtils {
 
         initGraphicAndSoundEngine(gameVersion != null);
 
-        launchJavaVM(activity, runtimeHome, gameVersion, JVMArgs, userArgsString);
+        launchJavaVM(activity, runtime, runtimeHome, gameVersion, JVMArgs, userArgsString);
     }
 
     /**

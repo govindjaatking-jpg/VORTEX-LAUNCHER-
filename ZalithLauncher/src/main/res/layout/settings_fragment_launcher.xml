@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:background="@color/horizon_bg"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -16,7 +17,7 @@
             android:id="@+id/download_category"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/background_card"
+            android:background="@drawable/horizon_card"
             android:orientation="vertical"
             android:paddingHorizontal="@dimen/_2sdp"
             android:paddingVertical="@dimen/_12sdp">
@@ -26,7 +27,10 @@
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/_12sdp"
                 android:text="@string/setting_category_download"
-                android:textColor="@color/settings_category" />
+                android:letterSpacing="0.12"
+                android:textColor="@color/horizon_accent"
+                android:textSize="@dimen/_10ssp"
+                android:textStyle="bold" />
 
             <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
                 android:id="@+id/checkLibraries_layout"
@@ -43,12 +47,13 @@
                     android:layout_marginEnd="@dimen/_8sdp"
                     android:layout_toStartOf="@+id/checkLibraries"
                     android:text="@string/setting_check_libraries_title"
-                    android:textColor="@color/black_or_white" />
+                    android:textColor="@color/horizon_text" />
 
                 <TextView
                     android:id="@+id/checkLibraries_summary"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:textColor="@color/horizon_text_muted"
                     android:layout_below="@+id/checkLibraries_title"
                     android:layout_alignParentStart="true"
                     android:layout_marginEnd="@dimen/_8sdp"
@@ -79,12 +84,13 @@
                     android:layout_marginEnd="@dimen/_8sdp"
                     android:layout_toStartOf="@+id/verifyManifest"
                     android:text="@string/setting_verify_manifest_title"
-                    android:textColor="@color/black_or_white" />
+                    android:textColor="@color/horizon_text" />
 
                 <TextView
                     android:id="@+id/verifyManifest_summary"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:textColor="@color/horizon_text_muted"
                     android:layout_below="@+id/verifyManifest_title"
                     android:layout_alignParentStart="true"
                     android:layout_marginEnd="@dimen/_8sdp"
@@ -115,12 +121,13 @@
                     android:layout_marginEnd="@dimen/_8sdp"
                     android:layout_toStartOf="@+id/resourceImageCache"
                     android:text="@string/setting_resource_image_cache_title"
-                    android:textColor="@color/black_or_white" />
+                    android:textColor="@color/horizon_text" />
 
                 <TextView
                     android:id="@+id/resourceImageCache_summary"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:textColor="@color/horizon_text_muted"
                     android:layout_below="@+id/resourceImageCache_title"
                     android:layout_alignParentStart="true"
                     android:layout_marginEnd="@dimen/_8sdp"
@@ -150,12 +157,13 @@
                     android:layout_marginEnd="@dimen/_8sdp"
                     android:layout_toStartOf="@+id/addFullResourceName"
                     android:text="@string/setting_resource_full_name_title"
-                    android:textColor="@color/black_or_white" />
+                    android:textColor="@color/horizon_text" />
 
                 <TextView
                     android:id="@+id/addFullResourceName_summary"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:textColor="@color/horizon_text_muted"
                     android:layout_below="@+id/addFullResourceName_title"
                     android:layout_alignParentStart="true"
                     android:layout_marginEnd="@dimen/_8sdp"
@@ -185,12 +193,13 @@
                     android:layout_alignParentStart="true"
                     android:layout_alignParentEnd="true"
                     android:text="@string/setting_download_source_title"
-                    android:textColor="@color/black_or_white" />
+                    android:textColor="@color/horizon_text" />
 
                 <TextView
                     android:id="@+id/downloadSource_summary"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:textColor="@color/horizon_text_muted"
                     android:layout_below="@+id/downloadSource_title"
                     android:layout_alignParentStart="true"
                     android:layout_alignParentEnd="true"
@@ -221,12 +230,13 @@
                     android:layout_marginHorizontal="@dimen/_12sdp"
                     android:layout_marginTop="@dimen/_12sdp"
                     android:text="@string/setting_max_download_threads_title"
-                    android:textColor="@color/black_or_white" />
+                    android:textColor="@color/horizon_text" />
 
                 <TextView
                     android:id="@+id/maxDownloadThreads_summary"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:textColor="@color/horizon_text_muted"
                     android:layout_below="@+id/maxDownloadThreads_title"
                     android:layout_alignParentStart="true"
                     android:layout_alignParentEnd="true"
@@ -262,7 +272,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_12sdp"
-            android:background="@drawable/background_card"
+            android:background="@drawable/horizon_card"
             android:orientation="vertical"
             android:paddingHorizontal="@dimen/_2sdp"
             android:paddingVertical="@dimen/_12sdp">
@@ -272,7 +282,10 @@
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/_12sdp"
                 android:text="@string/setting_category_personalization"
-                android:textColor="@color/settings_category" />
+                android:letterSpacing="0.12"
+                android:textColor="@color/horizon_accent"
+                android:textSize="@dimen/_10ssp"
+                android:textStyle="bold" />
 
             <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
                 android:id="@+id/launcherTheme_layout"
@@ -288,7 +301,7 @@
                     android:layout_alignParentStart="true"
                     android:layout_alignParentEnd="true"
                     android:text="@string/setting_launcher_theme"
-                    android:textColor="@color/black_or_white" />
+                    android:textColor="@color/horizon_text" />
 
                 <TextView
                     android:id="@+id/launcherTheme_value"
@@ -314,16 +327,86 @@
                     android:layout_alignParentStart="true"
                     android:layout_alignParentEnd="true"
                     android:text="@string/custom_background_title"
-                    android:textColor="@color/black_or_white" />
+                    android:textColor="@color/horizon_text" />
 
                 <TextView
                     android:id="@+id/custom_background_summary"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:textColor="@color/horizon_text_muted"
                     android:layout_below="@+id/custom_background_title"
                     android:layout_alignParentStart="true"
                     android:layout_alignParentEnd="true"
                     android:text="@string/custom_background_desc" />
+            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+
+            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+                android:id="@+id/fastLaunch_layout" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:background="?android:attr/selectableItemBackground"
+                android:padding="@dimen/_12sdp">
+                <TextView android:id="@+id/fastLaunch_title" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:layout_toStartOf="@id/fastLaunch"
+                    android:text="@string/vortex_fast_launch_title" android:textColor="@color/horizon_text" />
+                <TextView android:id="@+id/fastLaunch_summary" android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/horizon_text_muted" android:layout_below="@id/fastLaunch_title"
+                    android:layout_toStartOf="@id/fastLaunch" android:text="@string/vortex_fast_launch_summary" />
+                <Switch android:id="@+id/fastLaunch" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true" />
+            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+
+            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+                android:id="@+id/sustainedPerformance_layout" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:background="?android:attr/selectableItemBackground"
+                android:padding="@dimen/_12sdp">
+                <TextView android:id="@+id/sustainedPerformance_title" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:layout_toStartOf="@id/sustainedPerformance"
+                    android:text="@string/vortex_sustained_title" android:textColor="@color/horizon_text" />
+                <TextView android:id="@+id/sustainedPerformance_summary" android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/horizon_text_muted" android:layout_below="@id/sustainedPerformance_title"
+                    android:layout_toStartOf="@id/sustainedPerformance" android:text="@string/vortex_sustained_summary" />
+                <Switch android:id="@+id/sustainedPerformance" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true" />
+            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
+
+            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+                android:id="@+id/quickLaunch_layout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?android:attr/selectableItemBackground"
+                android:padding="@dimen/_12sdp">
+
+                <TextView
+                    android:id="@+id/quickLaunch_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_marginEnd="@dimen/_8sdp"
+                    android:layout_toStartOf="@+id/quickLaunch"
+                    android:text="@string/vortex_quick_launch_title"
+                    android:textColor="@color/horizon_text" />
+
+                <TextView
+                    android:id="@+id/quickLaunch_summary"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/horizon_text_muted"
+                    android:layout_below="@+id/quickLaunch_title"
+                    android:layout_alignParentStart="true"
+                    android:layout_marginEnd="@dimen/_8sdp"
+                    android:layout_toStartOf="@+id/quickLaunch"
+                    android:text="@string/vortex_quick_launch_summary" />
+
+                <Switch
+                    android:id="@+id/quickLaunch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:checked="true" />
             </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
 
             <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
@@ -341,12 +424,13 @@
                     android:layout_marginEnd="@dimen/_8sdp"
                     android:layout_toStartOf="@+id/animation"
                     android:text="@string/setting_animation_title"
-                    android:textColor="@color/black_or_white" />
+                    android:textColor="@color/horizon_text" />
 
                 <TextView
                     android:id="@+id/animation_summary"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:textColor="@color/horizon_text_muted"
                     android:layout_below="@+id/animation_title"
                     android:layout_alignParentStart="true"
                     android:layout_marginEnd="@dimen/_8sdp"
@@ -377,12 +461,13 @@
                     android:layout_marginHorizontal="@dimen/_12sdp"
                     android:layout_marginTop="@dimen/_12sdp"
                     android:text="@string/setting_animation_speed_title"
-                    android:textColor="@color/black_or_white" />
+                    android:textColor="@color/horizon_text" />
 
                 <TextView
                     android:id="@+id/animationSpeed_summary"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:textColor="@color/horizon_text_muted"
                     android:layout_below="@+id/animationSpeed_title"
                     android:layout_alignParentStart="true"
                     android:layout_alignParentEnd="true"
@@ -426,12 +511,13 @@
                     android:layout_marginHorizontal="@dimen/_12sdp"
                     android:layout_marginTop="@dimen/_12sdp"
                     android:text="@string/setting_page_opacity_title"
-                    android:textColor="@color/black_or_white" />
+                    android:textColor="@color/horizon_text" />
 
                 <TextView
                     android:id="@+id/pageOpacity_summary"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:textColor="@color/horizon_text_muted"
                     android:layout_below="@+id/pageOpacity_title"
                     android:layout_alignParentStart="true"
                     android:layout_alignParentEnd="true"
@@ -467,7 +553,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_12sdp"
-            android:background="@drawable/background_card"
+            android:background="@drawable/horizon_card"
             android:orientation="vertical"
             android:paddingHorizontal="@dimen/_2sdp"
             android:paddingVertical="@dimen/_12sdp">
@@ -477,7 +563,53 @@
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/_12sdp"
                 android:text="@string/setting_category_launcher"
-                android:textColor="@color/settings_category" />
+                android:letterSpacing="0.12"
+                android:textColor="@color/horizon_accent"
+                android:textSize="@dimen/_10ssp"
+                android:textStyle="bold" />
+
+            <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
+                android:id="@+id/discordApplicationId_layout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?android:attr/selectableItemBackground"
+                android:padding="@dimen/_12sdp">
+
+                <TextView
+                    android:id="@+id/discordApplicationId_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_alignParentEnd="true"
+                    android:text="@string/vortex_discord_title"
+                    android:textColor="@color/horizon_text"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/discordApplicationId_summary"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/discordApplicationId_title"
+                    android:layout_alignParentStart="true"
+                    android:layout_alignParentEnd="true"
+                    android:text="@string/vortex_discord_summary"
+                    android:textColor="@color/horizon_text_muted"
+                    android:textSize="@dimen/_9ssp" />
+
+                <TextView
+                    android:id="@+id/discordApplicationId_value"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/discordApplicationId_summary"
+                    android:layout_alignParentStart="true"
+                    android:layout_alignParentEnd="true"
+                    android:layout_marginTop="@dimen/_4sdp"
+                    android:ellipsize="middle"
+                    android:maxLines="1"
+                    android:textColor="@color/horizon_accent"
+                    android:textSize="@dimen/_10ssp"
+                    android:textStyle="bold" />
+            </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
 
             <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
                 android:id="@+id/enableLogOutput_layout"
@@ -494,12 +626,13 @@
                     android:layout_marginEnd="@dimen/_8sdp"
                     android:layout_toStartOf="@+id/enableLogOutput"
                     android:text="@string/setting_enable_log_output_title"
-                    android:textColor="@color/black_or_white" />
+                    android:textColor="@color/horizon_text" />
 
                 <TextView
                     android:id="@+id/enableLogOutput_summary"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:textColor="@color/horizon_text_muted"
                     android:layout_below="@+id/enableLogOutput_title"
                     android:layout_alignParentStart="true"
                     android:layout_marginEnd="@dimen/_8sdp"
@@ -529,12 +662,13 @@
                     android:layout_marginEnd="@dimen/_8sdp"
                     android:layout_toStartOf="@+id/quitLauncher"
                     android:text="@string/setting_quit_launcher_title"
-                    android:textColor="@color/black_or_white" />
+                    android:textColor="@color/horizon_text" />
 
                 <TextView
                     android:id="@+id/quitLauncher_summary"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:textColor="@color/horizon_text_muted"
                     android:layout_below="@+id/quitLauncher_title"
                     android:layout_alignParentStart="true"
                     android:layout_marginEnd="@dimen/_8sdp"
@@ -564,12 +698,13 @@
                     android:layout_alignParentStart="true"
                     android:layout_alignParentEnd="true"
                     android:text="@string/clear_up_cache"
-                    android:textColor="@color/black_or_white" />
+                    android:textColor="@color/horizon_text" />
 
                 <TextView
                     android:id="@+id/clean_up_cache_summary"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:textColor="@color/horizon_text_muted"
                     android:layout_below="@+id/clean_up_cache_title"
                     android:layout_alignParentStart="true"
                     android:layout_alignParentEnd="true"
@@ -590,12 +725,13 @@
                     android:layout_alignParentStart="true"
                     android:layout_alignParentEnd="true"
                     android:text="@string/update"
-                    android:textColor="@color/black_or_white" />
+                    android:textColor="@color/horizon_text" />
 
                 <TextView
                     android:id="@+id/check_update_summary"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:textColor="@color/horizon_text_muted"
                     android:layout_below="@+id/check_update_title"
                     android:layout_alignParentStart="true"
                     android:layout_alignParentEnd="true"
@@ -617,12 +753,13 @@
                     android:layout_marginEnd="@dimen/_8sdp"
                     android:layout_toStartOf="@+id/acceptPreReleaseUpdates"
                     android:text="@string/setting_accept_pre_release_updates_title"
-                    android:textColor="@color/black_or_white" />
+                    android:textColor="@color/horizon_text" />
 
                 <TextView
                     android:id="@+id/acceptPreReleaseUpdates_summary"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:textColor="@color/horizon_text_muted"
                     android:layout_below="@+id/acceptPreReleaseUpdates_title"
                     android:layout_alignParentStart="true"
                     android:layout_marginEnd="@dimen/_8sdp"
@@ -653,12 +790,13 @@
                     android:layout_marginEnd="@dimen/_8sdp"
                     android:layout_toStartOf="@+id/notification_permission_request"
                     android:text="@string/setting_ask_for_notification_title"
-                    android:textColor="@color/black_or_white" />
+                    android:textColor="@color/horizon_text" />
 
                 <TextView
                     android:id="@+id/notification_permission_request_summary"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:textColor="@color/horizon_text_muted"
                     android:layout_below="@+id/notification_permission_request_title"
                     android:layout_alignParentStart="true"
                     android:layout_marginEnd="@dimen/_8sdp"

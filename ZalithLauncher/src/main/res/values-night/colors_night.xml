@@ -1,58 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black_or_white">#F7F5FF</color>
-
-    <!-- Vortex dark theme: midnight navy, violet light and cyan highlights. -->
-    <color name="background_app">#080B18</color>
-    <color name="background_app_error">#351521</color>
-    <color name="background_overlay">#202640</color>
-    <color name="background_status_bar">#0B0E1D</color>
-    <color name="background_menu_top">#0D1023</color>
-    <color name="background_menu_top_error">#61152D</color>
-    <color name="background_menu_element">#8B5CF6</color>
-    <color name="background_ripple_effect">#22D3EE</color>
-
-    <color name="button_background">#202640</color>
-    <color name="button_background_selected">#35305C</color>
-    <color name="dialog_background">#12162A</color>
-
-    <color name="menu_bar">#1A2039</color>
-    <color name="menu_bar_text">#FFFFFF</color>
-    <color name="menu_overlay">#F2111428</color>
-    <color name="menu_progress">#8B5CF6</color>
-
-    <color name="background_item">#B81B2038</color>
-    <color name="background_item_selected">#CC352E5B</color>
-    <color name="background_item_disabled">#D93A2634</color>
-    <color name="background_sponsor_intermediate">#80BD8E32</color>
-    <color name="background_sponsor_advanced">#80B85E24</color>
-
-    <color name="edit_box_fill">#202743</color>
-    <color name="edit_box_fill_selected">#302B52</color>
-
-    <color name="mod_category_fill">#80333655</color>
-    <color name="text_background_fill">#B32B314F</color>
-
-    <color name="settings_category">#22D3EE</color>
-    <color name="favorite_color">#FB7185</color>
-    <color name="icon_color">#F7F5FF</color>
-    <color name="primary_text">#F7F5FF</color>
-
-    <!-- Shared Vortex signature palette. -->
-    <color name="vortex_accent">#A78BFA</color>
-    <color name="vortex_accent_secondary">#22D3EE</color>
-    <color name="vortex_text_muted">#9795AF</color>
-    <color name="vortex_icon_surface">#282445</color>
-    <color name="vortex_panel_start">#F214182D</color>
-    <color name="vortex_panel_end">#F20F1528</color>
-    <color name="vortex_stroke">#33A8A6C8</color>
-    <color name="vortex_stroke_accent">#668B5CF6</color>
-    <color name="vortex_launch_text">#FFFFFF</color>
-
-    <!-- The animated wallpaper stays midnight in both themes. -->
-    <color name="vortex_bg_start">#080B18</color>
-    <color name="vortex_bg_center">#17132F</color>
-    <color name="vortex_bg_end">#071C27</color>
-    <color name="vortex_glow_violet">#8B5CF6</color>
-    <color name="vortex_glow_cyan">#22D3EE</color>
+    <color name="black_or_white">@color/espresso_text</color>
+    <color name="background_app">@color/espresso_bg</color>
+    <color name="background_app_error">@color/espresso_error_surface</color>
+    <color name="background_overlay">@color/espresso_secondary</color>
+    <color name="background_status_bar">@color/espresso_bg</color>
+    <color name="background_menu_top">@color/espresso_secondary</color>
+    <color name="background_menu_top_error">@color/espresso_error_surface</color>
+    <color name="background_menu_element">@color/espresso_button</color>
+    <color name="background_ripple_effect">@color/espresso_ripple</color>
+    <color name="button_background">@color/espresso_button</color>
+    <color name="button_background_selected">@color/espresso_accent_secondary</color>
+    <color name="dialog_background">@color/espresso_card</color>
+    <color name="menu_bar">@color/espresso_secondary</color>
+    <color name="menu_bar_text">@color/espresso_text</color>
+    <color name="menu_overlay">@color/espresso_card</color>
+    <color name="menu_progress">@color/espresso_accent</color>
+    <color name="background_item">@color/espresso_secondary</color>
+    <color name="background_item_selected">@color/espresso_elevated</color>
+    <color name="background_item_disabled">@color/espresso_secondary</color>
+    <color name="background_sponsor_intermediate">@color/espresso_button</color>
+    <color name="background_sponsor_advanced">@color/espresso_accent_secondary</color>
+    <color name="edit_box_fill">@color/espresso_secondary</color>
+    <color name="edit_box_fill_selected">@color/espresso_elevated</color>
+    <color name="mod_category_fill">@color/espresso_elevated</color>
+    <color name="text_background_fill">@color/espresso_secondary</color>
+    <color name="settings_category">@color/espresso_highlight</color>
+    <color name="favorite_color">@color/espresso_highlight</color>
+    <color name="icon_color">@color/espresso_text</color>
+    <color name="primary_text">@color/espresso_text</color>
 </resources>

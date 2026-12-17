@@ -1,6 +1,7 @@
 package com.movtery.zalithlauncher.ui.fragment.settings
 
 import android.os.Bundle
+import android.text.InputType
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -12,6 +13,7 @@ import com.movtery.zalithlauncher.event.single.PageOpacityChangeEvent
 import com.movtery.zalithlauncher.feature.update.UpdateUtils
 import com.movtery.zalithlauncher.setting.AllSettings
 import com.movtery.zalithlauncher.ui.fragment.CustomBackgroundFragment
+import com.movtery.zalithlauncher.ui.dialog.EditTextDialog
 import com.movtery.zalithlauncher.ui.fragment.FragmentWithAnim
 import com.movtery.zalithlauncher.ui.fragment.settings.wrapper.BaseSettingsWrapper
 import com.movtery.zalithlauncher.ui.fragment.settings.wrapper.ListSettingsWrapper
@@ -99,6 +101,10 @@ class LauncherSettingsFragment() : AbstractSettingsFragment(R.layout.settings_fr
             R.array.launcher_theme_names, R.array.launcher_theme_values
         ).setRequiresReboot()
 
+        SwitchSettingsWrapper(context, AllSettings.fastLaunch, binding.fastLaunchLayout, binding.fastLaunch)
+        SwitchSettingsWrapper(context, AllSettings.sustainedPerformance,
+            binding.sustainedPerformanceLayout, binding.sustainedPerformance)
+
         BaseSettingsWrapper(
             context,
             binding.customBackgroundLayout
@@ -112,6 +118,13 @@ class LauncherSettingsFragment() : AbstractSettingsFragment(R.layout.settings_fr
                 )
             }
         }
+
+        SwitchSettingsWrapper(
+            context,
+            AllSettings.quickLaunch,
+            binding.quickLaunchLayout,
+            binding.quickLaunch
+        )
 
         SwitchSettingsWrapper(
             context,
@@ -186,10 +199,46 @@ class LauncherSettingsFragment() : AbstractSettingsFragment(R.layout.settings_fr
             binding.notificationPermissionRequest
         )
         setupNotificationRequestPreference(notificationPermissionRequest)
+        setupDiscordApplicationIdPreference()
+    }
+
+    private fun setupDiscordApplicationIdPreference() {
+        fun refreshValue() {
+            val applicationId = AllSettings.discordApplicationId.getValue().trim()
+            binding.discordApplicationIdValue.text = if (applicationId.isEmpty()) {
+                getString(R.string.vortex_discord_inactive)
+            } else {
+                getString(R.string.vortex_discord_active)
+            }
+        }
+
+        refreshValue()
+        BaseSettingsWrapper(requireContext(), binding.discordApplicationIdLayout) {
+            EditTextDialog.Builder(requireActivity())
+                .setTitle(R.string.vortex_discord_title)
+                .setMessage(R.string.vortex_discord_summary)
+                .setEditText(AllSettings.discordApplicationId.getValue().trim())
+                .setHintText(R.string.vortex_discord_hint)
+                .setInputType(InputType.TYPE_CLASS_NUMBER or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS)
+                .setConfirmText(R.string.generic_confirm)
+                .setConfirmListener { editText, _ ->
+                    val applicationId = editText.text.toString().trim()
+                    val valid = applicationId.isEmpty() ||
+                            (applicationId.length in 17..20 && applicationId.toLongOrNull()?.let { it > 0L } == true)
+                    if (!valid) {
+                        editText.error = getString(R.string.vortex_discord_invalid)
+                        return@setConfirmListener false
+                    }
+                    AllSettings.discordApplicationId.put(applicationId).save()
+                    refreshValue()
+                    true
+                }
+                .showDialog()
+        }
     }
 
     override fun slideIn(animPlayer: AnimPlayer) {
-        animPlayer.apply(AnimPlayer.Entry(binding.root, Animations.BounceInDown))
+        animPlayer.apply(AnimPlayer.Entry(binding.root, Animations.FadeIn))
     }
 
     private fun setupNotificationRequestPreference(notificationPermissionRequest: SwitchSettingsWrapper) {

@@ -241,8 +241,8 @@ abstract class AbstractResourceDownloadFragment(
 
     override fun slideIn(animPlayer: AnimPlayer) {
         binding.apply {
-            animPlayer.apply(AnimPlayer.Entry(operateLayout, Animations.BounceInLeft))
-                .apply(AnimPlayer.Entry(downloadLayout, Animations.BounceInDown))
+            animPlayer.apply(AnimPlayer.Entry(operateLayout, Animations.FadeIn))
+                .apply(AnimPlayer.Entry(downloadLayout, Animations.FadeIn))
         }
     }
 

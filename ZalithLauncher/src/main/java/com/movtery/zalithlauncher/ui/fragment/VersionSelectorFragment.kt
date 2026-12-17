@@ -112,8 +112,8 @@ class VersionSelectorFragment : FragmentWithAnim(R.layout.fragment_version) {
     }
 
     override fun slideIn(animPlayer: AnimPlayer) {
-        animPlayer.apply(AnimPlayer.Entry(binding.versionLayout, Animations.BounceInDown))
-            .apply(AnimPlayer.Entry(binding.operateLayout, Animations.BounceInLeft))
+        animPlayer.apply(AnimPlayer.Entry(binding.versionLayout, Animations.FadeIn))
+            .apply(AnimPlayer.Entry(binding.operateLayout, Animations.FadeIn))
     }
 
     override fun slideOut(animPlayer: AnimPlayer) {

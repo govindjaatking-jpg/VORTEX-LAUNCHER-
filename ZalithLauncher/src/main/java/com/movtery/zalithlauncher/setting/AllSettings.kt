@@ -167,7 +167,13 @@ class AllSettings {
         val animation = BooleanSettingUnit("animation", true)
 
         @JvmStatic
-        val animationSpeed = IntSettingUnit("animationSpeed", 600)
+        val quickLaunch = BooleanSettingUnit("quickLaunch", true)
+
+        @JvmStatic
+        val fastLaunch = BooleanSettingUnit("fastLaunch", true)
+
+        @JvmStatic
+        val animationSpeed = IntSettingUnit("animationSpeed", 280)
 
         @JvmStatic
         val pageOpacity = IntSettingUnit("pageOpacity", 100)
@@ -180,6 +186,10 @@ class AllSettings {
 
         @JvmStatic
         val acceptPreReleaseUpdates = BooleanSettingUnit("acceptPreReleaseUpdates", false)
+
+        /** User-configurable Discord Application ID. Empty disables Rich Presence. */
+        @JvmStatic
+        val discordApplicationId = StringSettingUnit("discordApplicationId", "1580291862424453122")
 
         // Experimental
         @JvmStatic

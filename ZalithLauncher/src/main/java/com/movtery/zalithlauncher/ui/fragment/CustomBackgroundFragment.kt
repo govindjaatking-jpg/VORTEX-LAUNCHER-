@@ -275,8 +275,8 @@ class CustomBackgroundFragment : FragmentWithAnim(R.layout.fragment_custom_backg
 
     override fun slideIn(animPlayer: AnimPlayer) {
         binding.apply {
-            animPlayer.apply(AnimPlayer.Entry(backgroundLayout, Animations.BounceInDown))
-                .apply(AnimPlayer.Entry(operateLayout, Animations.BounceInLeft))
+            animPlayer.apply(AnimPlayer.Entry(backgroundLayout, Animations.FadeIn))
+                .apply(AnimPlayer.Entry(operateLayout, Animations.FadeIn))
         }
     }
 

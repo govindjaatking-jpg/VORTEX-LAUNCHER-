@@ -187,8 +187,8 @@ class CustomMouseFragment : FragmentWithAnim(R.layout.fragment_custom_mouse) {
     }
 
     override fun slideIn(animPlayer: AnimPlayer) {
-        animPlayer.apply(AnimPlayer.Entry(binding.mouseLayout, Animations.BounceInDown))
-            .apply(AnimPlayer.Entry(binding.operateLayout, Animations.BounceInLeft))
+        animPlayer.apply(AnimPlayer.Entry(binding.mouseLayout, Animations.FadeIn))
+            .apply(AnimPlayer.Entry(binding.operateLayout, Animations.FadeIn))
     }
 
     override fun slideOut(animPlayer: AnimPlayer) {

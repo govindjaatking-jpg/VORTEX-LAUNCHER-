@@ -2,11 +2,11 @@ package com.movtery.zalithlauncher.feature.background
 
 import android.content.Context
 import android.widget.ImageView
+import androidx.core.content.ContextCompat
 import com.bumptech.glide.Glide
 import com.movtery.zalithlauncher.InfoDistributor
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.feature.log.Logging
-import com.movtery.zalithlauncher.ui.drawable.VortexBackgroundDrawable
 import com.movtery.zalithlauncher.utils.path.PathManager
 import com.movtery.zalithlauncher.utils.file.FileTools.Companion.mkdirs
 import com.movtery.zalithlauncher.utils.image.ImageUtils.Companion.isImage
@@ -59,16 +59,18 @@ object BackgroundManager {
         backgroundView: ImageView,
         callback: CallbackDrawableImageViewTarget.Callback? = null
     ) {
-        backgroundView.scaleType = ImageView.ScaleType.CENTER_CROP
-        backgroundView.setImageDrawable(VortexBackgroundDrawable(context))
+        backgroundView.setImageDrawable(
+            ContextCompat.getDrawable(context, if (backgroundType == BackgroundType.MAIN_MENU)
+                R.drawable.espresso_background else R.color.background_app)
+        )
 
         val backgroundImage = getBackgroundImage(backgroundType) ?: run {
             callback?.callback(false)
             return
         }
 
-        Glide.with(context).load(backgroundImage)
-            .override(backgroundView.width, backgroundView.height)
+        Glide.with(backgroundView).load(backgroundImage)
+            .signature(com.bumptech.glide.signature.ObjectKey("${backgroundImage.absolutePath}:${backgroundImage.lastModified()}:${backgroundImage.length()}"))
             .centerCrop()
             .into(CallbackDrawableImageViewTarget(backgroundView, callback))
     }
@@ -103,10 +105,10 @@ object BackgroundManager {
         }
 
         runCatching {
-            properties.store(
-                FileWriter(FILE_BACKGROUND_PROPERTIES),
-                "${InfoDistributor.APP_NAME} Background Properties File"
-            )
+            FILE_BACKGROUND_PROPERTIES.parentFile?.mkdirs()
+            FileWriter(FILE_BACKGROUND_PROPERTIES).use { writer ->
+                properties.store(writer, "${InfoDistributor.APP_NAME} Background Properties File")
+            }
         }.getOrElse { e -> Logging.e("saveProperties", Tools.printToString(e)) }
     }
 

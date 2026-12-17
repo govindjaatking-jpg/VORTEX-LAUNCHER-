@@ -417,8 +417,8 @@ class FilesFragment : FragmentWithAnim(R.layout.fragment_files) {
 
     override fun slideIn(animPlayer: AnimPlayer) {
         binding.apply {
-            animPlayer.apply(AnimPlayer.Entry(filesLayout, Animations.BounceInDown))
-                .apply(AnimPlayer.Entry(operateLayout, Animations.BounceInLeft))
+            animPlayer.apply(AnimPlayer.Entry(filesLayout, Animations.FadeIn))
+                .apply(AnimPlayer.Entry(operateLayout, Animations.FadeIn))
         }
     }
 

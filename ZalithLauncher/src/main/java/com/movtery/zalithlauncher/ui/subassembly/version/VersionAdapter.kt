@@ -180,7 +180,7 @@ class VersionAdapter(
             )
             layoutParams.setMargins(0, 0, Tools.dpToPx(8f).toInt(), 0)
             textView.layoutParams = layoutParams
-            if (setRed) textView.setTextColor(Color.RED)
+            if (setRed) textView.setTextColor(mContext.getColor(R.color.espresso_error))
             return textView
         }
 

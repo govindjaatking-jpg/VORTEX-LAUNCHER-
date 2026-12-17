@@ -3,11 +3,9 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/fragment_menu_main"
-    android:layout_width="fill_parent"
-    android:layout_height="fill_parent"
-    android:background="@android:color/transparent"
-    android:gravity="top"
-    android:orientation="vertical">
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/account_menu"
@@ -23,25 +21,25 @@
             android:id="@+id/account_type_layout"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_12sdp"
             android:layout_marginStart="@dimen/_12sdp"
+            android:layout_marginTop="@dimen/_12sdp"
             android:layout_marginEnd="@dimen/_8sdp"
             android:background="@drawable/background_card"
             android:padding="@dimen/_2sdp"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintEnd_toEndOf="parent">
+            app:layout_constraintTop_toTopOf="parent">
 
             <com.angcyo.tablayout.DslTabLayout
                 android:id="@+id/account_type_tab"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:paddingVertical="@dimen/_4sdp"
+                app:layout_constraintEnd_toStartOf="@id/add_server"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintEnd_toStartOf="@id/add_server"
                 app:tab_deselect_color="@color/black_or_white"
-                app:tab_select_color="@color/black_or_white">
+                app:tab_select_color="@color/background_menu_element">
 
                 <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
                     android:id="@+id/add_microsoft_account"
@@ -55,7 +53,7 @@
                         android:layout_height="wrap_content"
                         android:layout_centerVertical="true"
                         android:src="@drawable/ic_add"
-                        tools:ignore="ContentDescription" />
+                        app:tint="@color/background_menu_element" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -63,8 +61,8 @@
                         android:layout_centerVertical="true"
                         android:layout_toEndOf="@id/add_microsoft_image"
                         android:paddingHorizontal="@dimen/_8sdp"
-                        android:text="@string/account_microsoft_account"/>
-
+                        android:text="@string/account_microsoft_account"
+                        android:textColor="@color/primary_text" />
                 </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
 
                 <com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout
@@ -79,7 +77,7 @@
                         android:layout_height="wrap_content"
                         android:layout_centerVertical="true"
                         android:src="@drawable/ic_add"
-                        tools:ignore="ContentDescription" />
+                        app:tint="@color/settings_category" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -87,99 +85,199 @@
                         android:layout_centerVertical="true"
                         android:layout_toEndOf="@id/add_local_image"
                         android:paddingHorizontal="@dimen/_8sdp"
-                        android:text="@string/account_local_account"/>
-
+                        android:text="@string/account_local_account"
+                        android:textColor="@color/primary_text" />
                 </com.movtery.zalithlauncher.ui.layout.AnimRelativeLayout>
-
             </com.angcyo.tablayout.DslTabLayout>
 
             <ImageView
                 android:id="@+id/add_server"
-                android:layout_width="@dimen/_24sdp"
-                android:layout_height="@dimen/_24sdp"
+                android:layout_width="@dimen/_30sdp"
+                android:layout_height="@dimen/_30sdp"
                 android:layout_marginEnd="@dimen/_8sdp"
-                android:scaleType="centerCrop"
-                android:scaleX="0.92"
-                android:scaleY="0.92"
                 android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:padding="@dimen/_5sdp"
+                android:scaleType="fitCenter"
                 android:src="@drawable/ic_more"
-                app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                tools:ignore="ContentDescription" />
-
+                app:layout_constraintTop_toTopOf="parent"
+                app:tint="@color/settings_category" />
         </androidx.constraintlayout.widget.ConstraintLayout>
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/accounts_recycler"
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_marginVertical="@dimen/_12sdp"
             android:layout_marginStart="@dimen/_12sdp"
+            android:layout_marginTop="@dimen/_10sdp"
             android:layout_marginEnd="@dimen/_8sdp"
+            android:layout_marginBottom="@dimen/_12sdp"
+            android:background="@drawable/background_card"
+            android:clipToPadding="false"
             android:paddingHorizontal="@dimen/_8sdp"
             android:paddingVertical="@dimen/_4sdp"
-            android:background="@drawable/background_card"
-            app:layout_constraintTop_toBottomOf="@id/account_type_layout"
-            app:layout_constraintBottom_toBottomOf="parent"/>
-
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/account_type_layout" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/operation_layout"
         android:layout_width="0dp"
         android:layout_height="match_parent"
+        android:background="@drawable/background_card"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_weight="3"
         app:layout_constraintStart_toEndOf="@id/account_menu"
         app:layout_constraintTop_toTopOf="parent">
 
-        <View
-            android:id="@+id/shadowView"
-            android:layout_width="@dimen/_4sdp"
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="@drawable/shadow_gradient_right"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            android:fillViewport="true">
 
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/operation_main_layout"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:background="@color/menu_overlay"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@id/shadowView">
-
-            <com.movtery.zalithlauncher.ui.view.AnimButton
-                android:id="@+id/return_button"
-                android:layout_width="0dp"
+            <LinearLayout
+                android:id="@+id/operation_main_layout"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="@dimen/_8sdp"
-                android:layout_marginBottom="@dimen/_8sdp"
-                android:text="@string/generic_return"
-                android:textAllCaps="true"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                tools:ignore="MissingConstraints" />
+                android:orientation="vertical"
+                android:padding="@dimen/_10sdp">
 
-            <include
-                android:id="@+id/view_account"
-                layout="@layout/view_account"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                app:layout_constraintBottom_toTopOf="@id/return_button"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
+                <include
+                    android:id="@+id/view_account"
+                    layout="@layout/view_account"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal" />
 
-        </androidx.constraintlayout.widget.ConstraintLayout>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_6sdp"
+                    android:gravity="center"
+                    android:text="@string/account_skin_note"
+                    android:textColor="@color/black_or_white"
+                    android:textSize="@dimen/_8ssp" />
 
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="@dimen/_8sdp"
+                    android:letterSpacing="0.14"
+                    android:text="@string/vortex_select_skin"
+                    android:textColor="@color/settings_category"
+                    android:textSize="@dimen/_8ssp"
+                    android:textStyle="bold" />
+
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_6sdp"
+                    android:fillViewport="true"
+                    android:overScrollMode="never"
+                    android:scrollbars="none">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageButton
+                            android:id="@+id/skin_verdant"
+                            android:layout_width="@dimen/_42sdp"
+                            android:layout_height="@dimen/_42sdp"
+                            android:layout_marginEnd="@dimen/_4sdp"
+                            android:background="@drawable/background_item"
+                            android:contentDescription="@string/vortex_skin_verdant"
+                            android:padding="@dimen/_3sdp"
+                            android:scaleType="fitCenter"
+                            android:src="@drawable/vortex_skin_verdant" />
+
+                        <ImageButton
+                            android:id="@+id/skin_obsidian"
+                            android:layout_width="@dimen/_42sdp"
+                            android:layout_height="@dimen/_42sdp"
+                            android:layout_marginEnd="@dimen/_4sdp"
+                            android:background="@drawable/background_item"
+                            android:contentDescription="@string/vortex_skin_obsidian"
+                            android:padding="@dimen/_3sdp"
+                            android:scaleType="fitCenter"
+                            android:src="@drawable/vortex_skin_obsidian" />
+
+                        <ImageButton
+                            android:id="@+id/skin_ember"
+                            android:layout_width="@dimen/_42sdp"
+                            android:layout_height="@dimen/_42sdp"
+                            android:layout_marginEnd="@dimen/_4sdp"
+                            android:background="@drawable/background_item"
+                            android:contentDescription="@string/vortex_skin_ember"
+                            android:padding="@dimen/_3sdp"
+                            android:scaleType="fitCenter"
+                            android:src="@drawable/vortex_skin_ember" />
+
+                        <ImageButton
+                            android:id="@+id/skin_frost"
+                            android:layout_width="@dimen/_42sdp"
+                            android:layout_height="@dimen/_42sdp"
+                            android:layout_marginEnd="@dimen/_4sdp"
+                            android:background="@drawable/background_item"
+                            android:contentDescription="@string/vortex_skin_frost"
+                            android:padding="@dimen/_3sdp"
+                            android:scaleType="fitCenter"
+                            android:src="@drawable/vortex_skin_frost" />
+
+                        <ImageButton
+                            android:id="@+id/skin_amethyst"
+                            android:layout_width="@dimen/_42sdp"
+                            android:layout_height="@dimen/_42sdp"
+                            android:background="@drawable/background_item"
+                            android:contentDescription="@string/vortex_skin_amethyst"
+                            android:padding="@dimen/_3sdp"
+                            android:scaleType="fitCenter"
+                            android:src="@drawable/vortex_skin_amethyst" />
+                    </LinearLayout>
+                </HorizontalScrollView>
+
+                <com.movtery.zalithlauncher.ui.view.AnimButton
+                    android:id="@+id/change_skin_button"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_42sdp"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:letterSpacing="0.06"
+                    android:text="@string/account_change_skin"
+                    android:textAllCaps="true"
+                    android:textColor="@color/background_menu_element"
+                    android:textSize="@dimen/_10ssp"
+                    android:textStyle="bold"
+                    app:buttonDrawable="@drawable/button_background" />
+
+                <com.movtery.zalithlauncher.ui.view.AnimButton
+                    android:id="@+id/reset_skin_button"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_38sdp"
+                    android:layout_marginTop="@dimen/_6sdp"
+                    android:letterSpacing="0.06"
+                    android:text="@string/account_reset_skin"
+                    android:textAllCaps="true"
+                    android:textColor="@color/black_or_white"
+                    android:textSize="@dimen/_9ssp"
+                    app:buttonDrawable="@drawable/button_background" />
+
+                <com.movtery.zalithlauncher.ui.view.AnimButton
+                    android:id="@+id/return_button"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_40sdp"
+                    android:layout_marginTop="@dimen/_8sdp"
+                    android:letterSpacing="0.08"
+                    android:text="@string/generic_return"
+                    android:textAllCaps="true"
+                    android:textColor="@color/black_or_white"
+                    android:textSize="@dimen/_9ssp"
+                    app:buttonDrawable="@drawable/button_background" />
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
     </androidx.constraintlayout.widget.ConstraintLayout>
-
 </androidx.constraintlayout.widget.ConstraintLayout>
-

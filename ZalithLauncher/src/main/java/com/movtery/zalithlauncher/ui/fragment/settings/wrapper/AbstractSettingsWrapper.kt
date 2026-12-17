@@ -9,6 +9,10 @@ import com.movtery.zalithlauncher.utils.ZHTools
 abstract class AbstractSettingsWrapper(
     private val mainView: View
 ) {
+    init {
+        SettingsRowDecorator.decorate(mainView.context, mainView)
+    }
+
     private var isRequiresReboot = false
 
     fun setRequiresReboot(): AbstractSettingsWrapper {

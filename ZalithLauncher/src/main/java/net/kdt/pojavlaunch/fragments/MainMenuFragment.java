@@ -95,7 +95,6 @@ public class MainMenuFragment extends FragmentWithAnim {
             }
         });
 
-        binding.playButton.setAllCaps(true);
         binding.playButton.setOnClickListener(v -> EventBus.getDefault().post(new LaunchGameEvent()));
 
         binding.versionName.setSelected(true);
@@ -159,8 +158,8 @@ public class MainMenuFragment extends FragmentWithAnim {
 
     @Override
     public void slideIn(AnimPlayer animPlayer) {
-        animPlayer.apply(new AnimPlayer.Entry(binding.launcherMenu, Animations.BounceInDown))
-                .apply(new AnimPlayer.Entry(binding.playLayout, Animations.BounceInLeft))
+        animPlayer.apply(new AnimPlayer.Entry(binding.launcherMenu, Animations.FadeIn))
+                .apply(new AnimPlayer.Entry(binding.playLayout, Animations.FadeIn))
                 .apply(new AnimPlayer.Entry(binding.playButtonsLayout, Animations.BounceEnlarge));
     }
 

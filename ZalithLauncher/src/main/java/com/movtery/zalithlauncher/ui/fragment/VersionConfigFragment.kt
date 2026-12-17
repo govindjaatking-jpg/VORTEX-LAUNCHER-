@@ -372,8 +372,8 @@ class VersionConfigFragment : FragmentWithAnim(R.layout.fragment_version_config)
     }
 
     override fun slideIn(animPlayer: AnimPlayer) {
-        animPlayer.apply(AnimPlayer.Entry(binding.editorLayout, Animations.BounceInDown))
-            .apply(AnimPlayer.Entry(binding.operateLayout, Animations.BounceInLeft))
+        animPlayer.apply(AnimPlayer.Entry(binding.editorLayout, Animations.FadeIn))
+            .apply(AnimPlayer.Entry(binding.operateLayout, Animations.FadeIn))
             .apply(AnimPlayer.Entry(binding.iconLayout, Animations.Wobble))
     }
 

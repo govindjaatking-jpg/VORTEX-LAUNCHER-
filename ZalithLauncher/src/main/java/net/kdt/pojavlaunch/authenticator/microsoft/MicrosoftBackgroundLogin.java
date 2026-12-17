@@ -102,6 +102,7 @@ public class MicrosoftBackgroundLogin {
                 acc.xuid = xsts[0];
                 acc.clientToken = "0"; /* FIXME */
                 acc.accessToken = mcToken;
+                acc.accessTokenExpiresAt = MinecraftAccount.getAccessTokenExpiry(mcToken);
                 acc.username = mcName;
                 acc.profileId = mcUuid;
                 acc.msaRefreshToken = msRefreshToken;

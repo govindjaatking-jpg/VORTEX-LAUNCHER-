@@ -85,18 +85,6 @@ class AboutInfoPageFragment() : Fragment(R.layout.fragment_about_info_page) {
 
         mAboutData.add(
             AboutItemBean(
-                resources.getDrawable(R.drawable.ic_vortex_mark, requireContext().theme),
-                "Vortex Launcher",
-                getString(R.string.about_vortex_desc),
-                AboutItemButtonBean(
-                    requireActivity(),
-                    "Github",
-                    "https://github.com/govindjaatking-jpg/VORTEX-LAUNCHER-"
-                )
-            )
-        )
-        mAboutData.add(
-            AboutItemBean(
                 resources.getDrawable(R.drawable.ic_pojav_full, requireContext().theme),
                 "PojavLauncherTeam",
                 getString(R.string.about_PojavLauncher_desc),

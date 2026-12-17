@@ -138,8 +138,8 @@ public class GamepadMapperFragment extends FragmentWithAnim implements
 
     @Override
     public void slideIn(AnimPlayer animPlayer) {
-        animPlayer.apply(new AnimPlayer.Entry(binding.controllerLayout, Animations.BounceInDown))
-                .apply(new AnimPlayer.Entry(binding.operateLayout, Animations.BounceInLeft));
+        animPlayer.apply(new AnimPlayer.Entry(binding.controllerLayout, Animations.FadeIn))
+                .apply(new AnimPlayer.Entry(binding.operateLayout, Animations.FadeIn));
     }
 
     @Override

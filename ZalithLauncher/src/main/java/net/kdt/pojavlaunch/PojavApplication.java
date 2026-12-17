@@ -104,10 +104,30 @@ public class PojavApplication extends Application {
 		ContextExecutor.clearApplication();
 	}
 
-	@Override
+    @Override
     protected void attachBaseContext(Context base) {
-		ContextExecutor.setApplication(this);
+        ContextExecutor.setApplication(this);
+        // Application.onCreate is too late to report failures in locale/path/preferences
+        // initialization. Install a minimal internal-storage reporter first.
+        Thread.setDefaultUncaughtExceptionHandler((thread, throwable) -> {
+            try {
+                File crashFile = new File(base.getFilesDir(), "earlycrash.txt");
+                try (PrintStream stream = new PrintStream(crashFile)) {
+                    stream.append(InfoDistributor.APP_NAME).append(" early startup crash\n");
+                    stream.append("Device: ").append(Build.PRODUCT).append(" ").append(Build.MODEL).append("\n");
+                    stream.append("Android: ").append(Build.VERSION.RELEASE).append("\n\n");
+                    stream.append(Log.getStackTraceString(throwable));
+                }
+                ErrorActivity.showLauncherCrash(base, crashFile.getAbsolutePath(), throwable);
+            } catch (Throwable reportingError) {
+                Log.e("VortexBoot", "Unable to report an early startup crash", reportingError);
+            } finally {
+                android.os.Process.killProcess(android.os.Process.myPid());
+            }
+        });
+        Log.i("VortexBoot", "attachBaseContext: initializing locale and paths");
         super.attachBaseContext(LocaleHelper.Companion.setLocale(base));
+        Log.i("VortexBoot", "attachBaseContext: complete");
     }
 
     @Override

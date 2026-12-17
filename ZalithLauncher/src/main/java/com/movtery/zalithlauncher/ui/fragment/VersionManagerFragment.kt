@@ -124,8 +124,8 @@ class VersionManagerFragment : FragmentWithAnim(R.layout.fragment_version_manage
 
     override fun slideIn(animPlayer: AnimPlayer) {
         binding.apply {
-            animPlayer.apply(AnimPlayer.Entry(shortcutsLayout, Animations.BounceInRight))
-                .apply(AnimPlayer.Entry(editLayout, Animations.BounceInLeft))
+            animPlayer.apply(AnimPlayer.Entry(shortcutsLayout, Animations.FadeIn))
+                .apply(AnimPlayer.Entry(editLayout, Animations.FadeIn))
         }
     }
 
