@@ -1,5 +1,8 @@
 name: VORTEX native engine validation
 on:
+  push:
+    branches: [arena/02505024-vortex-launcher]
+    paths: [native-runtime/**, .github/workflows/native-runtime.yml]
   workflow_dispatch:
     inputs:
       abi:
@@ -45,7 +48,7 @@ jobs:
       - name: Install upstream-pinned Rust and cargo-ndk
         working-directory: native-source
         env:
-          ABI: ${{ inputs.abi }}
+          ABI: ${{ inputs.abi || 'arm64-v8a' }}
         run: |
           case "$ABI" in
             arm64-v8a) target=aarch64-linux-android ;;
@@ -59,7 +62,7 @@ jobs:
       - name: Compile native library only — no APK publication
         working-directory: native-source
         env:
-          ABI: ${{ inputs.abi }}
+          ABI: ${{ inputs.abi || 'arm64-v8a' }}
           CARGO_BUILD_JOBS: '2'
         run: python3 packaging/android/build_apk.py --abi "$ABI" --profile quick --preview --library-only
       - name: Record scope
