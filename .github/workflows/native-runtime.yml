@@ -70,7 +70,33 @@ jobs:
           ABI: ${{ inputs.abi || 'arm64-v8a' }}
           CARGO_BUILD_JOBS: '2'
         run: python3 packaging/android/build_apk.py --abi "$ABI" --profile quick --preview --library-only
+      - name: Package development APK (not distributed)
+        working-directory: native-source
+        env:
+          ABI: ${{ inputs.abi || 'arm64-v8a' }}
+        run: python3 packaging/android/build_apk.py --abi "$ABI" --profile quick --preview --no-build
+      - name: Verify signature, package identity and native contents
+        env:
+          ABI: ${{ inputs.abi || 'arm64-v8a' }}
+        run: |
+          set -euo pipefail
+          APK=$(find native-source/target/android -maxdepth 1 -name 'starling-preview-*.apk' -print -quit)
+          test -n "$APK"
+          TOOLS="$ANDROID_HOME/build-tools/35.0.0"
+          "$TOOLS/apksigner" verify --verbose "$APK"
+          "$TOOLS/aapt2" dump badging "$APK" > /tmp/vortex-native-badging.txt
+          grep "package: name='io.github.govindjaatking.vortex.nativeclient.preview'" /tmp/vortex-native-badging.txt
+          grep "application-label:'VORTEX Native (based on Starling) Preview'" /tmp/vortex-native-badging.txt
+          python3 - "$APK" "$ABI" <<'PYCODE'
+          import sys, zipfile
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              assert z.testzip() is None, 'Corrupt APK'
+              assert f'lib/{sys.argv[2]}/libhorizon_android.so' in z.namelist()
+              assert 'classes.dex' in z.namelist()
+          PYCODE
+          sha256sum "$APK" >> "$GITHUB_STEP_SUMMARY"
+          cat /tmp/vortex-native-badging.txt >> "$GITHUB_STEP_SUMMARY"
       - name: Record scope
         if: always()
         run: |
-          echo 'Native compilation experiment only. No VORTEX APK, runtime integration, device compatibility or gameplay validation is implied. Distribution remains blocked on licensing, own identity/services and source publication review.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Internal native APK packaging experiment only. No downloadable APK, device compatibility or gameplay validation is implied. Distribution remains blocked on licensing, own identity/services and source publication review.' >> "$GITHUB_STEP_SUMMARY"

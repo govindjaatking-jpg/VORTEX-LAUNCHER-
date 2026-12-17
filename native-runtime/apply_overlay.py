@@ -89,6 +89,8 @@ def main():
     report = {'upstream': pin, 'stage': 'development-overlay-not-release-ready',
               'changes': {p: hashlib.sha256(t.encode()).hexdigest() for p,t in changes.items()}}
     if not args.check:
+        from brand_assets import write_icons
+        write_icons(source)
         for path, text in changes.items():
             (source/path).write_text(text)
         (source/'vortex-overlay-report.json').write_text(json.dumps(report, indent=2)+'\n')
